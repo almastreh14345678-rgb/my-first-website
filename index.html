@@ -1013,7 +1013,7 @@
         <div class="settings-section">
             <div class="section-label">حساب Google</div>
             <div id="google-account-status"></div>
-            <p>لربط تسجيل الدخول الرسمي عبر Google على GitHub Pages، أدخل Google OAuth Client ID الخاص بمشروعك ثم اضغط ربط:</p>
+            <p>أضف رابط موقعك في Google Cloud Console ضمن Authorized JavaScript origins ثم أدخل Client ID واضغط ربط:</p>
             <input type="text" class="ltr-field" id="google-client-id-field" placeholder="xxxx.apps.googleusercontent.com">
             <button class="google-btn" onclick="connectGoogleAccount()">
                 <span>G</span>
@@ -1148,7 +1148,7 @@
         clearTimeout(showToast._timer);
         showToast._timer = setTimeout(() => {
             toastEl.classList.remove('show');
-        }, 2200);
+        }, 2400);
     }
 
     function triggerImagePicker() {
@@ -1295,35 +1295,42 @@
         }
 
         if (!window.google || !window.google.accounts || !window.google.accounts.oauth2) {
-            showToast('مكتبة Google لم تُحمّل بعد، تحقق من الإنترنت وأعد المحاولة');
+            showToast('تعذر فتح نافذة Google في المتصفح الحالي، افتح الرابط في Safari');
             return;
         }
 
-        const tokenClient = window.google.accounts.oauth2.initTokenClient({
-            client_id: googleClientId,
-            scope: 'openid profile email',
-            callback: async (tokenResponse) => {
-                if (tokenResponse && tokenResponse.access_token) {
-                    try {
-                        const info = await fetchGoogleUserInfo(tokenResponse.access_token);
-                        googleUser = {
-                            name: info.name || info.given_name || 'مستخدم Google',
-                            email: info.email || '',
-                            picture: info.picture || ''
-                        };
-                        localStorage.setItem(STORAGE_GOOGLE_USER_KEY, JSON.stringify(googleUser));
-                        renderGoogleAccountUI();
-                        showToast('تم ربط حساب Google بنجاح');
-                    } catch {
-                        showToast('حدث خطأ أثناء جلب بيانات حساب Google');
+        try {
+            const tokenClient = window.google.accounts.oauth2.initTokenClient({
+                client_id: googleClientId,
+                scope: 'openid profile email',
+                error_callback: () => {
+                    showToast('تعذر الدخول: أضف رابط موقعك في Authorized JavaScript origins');
+                },
+                callback: async (tokenResponse) => {
+                    if (tokenResponse && tokenResponse.access_token) {
+                        try {
+                            const info = await fetchGoogleUserInfo(tokenResponse.access_token);
+                            googleUser = {
+                                name: info.name || info.given_name || 'مستخدم Google',
+                                email: info.email || '',
+                                picture: info.picture || ''
+                            };
+                            localStorage.setItem(STORAGE_GOOGLE_USER_KEY, JSON.stringify(googleUser));
+                            renderGoogleAccountUI();
+                            showToast('تم ربط حساب Google بنجاح');
+                        } catch {
+                            showToast('حدث خطأ أثناء جلب بيانات حساب Google');
+                        }
+                    } else {
+                        showToast('لم يكتمل تسجيل الدخول عبر Google');
                     }
-                } else {
-                    showToast('لم يكتمل تسجيل الدخول عبر Google');
                 }
-            }
-        });
+            });
 
-        tokenClient.requestAccessToken({ prompt: 'consent' });
+            tokenClient.requestAccessToken({ prompt: 'consent' });
+        } catch {
+            showToast('تعذر بدء تسجيل الدخول بحساب Google على هذا الرابط');
+        }
     }
 
     function loadSessionsFromStorage() {
