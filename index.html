@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>شات هاب | Chat Hub Pro</title>
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
     <style>
         :root {
             --bg-top: #07090f;
@@ -40,8 +41,8 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
-            padding: 12px 14px;
-            gap: 8px;
+            padding: 10px 12px;
+            gap: 6px;
             z-index: 10;
         }
 
@@ -49,77 +50,71 @@
             display: flex;
             align-items: center;
             gap: 6px;
+            flex-shrink: 0;
         }
 
         .icon-circle-btn {
-            width: 40px;
-            height: 40px;
+            width: 38px;
+            height: 38px;
             border-radius: 50%;
             border: 1px solid var(--border-subtle);
-            background: rgba(28, 31, 41, 0.72);
+            background: rgba(28, 31, 41, 0.82);
             color: var(--text-main);
             display: flex;
             align-items: center;
             justify-content: center;
             cursor: pointer;
-            font-size: 1.05rem;
+            font-size: 1rem;
             backdrop-filter: blur(12px);
-            transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease;
+            transition: transform 0.16s ease, background 0.16s ease;
             flex-shrink: 0;
         }
 
-        .icon-circle-btn:hover {
-            background: rgba(40, 45, 60, 0.9);
-            border-color: rgba(255, 255, 255, 0.18);
-        }
-
         .icon-circle-btn:active {
-            transform: scale(0.95);
+            transform: scale(0.94);
         }
 
-        .quick-copy-btn {
+        .copy-chat-pill {
             height: 36px;
-            padding: 0 12px;
+            padding: 0 11px;
             border-radius: 999px;
-            border: 1px solid rgba(110, 162, 255, 0.35);
-            background: rgba(34, 52, 92, 0.72);
-            color: #d8e6ff;
+            border: 1px solid rgba(110, 162, 255, 0.45);
+            background: linear-gradient(135deg, rgba(43, 88, 200, 0.45), rgba(68, 119, 238, 0.35));
+            color: #ffffff;
             font-size: 0.78rem;
             font-weight: 700;
             cursor: pointer;
             display: inline-flex;
             align-items: center;
-            gap: 5px;
-            backdrop-filter: blur(12px);
-            transition: background 0.2s, transform 0.16s, border-color 0.2s;
+            gap: 4px;
             white-space: nowrap;
+            transition: background 0.2s, transform 0.15s;
         }
 
-        .quick-copy-btn:hover {
-            background: rgba(48, 74, 130, 0.9);
-            border-color: rgba(138, 180, 248, 0.65);
+        .copy-chat-pill:active {
+            transform: scale(0.95);
         }
 
-        .quick-copy-btn.copied {
-            background: rgba(28, 118, 76, 0.85);
-            border-color: rgba(110, 231, 183, 0.7);
-            color: #ecfdf5;
+        .copy-chat-pill.copied {
+            background: rgba(22, 130, 82, 0.9);
+            border-color: rgba(110, 231, 183, 0.8);
         }
 
         .header-center {
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 2px;
+            gap: 1px;
             min-width: 0;
+            flex: 1;
         }
 
         .brand-title {
-            font-size: 1rem;
+            font-size: 0.96rem;
             font-weight: 800;
             display: flex;
             align-items: center;
-            gap: 5px;
+            gap: 4px;
             white-space: nowrap;
         }
 
@@ -130,37 +125,42 @@
         }
 
         .mode-badge {
-            font-size: 0.72rem;
+            font-size: 0.68rem;
             color: var(--text-muted);
             cursor: pointer;
-            padding: 1px 8px;
-            border-radius: 999px;
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
-            max-width: 150px;
+            max-width: 100%;
         }
 
         .avatar-badge {
-            width: 38px;
-            height: 38px;
+            width: 36px;
+            height: 36px;
             border-radius: 50%;
             background: linear-gradient(135deg, #5c6bc0, #7e57c2);
             color: #fff;
             font-weight: 700;
-            font-size: 0.92rem;
+            font-size: 0.9rem;
             display: flex;
             align-items: center;
             justify-content: center;
             cursor: pointer;
-            border: 1px solid rgba(255, 255, 255, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            overflow: hidden;
             flex-shrink: 0;
+        }
+
+        .avatar-badge img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
         }
 
         #chat-stream {
             flex: 1;
             overflow-y: auto;
-            padding: 12px 18px 18px;
+            padding: 12px 16px 18px;
             display: flex;
             flex-direction: column;
             gap: 18px;
@@ -194,14 +194,14 @@
         }
 
         .hero-empty h1 {
-            font-size: 1.55rem;
+            font-size: 1.5rem;
             font-weight: 700;
             line-height: 1.45;
             max-width: 340px;
         }
 
         .hero-sub {
-            font-size: 0.85rem;
+            font-size: 0.84rem;
             color: var(--text-muted);
             max-width: 360px;
         }
@@ -236,11 +236,19 @@
         .msg-ai-header {
             display: flex;
             align-items: center;
+            justify-content: space-between;
             gap: 8px;
             margin-bottom: 6px;
             font-size: 0.84rem;
             font-weight: 700;
             color: #8ab4f8;
+            flex-wrap: wrap;
+        }
+
+        .msg-ai-meta-left {
+            display: flex;
+            align-items: center;
+            gap: 8px;
             flex-wrap: wrap;
         }
 
@@ -250,6 +258,21 @@
             border-radius: 999px;
             background: rgba(76, 141, 255, 0.16);
             color: #a8c7fa;
+        }
+
+        .copy-single-btn {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: #dce6fa;
+            border-radius: 999px;
+            padding: 2px 10px;
+            font-size: 0.74rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .copy-single-btn:hover {
+            background: rgba(255, 255, 255, 0.16);
         }
 
         .msg-ai pre {
@@ -319,10 +342,6 @@
             gap: 8px;
             box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
             backdrop-filter: blur(16px);
-        }
-
-        .composer-shell:focus-within {
-            border-color: rgba(110, 162, 255, 0.55);
         }
 
         .plus-btn {
@@ -400,7 +419,7 @@
             display: none;
             position: fixed;
             inset: 0;
-            background: rgba(0, 0, 0, 0.65);
+            background: rgba(0, 0, 0, 0.68);
             backdrop-filter: blur(5px);
             z-index: 50;
             align-items: center;
@@ -486,19 +505,36 @@
 
         .modal-card {
             width: 100%;
-            max-width: 450px;
+            max-width: 460px;
             background: #1b1e28;
             border: 1px solid rgba(255, 255, 255, 0.12);
             border-radius: 22px;
-            padding: 22px;
+            padding: 20px;
             display: flex;
             flex-direction: column;
             gap: 12px;
-            max-height: 85dvh;
+            max-height: 88dvh;
+            overflow-y: auto;
+        }
+
+        .settings-section {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.07);
+            border-radius: 16px;
+            padding: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .section-label {
+            font-size: 0.86rem;
+            font-weight: 800;
+            color: #c8dafc;
         }
 
         .modal-card p {
-            font-size: 0.84rem;
+            font-size: 0.8rem;
             color: var(--text-muted);
             line-height: 1.5;
         }
@@ -508,87 +544,138 @@
             background: #10131b;
             border: 1px solid rgba(255, 255, 255, 0.14);
             border-radius: 12px;
-            padding: 11px 12px;
+            padding: 10px 12px;
             color: #fff;
-            font-size: 0.92rem;
+            font-size: 0.88rem;
             outline: none;
         }
 
-        .modal-card input[type="password"] {
+        .modal-card input[type="password"],
+        .modal-card input[type="text"].ltr-field {
             direction: ltr;
         }
 
-        .saved-chats-list {
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-            overflow-y: auto;
-            max-height: 52dvh;
-            padding-left: 2px;
-        }
-
-        .saved-chat-item {
-            background: rgba(255, 255, 255, 0.04);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            border-radius: 14px;
-            padding: 11px 12px;
+        .google-account-box {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 10px;
+            gap: 8px;
+            background: rgba(16, 19, 27, 0.85);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 10px 12px;
         }
 
-        .saved-chat-meta {
-            flex: 1;
+        .google-user-info {
+            display: flex;
+            align-items: center;
+            gap: 8px;
             min-width: 0;
-            cursor: pointer;
         }
 
-        .saved-chat-title {
-            font-size: 0.9rem;
+        .google-user-info img {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .google-user-name {
+            font-size: 0.84rem;
             font-weight: 700;
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
         }
 
-        .saved-chat-date {
-            font-size: 0.74rem;
+        .google-user-email {
+            font-size: 0.72rem;
             color: var(--text-muted);
-            margin-top: 2px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
         }
 
-        .saved-chat-actions {
+        .google-btn {
+            background: #ffffff;
+            color: #111827;
+            border: none;
+            border-radius: 10px;
+            padding: 8px 12px;
+            font-size: 0.82rem;
+            font-weight: 800;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            width: 100%;
+        }
+
+        .history-list {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+            max-height: 210px;
+            overflow-y: auto;
+        }
+
+        .history-row {
+            background: rgba(16, 19, 27, 0.75);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 12px;
+            padding: 9px 11px;
             display: flex;
             align-items: center;
-            gap: 6px;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .history-main {
+            flex: 1;
+            min-width: 0;
+            cursor: pointer;
+        }
+
+        .history-title {
+            font-size: 0.86rem;
+            font-weight: 700;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .history-sub {
+            font-size: 0.72rem;
+            color: var(--text-muted);
+        }
+
+        .history-btns {
+            display: flex;
+            gap: 5px;
             flex-shrink: 0;
         }
 
-        .mini-action-btn {
-            background: rgba(255, 255, 255, 0.08);
+        .mini-btn {
+            background: rgba(255, 255, 255, 0.09);
             border: none;
             color: var(--text-main);
-            border-radius: 10px;
-            padding: 6px 9px;
-            font-size: 0.78rem;
+            border-radius: 8px;
+            padding: 5px 8px;
+            font-size: 0.75rem;
             font-weight: 700;
             cursor: pointer;
         }
 
-        .mini-action-btn:hover {
-            background: rgba(255, 255, 255, 0.15);
-        }
-
-        .mini-delete-btn {
-            background: rgba(239, 68, 68, 0.16);
+        .mini-btn.del {
+            background: rgba(239, 68, 68, 0.18);
             color: #fca5a5;
         }
 
         .modal-actions {
             display: flex;
             gap: 8px;
-            margin-top: 6px;
+            margin-top: 4px;
             flex-wrap: wrap;
         }
 
@@ -643,8 +730,8 @@
 
 <header>
     <div class="header-side-group">
-        <button class="icon-circle-btn" onclick="openSettings()" title="الإعدادات ومفتاح API">☰</button>
-        <button class="icon-circle-btn" onclick="openSavedChatsModal()" title="المحادثات المحفوظة">💾</button>
+        <button class="icon-circle-btn" onclick="openSettings()" title="الإعدادات والمحادثات وحساب Google">☰</button>
+        <button class="copy-chat-pill" id="quick-copy-btn" onclick="quickCopyConversation()" title="نسخ المحادثة كاملة">📋 نسخ</button>
     </div>
 
     <div class="header-center">
@@ -656,9 +743,8 @@
     </div>
 
     <div class="header-side-group">
-        <button class="quick-copy-btn" id="quick-copy-btn" onclick="quickCopyConversation()" title="نسخ المحادثة كاملة">📋 نسخ سريع</button>
-        <button class="icon-circle-btn" onclick="startNewChat()" title="محادثة جديدة">✎</button>
-        <div class="avatar-badge" onclick="openSavedChatsModal()" title="سجل المحادثات">م</div>
+        <button class="icon-circle-btn" onclick="startNewChat()" title="إنشاء محادثة جديدة">✎</button>
+        <div class="avatar-badge" id="header-avatar" onclick="openSettings()" title="حساب Google والإعدادات">م</div>
     </div>
 </header>
 
@@ -666,7 +752,7 @@
     <div class="hero-empty" id="hero-empty">
         <div class="hero-star">✦</div>
         <h1>هل لديك أي أفكار جديدة لمناقشتها؟</h1>
-        <p class="hero-sub">اسأل شات هاب، احفظ محادثاتك تلقائياً، وانسخها بنقرة واحدة من زر (نسخ سريع).</p>
+        <p class="hero-sub">اسأل شات هاب، انسخ المحادثة بزر (نسخ)، أو افتح الإعدادات (☰) لإنشاء محادثة جديدة أو ربط حساب Google.</p>
     </div>
 </main>
 
@@ -730,36 +816,44 @@
     </div>
 </div>
 
-<!-- نافذة المحادثات المحفوظة -->
-<div class="modal-backdrop" id="saved-chats-modal" onclick="backdropClose(event, 'saved-chats-modal')">
-    <div class="modal-card">
-        <h3>المحادثات المحفوظة</h3>
-        <p>تُحفظ محادثاتك تلقائياً في متصفحك، ويمكنك حفظ نسخة فورية أو تحميل ملف نصي أو فتح أي محادثة سابقة.</p>
-
-        <div class="saved-chats-list" id="saved-chats-list"></div>
-
-        <div class="modal-actions">
-            <button class="btn-primary" onclick="saveCurrentSessionNow()">حفظ الحالية</button>
-            <button class="btn-secondary" onclick="exportCurrentChatFile()">تنزيل .txt</button>
-            <button class="btn-secondary" onclick="closeModal('saved-chats-modal')">إغلاق</button>
-        </div>
-    </div>
-</div>
-
-<!-- نافذة الإعدادات -->
+<!-- نافذة الإعدادات الرئيسية (محادثاتي القديمة + محادثة جديدة + حساب Google + API) -->
 <div class="modal-backdrop" id="settings-modal" onclick="backdropClose(event, 'settings-modal')">
     <div class="modal-card">
-        <h3>إعدادات شات هاب</h3>
-        <p>أدخل مفتاح Gemini API الخاص بك (يُحفظ محلياً في متصفحك فقط):</p>
+        <h3>الإعدادات</h3>
 
-        <input type="password" id="api-key-field" placeholder="AIzaSy...">
+        <!-- إنشاء محادثة جديدة -->
+        <div class="settings-section">
+            <div class="section-label">المحادثات</div>
+            <div class="modal-actions">
+                <button class="btn-primary" onclick="startNewChat(true)">+ إنشاء محادثة جديدة</button>
+                <button class="btn-secondary" onclick="saveCurrentSessionNow()">حفظ الحالية</button>
+            </div>
+            <div class="history-list" id="settings-history-list"></div>
+        </div>
 
-        <select id="model-select">
-            <option value="auto">تلقائي (يجرب عدة نماذج تلقائياً)</option>
-            <option value="gemini-2.5-flash">gemini-2.5-flash</option>
-            <option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite</option>
-            <option value="gemini-2.0-flash">gemini-2.0-flash</option>
-        </select>
+        <!-- ربط حساب Google -->
+        <div class="settings-section">
+            <div class="section-label">حساب Google</div>
+            <div id="google-account-status"></div>
+            <p>لربط تسجيل الدخول الرسمي عبر Google على GitHub Pages، أدخل Google OAuth Client ID الخاص بمشروعك ثم اضغط ربط:</p>
+            <input type="text" class="ltr-field" id="google-client-id-field" placeholder="xxxx.apps.googleusercontent.com">
+            <button class="google-btn" onclick="connectGoogleAccount()">
+                <span>G</span>
+                <span>ربط حساب Google</span>
+            </button>
+        </div>
+
+        <!-- مفتاح Gemini API والنموذج -->
+        <div class="settings-section">
+            <div class="section-label">مفتاح Gemini API والنموذج</div>
+            <input type="password" id="api-key-field" placeholder="AIzaSy...">
+            <select id="model-select">
+                <option value="auto">تلقائي (يجرب عدة نماذج تلقائياً)</option>
+                <option value="gemini-2.5-flash">gemini-2.5-flash</option>
+                <option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite</option>
+                <option value="gemini-2.0-flash">gemini-2.0-flash</option>
+            </select>
+        </div>
 
         <div class="modal-actions">
             <button class="btn-primary" onclick="saveSettings()">حفظ الإعدادات</button>
@@ -773,6 +867,8 @@
 <script>
     const STORAGE_SESSIONS_KEY = 'chathub_saved_sessions_v1';
     const STORAGE_ACTIVE_ID_KEY = 'chathub_active_session_id_v1';
+    const STORAGE_GOOGLE_USER_KEY = 'chathub_google_user_v1';
+    const STORAGE_GOOGLE_CLIENT_ID_KEY = 'chathub_google_client_id_v1';
 
     const chatStream = document.getElementById('chat-stream');
     const heroEmpty = document.getElementById('hero-empty');
@@ -781,20 +877,24 @@
     const plusBtn = document.getElementById('plus-toggle-btn');
     const personaLabel = document.getElementById('current-persona-label');
     const quickCopyBtn = document.getElementById('quick-copy-btn');
+    const headerAvatar = document.getElementById('header-avatar');
     const toastEl = document.getElementById('toast-banner');
 
     let apiKey = localStorage.getItem('chathub_api_key') || '';
     let selectedModel = localStorage.getItem('chathub_model') || 'auto';
+    let googleClientId = localStorage.getItem(STORAGE_GOOGLE_CLIENT_ID_KEY) || '';
+    let googleUser = loadGoogleUser();
     let speedMode = 'fast';
     let activeTool = 'تحليل ذكي';
     let isSending = false;
 
     let savedSessions = loadSessionsFromStorage();
     let activeSessionId = localStorage.getItem(STORAGE_ACTIVE_ID_KEY) || '';
-    let currentMessages = []; // [{ role: 'user'|'model', text: '...', meta: '...' }]
+    let currentMessages = [];
 
     document.getElementById('api-key-field').value = apiKey;
     document.getElementById('model-select').value = selectedModel;
+    document.getElementById('google-client-id-field').value = googleClientId;
 
     function showToast(msg) {
         toastEl.textContent = msg;
@@ -803,6 +903,102 @@
         showToast._timer = setTimeout(() => {
             toastEl.classList.remove('show');
         }, 2200);
+    }
+
+    function loadGoogleUser() {
+        try {
+            const raw = localStorage.getItem(STORAGE_GOOGLE_USER_KEY);
+            return raw ? JSON.parse(raw) : null;
+        } catch {
+            return null;
+        }
+    }
+
+    function renderGoogleAccountUI() {
+        const statusBox = document.getElementById('google-account-status');
+        if (googleUser && googleUser.email) {
+            const initial = (googleUser.name || googleUser.email || 'م').trim().charAt(0).toUpperCase();
+            headerAvatar.innerHTML = googleUser.picture
+                ? `<img src="${escapeHtml(googleUser.picture)}" alt="Google">`
+                : escapeHtml(initial);
+
+            statusBox.innerHTML = `
+                <div class="google-account-box">
+                    <div class="google-user-info">
+                        ${googleUser.picture ? `<img src="${escapeHtml(googleUser.picture)}" alt="">` : ''}
+                        <div style="min-width:0;">
+                            <div class="google-user-name">${escapeHtml(googleUser.name || 'حساب Google')}</div>
+                            <div class="google-user-email">${escapeHtml(googleUser.email)}</div>
+                        </div>
+                    </div>
+                    <button class="mini-btn del" onclick="disconnectGoogleAccount()">فصل</button>
+                </div>
+            `;
+        } else {
+            headerAvatar.textContent = 'م';
+            statusBox.innerHTML = `
+                <div class="google-account-box">
+                    <span style="font-size:0.8rem;color:var(--text-muted);">غير مرتبط بحساب Google حالياً</span>
+                </div>
+            `;
+        }
+    }
+
+    function disconnectGoogleAccount() {
+        googleUser = null;
+        localStorage.removeItem(STORAGE_GOOGLE_USER_KEY);
+        renderGoogleAccountUI();
+        showToast('تم فصل حساب Google');
+    }
+
+    async function fetchGoogleUserInfo(accessToken) {
+        const res = await fetch('https://www.googleapis.com/oauth2/v3/userinfo', {
+            headers: { Authorization: `Bearer ${accessToken}` }
+        });
+        if (!res.ok) throw new Error('تعذر جلب بيانات حساب Google');
+        return await res.json();
+    }
+
+    function connectGoogleAccount() {
+        const enteredId = document.getElementById('google-client-id-field').value.trim();
+        googleClientId = enteredId;
+        localStorage.setItem(STORAGE_GOOGLE_CLIENT_ID_KEY, googleClientId);
+
+        if (!googleClientId) {
+            showToast('أدخل Google OAuth Client ID أولاً للربط');
+            return;
+        }
+
+        if (!window.google || !window.google.accounts || !window.google.accounts.oauth2) {
+            showToast('مكتبة Google لم تُحمّل بعد، تحقق من الإنترنت وأعد المحاولة');
+            return;
+        }
+
+        const tokenClient = window.google.accounts.oauth2.initTokenClient({
+            client_id: googleClientId,
+            scope: 'openid profile email',
+            callback: async (tokenResponse) => {
+                if (tokenResponse && tokenResponse.access_token) {
+                    try {
+                        const info = await fetchGoogleUserInfo(tokenResponse.access_token);
+                        googleUser = {
+                            name: info.name || info.given_name || 'مستخدم Google',
+                            email: info.email || '',
+                            picture: info.picture || ''
+                        };
+                        localStorage.setItem(STORAGE_GOOGLE_USER_KEY, JSON.stringify(googleUser));
+                        renderGoogleAccountUI();
+                        showToast('تم ربط حساب Google بنجاح');
+                    } catch {
+                        showToast('حدث خطأ أثناء جلب بيانات حساب Google');
+                    }
+                } else {
+                    showToast('لم يكتمل تسجيل الدخول عبر Google');
+                }
+            }
+        });
+
+        tokenClient.requestAccessToken({ prompt: 'consent' });
     }
 
     function loadSessionsFromStorage() {
@@ -821,8 +1017,8 @@
             if (activeSessionId) {
                 localStorage.setItem(STORAGE_ACTIVE_ID_KEY, activeSessionId);
             }
-        } catch (e) {
-            showToast('تعذر حفظ السجل: مساحة التخزين ممتلئة');
+        } catch {
+            showToast('تعذر حفظ المحادثة');
         }
     }
 
@@ -834,7 +1030,7 @@
         const firstUser = msgs.find(m => m.role === 'user');
         if (!firstUser) return 'محادثة جديدة';
         const clean = firstUser.text.trim().replace(/\s+/g, ' ');
-        return clean.length > 36 ? clean.slice(0, 36) + '...' : clean;
+        return clean.length > 34 ? clean.slice(0, 34) + '...' : clean;
     }
 
     function autoSaveActiveSession() {
@@ -865,6 +1061,7 @@
 
         savedSessions = savedSessions.slice(0, 30);
         persistSessions();
+        renderSettingsHistoryList();
     }
 
     function saveCurrentSessionNow() {
@@ -873,8 +1070,51 @@
             return;
         }
         autoSaveActiveSession();
-        renderSavedChatsList();
-        showToast('تم حفظ المحادثة بنجاح');
+        showToast('تم حفظ المحادثة');
+    }
+
+    function renderSettingsHistoryList() {
+        const listEl = document.getElementById('settings-history-list');
+        if (!listEl) return;
+
+        if (!savedSessions.length) {
+            listEl.innerHTML = '<p style="text-align:center;padding:8px 0;">لا توجد محادثات قديمة محفوظة بعد.</p>';
+            return;
+        }
+
+        listEl.innerHTML = '';
+        savedSessions.forEach(session => {
+            const row = document.createElement('div');
+            row.className = 'history-row';
+
+            const main = document.createElement('div');
+            main.className = 'history-main';
+            main.onclick = () => loadSessionById(session.id);
+            main.innerHTML = `
+                <div class="history-title">${escapeHtml(session.title)}</div>
+                <div class="history-sub">${escapeHtml(session.updatedAt || '')} • ${session.messages?.length || 0} رسائل</div>
+            `;
+
+            const btns = document.createElement('div');
+            btns.className = 'history-btns';
+
+            const openBtn = document.createElement('button');
+            openBtn.className = 'mini-btn';
+            openBtn.textContent = 'فتح';
+            openBtn.onclick = () => loadSessionById(session.id);
+
+            const delBtn = document.createElement('button');
+            delBtn.className = 'mini-btn del';
+            delBtn.textContent = 'حذف';
+            delBtn.onclick = () => deleteSessionById(session.id);
+
+            btns.appendChild(openBtn);
+            btns.appendChild(delBtn);
+
+            row.appendChild(main);
+            row.appendChild(btns);
+            listEl.appendChild(row);
+        });
     }
 
     function renderCurrentMessagesToDom() {
@@ -889,7 +1129,7 @@
             if (m.role === 'user') {
                 addMessageNode(m.text, true);
             } else {
-                addMessageNode(formatAiText(m.text), false, m.meta || '');
+                addMessageNode(formatAiText(m.text), false, m.meta || '', m.text);
             }
         });
         chatStream.scrollTop = chatStream.scrollHeight;
@@ -902,8 +1142,8 @@
         currentMessages = Array.isArray(found.messages) ? [...found.messages] : [];
         localStorage.setItem(STORAGE_ACTIVE_ID_KEY, activeSessionId);
         renderCurrentMessagesToDom();
-        closeModal('saved-chats-modal');
-        showToast('تم فتح المحادثة المحفوظة');
+        closeModal('settings-modal');
+        showToast('تم فتح المحادثة');
     }
 
     function deleteSessionById(sessionId) {
@@ -915,55 +1155,8 @@
             renderCurrentMessagesToDom();
         }
         persistSessions();
-        renderSavedChatsList();
+        renderSettingsHistoryList();
         showToast('تم حذف المحادثة');
-    }
-
-    function renderSavedChatsList() {
-        const listEl = document.getElementById('saved-chats-list');
-        if (!savedSessions.length) {
-            listEl.innerHTML = '<p style="text-align:center;padding:16px 0;">لا توجد محادثات محفوظة حتى الآن.</p>';
-            return;
-        }
-
-        listEl.innerHTML = '';
-        savedSessions.forEach(session => {
-            const item = document.createElement('div');
-            item.className = 'saved-chat-item';
-
-            const meta = document.createElement('div');
-            meta.className = 'saved-chat-meta';
-            meta.onclick = () => loadSessionById(session.id);
-            meta.innerHTML = `
-                <div class="saved-chat-title">${escapeHtml(session.title)}</div>
-                <div class="saved-chat-date">${escapeHtml(session.updatedAt || '')} • ${session.messages?.length || 0} رسائل</div>
-            `;
-
-            const actions = document.createElement('div');
-            actions.className = 'saved-chat-actions';
-
-            const openBtn = document.createElement('button');
-            openBtn.className = 'mini-action-btn';
-            openBtn.textContent = 'فتح';
-            openBtn.onclick = () => loadSessionById(session.id);
-
-            const delBtn = document.createElement('button');
-            delBtn.className = 'mini-action-btn mini-delete-btn';
-            delBtn.textContent = 'حذف';
-            delBtn.onclick = () => deleteSessionById(session.id);
-
-            actions.appendChild(openBtn);
-            actions.appendChild(delBtn);
-
-            item.appendChild(meta);
-            item.appendChild(actions);
-            listEl.appendChild(item);
-        });
-    }
-
-    function openSavedChatsModal() {
-        renderSavedChatsList();
-        document.getElementById('saved-chats-modal').classList.add('show');
     }
 
     function buildPlainTextTranscript() {
@@ -992,43 +1185,24 @@
     async function quickCopyConversation() {
         const transcript = buildPlainTextTranscript();
         if (!transcript) {
-            showToast('المحادثة فارغة، اكتب رسالة أولاً');
+            showToast('لا توجد محادثة لنسخها');
             return;
         }
         try {
             await copyTextToClipboard(transcript);
             quickCopyBtn.classList.add('copied');
-            const prevHtml = quickCopyBtn.innerHTML;
-            quickCopyBtn.innerHTML = '✓ تم النسخ';
-            showToast('تم نسخ المحادثة كاملة');
+            const prevText = quickCopyBtn.textContent;
+            quickCopyBtn.textContent = '✓ تم النسخ';
+            showToast('تم نسخ المحادثة');
             setTimeout(() => {
                 quickCopyBtn.classList.remove('copied');
-                quickCopyBtn.innerHTML = prevHtml;
-            }, 1600);
+                quickCopyBtn.textContent = prevText;
+            }, 1500);
         } catch {
-            showToast('تعذر النسخ التلقائي في هذا المتصفح');
+            showToast('تعذر النسخ في هذا المتصفح');
         }
     }
 
-    function exportCurrentChatFile() {
-        const transcript = buildPlainTextTranscript();
-        if (!transcript) {
-            showToast('لا توجد محادثة لتنزيلها');
-            return;
-        }
-        const blob = new Blob([transcript], { type: 'text/plain;charset=utf-8' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = `chathub-${Date.now()}.txt`;
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-        URL.revokeObjectURL(url);
-        showToast('تم تنزيل ملف المحادثة');
-    }
-
-    // استرجاع المحادثة النشطة السابقة عند فتح الصفحة
     if (activeSessionId && savedSessions.length) {
         const foundActive = savedSessions.find(s => s.id === activeSessionId);
         if (foundActive && Array.isArray(foundActive.messages) && foundActive.messages.length) {
@@ -1037,8 +1211,11 @@
         }
     }
 
+    renderGoogleAccountUI();
+    renderSettingsHistoryList();
+
     if (!apiKey) {
-        setTimeout(() => document.getElementById('settings-modal').classList.add('show'), 350);
+        setTimeout(() => openSettings(), 350);
     }
 
     function autoResize(el) {
@@ -1082,6 +1259,9 @@
     function openSettings() {
         document.getElementById('api-key-field').value = apiKey;
         document.getElementById('model-select').value = selectedModel;
+        document.getElementById('google-client-id-field').value = googleClientId;
+        renderGoogleAccountUI();
+        renderSettingsHistoryList();
         document.getElementById('settings-modal').classList.add('show');
     }
 
@@ -1092,13 +1272,15 @@
     function saveSettings() {
         apiKey = document.getElementById('api-key-field').value.trim();
         selectedModel = document.getElementById('model-select').value;
+        googleClientId = document.getElementById('google-client-id-field').value.trim();
         localStorage.setItem('chathub_api_key', apiKey);
         localStorage.setItem('chathub_model', selectedModel);
+        localStorage.setItem(STORAGE_GOOGLE_CLIENT_ID_KEY, googleClientId);
         closeModal('settings-modal');
         showToast('تم حفظ الإعدادات');
     }
 
-    function startNewChat() {
+    function startNewChat(closeSettingsAfter = false) {
         if (currentMessages.length) {
             autoSaveActiveSession();
         }
@@ -1106,7 +1288,9 @@
         currentMessages = [];
         localStorage.removeItem(STORAGE_ACTIVE_ID_KEY);
         renderCurrentMessagesToDom();
-        showToast('بدأت محادثة جديدة');
+        renderSettingsHistoryList();
+        if (closeSettingsAfter) closeModal('settings-modal');
+        showToast('تم إنشاء محادثة جديدة');
     }
 
     function applyQuickPrompt(prefix) {
@@ -1166,7 +1350,7 @@
         return html;
     }
 
-    function addMessageNode(content, isUser, extraTag = '') {
+    function addMessageNode(content, isUser, extraTag = '', rawReplyForCopy = '') {
         if (heroEmpty) heroEmpty.style.display = 'none';
 
         const row = document.createElement('div');
@@ -1183,11 +1367,24 @@
             const modeTag = speedMode === 'deep' ? 'وضع عميق' : 'وضع سريع';
             aiDiv.innerHTML = `
                 <div class="msg-ai-header">
-                    <span>✦ شات هاب</span>
-                    <span class="active-mode-tag">${extraTag || (activeTool + ' • ' + modeTag)}</span>
+                    <div class="msg-ai-meta-left">
+                        <span>✦ شات هاب</span>
+                        <span class="active-mode-tag">${escapeHtml(extraTag || (activeTool + ' • ' + modeTag))}</span>
+                    </div>
+                    <button class="copy-single-btn" type="button">نسخ الرد</button>
                 </div>
                 <div class="ai-body">${content}</div>
             `;
+            const singleBtn = aiDiv.querySelector('.copy-single-btn');
+            singleBtn.onclick = async () => {
+                const textToCopy = rawReplyForCopy || aiDiv.querySelector('.ai-body').innerText;
+                try {
+                    await copyTextToClipboard(textToCopy);
+                    showToast('تم نسخ الرد');
+                } catch {
+                    showToast('تعذر نسخ الرد');
+                }
+            };
             row.appendChild(aiDiv);
         }
 
@@ -1280,9 +1477,21 @@ ${depthRule}
                 autoSaveActiveSession();
 
                 headerEl.innerHTML = `
-                    <span>✦ شات هاب</span>
-                    <span class="active-mode-tag">${escapeHtml(metaLabel)}</span>
+                    <div class="msg-ai-meta-left">
+                        <span>✦ شات هاب</span>
+                        <span class="active-mode-tag">${escapeHtml(metaLabel)}</span>
+                    </div>
+                    <button class="copy-single-btn" type="button">نسخ الرد</button>
                 `;
+                headerEl.querySelector('.copy-single-btn').onclick = async () => {
+                    try {
+                        await copyTextToClipboard(replyText);
+                        showToast('تم نسخ الرد');
+                    } catch {
+                        showToast('تعذر نسخ الرد');
+                    }
+                };
+
                 bodyEl.innerHTML = formatAiText(replyText);
                 chatStream.scrollTop = chatStream.scrollHeight;
                 isSending = false;
