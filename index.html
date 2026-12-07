@@ -348,6 +348,10 @@
             backdrop-filter: blur(16px);
         }
 
+        .composer-shell:focus-within {
+            border-color: rgba(110, 162, 255, 0.55);
+        }
+
         .plus-btn {
             width: 38px;
             height: 38px;
@@ -543,14 +547,14 @@
             line-height: 1.5;
         }
 
-        .modal-card input, .modal-card select {
+        .modal-card input, .modal-card select, .modal-card textarea {
             width: 100%;
             background: #10131b;
             border: 1px solid rgba(255, 255, 255, 0.14);
             border-radius: 12px;
             padding: 10px 12px;
             color: #fff;
-            font-size: 0.88rem;
+            font-size: 0.86rem;
             outline: none;
         }
 
@@ -620,7 +624,7 @@
             display: flex;
             flex-direction: column;
             gap: 7px;
-            max-height: 210px;
+            max-height: 190px;
             overflow-y: auto;
         }
 
@@ -756,7 +760,7 @@
     <div class="hero-empty" id="hero-empty">
         <div class="hero-star">✦</div>
         <h1>هل لديك أي أفكار جديدة لمناقشتها؟</h1>
-        <p class="hero-sub">اسأل شات هاب، وثبّت الموقع على الشاشة الرئيسية من Safari، أو افتح الإعدادات (☰) لإدارة المحادثات.</p>
+        <p class="hero-sub">اسأل شات هاب بنظام جيمناي الكامل، أو ثبّت الموقع من Safari على الآيفون.</p>
     </div>
 </main>
 
@@ -823,7 +827,7 @@
 <!-- نافذة الإعدادات الرئيسية -->
 <div class="modal-backdrop" id="settings-modal" onclick="backdropClose(event, 'settings-modal')">
     <div class="modal-card">
-        <h3>الإعدادات</h3>
+        <h3>الإعدادات ونظام جيمناي</h3>
 
         <div class="settings-section">
             <div class="section-label">المحادثات</div>
@@ -856,6 +860,13 @@
             </select>
         </div>
 
+        <div class="settings-section">
+            <div class="section-label">تعليمات نظام جيمناي المخصصة (System Prompt)</div>
+            <p>يمكنك تعديل قواعد سلوك المساعد أو تركها كما هي مع نظام جيمناي الكامل:</p>
+            <textarea id="custom-system-field" rows="4" placeholder="قواعد إضافية لنظام جيمناي..."></textarea>
+            <button class="mini-btn" type="button" onclick="resetSystemPromptDefault()">استعادة النظام الافتراضي الكامل</button>
+        </div>
+
         <div class="modal-actions">
             <button class="btn-primary" onclick="saveSettings()">حفظ الإعدادات</button>
             <button class="btn-secondary" onclick="closeModal('settings-modal')">إغلاق</button>
@@ -870,6 +881,15 @@
     const STORAGE_ACTIVE_ID_KEY = 'chathub_active_session_id_v1';
     const STORAGE_GOOGLE_USER_KEY = 'chathub_google_user_v1';
     const STORAGE_GOOGLE_CLIENT_ID_KEY = 'chathub_google_client_id_v1';
+    const STORAGE_CUSTOM_SYSTEM_KEY = 'chathub_custom_system_v1';
+
+    const FULL_GEMINI_CORE_SYSTEM = `أنت "شات هاب (Chat Hub)"، مساعد ذكاء اصطناعي متكامل يعمل وفق نظام جيمناي التحليلي والمنهجي.
+
+المبادئ الأساسية للعمل:
+1. فهم القصد بوضوح: حلّل طلب المستخدم في سياق المحادثة الحالية، وتعامَل مع الأخطاء المطبعية أو الصياغة المختصرة بمرونة ودقة دون تعطيل التنفيذ.
+2. جودة الإجابة وشموليتها: قدّم إجابات دقيقة، واضحة، ومنظمة. عند كتابة الأكواد أو السكربتات البرمجية، اكتب كوداً كاملاً، قابلاً للتشغيل، ومنظماً داخل كتل برمجية دون إضافة أنظمة مفاتيح إلا إذا طلب المستخدم ذلك صراحةً.
+3. التنظيم والوضوح: ابدأ بالخلاصة أو التنفيذ المباشر، واستخدم العناوين والقوائم لتسهيل القراءة، وتجنّب الحشو والمقدمات المطولة.
+4. الأسلوب والمهنية: تحدّث بلغة عربية واضحة، متعاونة، وعملية، وابدأ الردود التنفيذية أو البرمجية بعبارة "تم!" بأسلوب واثق.`;
 
     const chatStream = document.getElementById('chat-stream');
     const heroEmpty = document.getElementById('hero-empty');
@@ -884,6 +904,7 @@
     let apiKey = localStorage.getItem('chathub_api_key') || '';
     let selectedModel = localStorage.getItem('chathub_model') || 'auto';
     let googleClientId = localStorage.getItem(STORAGE_GOOGLE_CLIENT_ID_KEY) || '';
+    let customSystemBase = localStorage.getItem(STORAGE_CUSTOM_SYSTEM_KEY) || FULL_GEMINI_CORE_SYSTEM;
     let googleUser = loadGoogleUser();
     let speedMode = 'fast';
     let activeTool = 'تحليل ذكي';
@@ -896,8 +917,8 @@
     document.getElementById('api-key-field').value = apiKey;
     document.getElementById('model-select').value = selectedModel;
     document.getElementById('google-client-id-field').value = googleClientId;
+    document.getElementById('custom-system-field').value = customSystemBase;
 
-    // تهيئة PWA ديناميكياً لرفع إمكانية التثبيت من المتصفح
     function initPwaSupport() {
         try {
             const svgIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192"><rect width="192" height="192" rx="44" fill="#0c1222"/><text x="96" y="122" font-size="86" text-anchor="middle" fill="#8ab4f8">✦</text></svg>`;
@@ -1304,6 +1325,7 @@
         document.getElementById('api-key-field').value = apiKey;
         document.getElementById('model-select').value = selectedModel;
         document.getElementById('google-client-id-field').value = googleClientId;
+        document.getElementById('custom-system-field').value = customSystemBase;
         renderGoogleAccountUI();
         renderSettingsHistoryList();
         document.getElementById('settings-modal').classList.add('show');
@@ -1313,13 +1335,24 @@
         document.getElementById(id).classList.remove('show');
     }
 
+    function resetSystemPromptDefault() {
+        customSystemBase = FULL_GEMINI_CORE_SYSTEM;
+        document.getElementById('custom-system-field').value = customSystemBase;
+        localStorage.setItem(STORAGE_CUSTOM_SYSTEM_KEY, customSystemBase);
+        showToast('تمت استعادة نظام جيمناي الكامل');
+    }
+
     function saveSettings() {
         apiKey = document.getElementById('api-key-field').value.trim();
         selectedModel = document.getElementById('model-select').value;
         googleClientId = document.getElementById('google-client-id-field').value.trim();
+        const sysVal = document.getElementById('custom-system-field').value.trim();
+        customSystemBase = sysVal || FULL_GEMINI_CORE_SYSTEM;
+
         localStorage.setItem('chathub_api_key', apiKey);
         localStorage.setItem('chathub_model', selectedModel);
         localStorage.setItem(STORAGE_GOOGLE_CLIENT_ID_KEY, googleClientId);
+        localStorage.setItem(STORAGE_CUSTOM_SYSTEM_KEY, customSystemBase);
         closeModal('settings-modal');
         showToast('تم حفظ الإعدادات');
     }
@@ -1439,14 +1472,18 @@
 
     function buildSystemPrompt() {
         const depthRule = speedMode === 'deep'
-            ? 'قدّم تحليلاً معمقاً ومنهجياً: حلّل الجذور والأسباب، اذكر الحالات الحدية والأخطاء المحتملة، ثم اختم بخطوات تنفيذ واضحة.'
-            : 'أجب بسرعة ووضوح ومباشرة دون حشو، مع الحفاظ على دقة عالية وترتيب منظم.';
+            ? 'الوضع الحالي: عميق. قدّم تحليلاً منهجياً ومفصلاً، ووضّح الخطوات والحالات الحدية قبل تقديم النتيجة النهائية.'
+            : 'الوضع الحالي: سريع. قدّم إجابة مباشرة، مركزة، وواضحة دون إطالة.';
 
-        return `أنت "شات هاب (Chat Hub)"، مساعد ذكي عربي فائق التحليل والمنطق.
+        const userContext = googleUser && googleUser.name
+            ? `اسم المستخدم المرتبط: ${googleUser.name}.`
+            : '';
+
+        return `${customSystemBase}
+
 الوضع الحالي للأداة: ${activeTool}.
 ${depthRule}
-- ابدأ ردودك التنفيذية أو البرمجية بعبارة "تم!" بأسلوب واثق وعملي.
-- عند كتابة الأكواد أو السكربتات البرمجية، اكتب كوداً كاملاً، واضحاً، ومباشراً دون إضافة أنظمة مفاتيح إلا إذا طلب المستخدم ذلك صراحةً.`;
+${userContext}`;
     }
 
     async function callGeminiWithModel(modelName, payload) {
