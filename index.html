@@ -1,411 +1,128 @@
+
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SENA HUB — Loader</title>
-  <style>
-    :root {
-      --bg: #050507;
-      --surface: #0b0b0e;
-      --surface-2: #121216;
-      --border: #1e1e24;
-      --border-soft: #17171c;
-      --text: #f5f5f7;
-      --muted: #8e8e98;
-      --white-btn: #ffffff;
-      --white-btn-text: #09090b;
-      --accent-dot: #d4d4d8;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      background: var(--bg);
-      color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Kufi Arabic", sans-serif;
-      min-height: 100vh;
-      line-height: 1.5;
-    }
-
-    /* Top Header */
-    .topbar {
-      border-bottom: 1px solid var(--border-soft);
-      background: rgba(5, 5, 7, 0.92);
-      backdrop-filter: blur(10px);
-      position: sticky;
-      top: 0;
-      z-index: 20;
-    }
-
-    .topbar-inner {
-      max-width: 780px;
-      margin: 0 auto;
-      padding: 14px 20px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      text-decoration: none;
-      color: var(--text);
-    }
-
-    .brand-icon {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      display: grid;
-      place-items: center;
-      font-weight: 800;
-      font-size: 14px;
-      letter-spacing: 0.5px;
-    }
-
-    .brand-name {
-      font-size: 18px;
-      font-weight: 700;
-      letter-spacing: -0.3px;
-    }
-
-    .nav-actions {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .nav-btn {
-      height: 36px;
-      padding: 0 14px;
-      border-radius: 10px;
-      font-size: 13px;
-      font-weight: 600;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      transition: 0.18s ease;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-    }
-
-    .nav-btn:hover {
-      background: var(--surface-2);
-      border-color: #2d2d36;
-    }
-
-    .nav-btn.primary {
-      background: var(--white-btn);
-      color: var(--white-btn-text);
-      border-color: var(--white-btn);
-      font-weight: 700;
-    }
-
-    .nav-btn.primary:hover {
-      opacity: 0.92;
-    }
-
-    /* Main Container */
-    .container {
-      max-width: 780px;
-      margin: 0 auto;
-      padding: 44px 20px 72px;
-    }
-
-    .hero {
-      margin-bottom: 34px;
-    }
-
-    .hero h1 {
-      font-size: clamp(34px, 7vw, 54px);
-      font-weight: 800;
-      line-height: 1.08;
-      letter-spacing: -1.2px;
-      margin-bottom: 14px;
-      color: #ffffff;
-    }
-
-    .hero p {
-      color: var(--muted);
-      font-size: 15px;
-      max-width: 540px;
-    }
-
-    /* Main Loader Card */
-    .loader-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      overflow: hidden;
-      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.55);
-    }
-
-    .card-head {
-      padding: 18px 20px;
-      border-bottom: 1px solid var(--border-soft);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .card-head-left {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .card-avatar {
-      width: 38px;
-      height: 38px;
-      border-radius: 10px;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      display: grid;
-      place-items: center;
-      font-weight: 800;
-      font-size: 15px;
-      color: #fff;
-    }
-
-    .card-title {
-      font-size: 15px;
-      font-weight: 700;
-      color: #fff;
-    }
-
-    .card-sub {
-      font-size: 12.5px;
-      color: var(--muted);
-    }
-
-    .step-block {
-      padding: 20px;
-      border-bottom: 1px solid var(--border-soft);
-    }
-
-    .step-block:last-child {
-      border-bottom: none;
-    }
-
-    .step-header {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 15px;
-      font-weight: 700;
-      color: #ffffff;
-      margin-bottom: 12px;
-    }
-
-    .radio-dot {
-      width: 16px;
-      height: 16px;
-      border-radius: 50%;
-      border: 2px solid #52525b;
-      display: grid;
-      place-items: center;
-      flex-shrink: 0;
-    }
-
-    .radio-dot.active {
-      border-color: #ffffff;
-    }
-
-    .radio-dot.active::after {
-      content: "";
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: #ffffff;
-    }
-
-    .code-box {
-      background: #050507;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px 16px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 13px;
-      color: #e4e4e7;
-      overflow-x: auto;
-      white-space: nowrap;
-      direction: ltr;
-      text-align: left;
-      margin-bottom: 14px;
-      user-select: all;
-    }
-
-    .copy-btn {
-      width: 100%;
-      height: 44px;
-      border-radius: 10px;
-      border: none;
-      background: var(--white-btn);
-      color: var(--white-btn-text);
-      font-size: 14px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: 0.16s ease;
-    }
-
-    .copy-btn:hover {
-      background: #e4e4e7;
-    }
-
-    .copy-btn.copied {
-      background: #22c55e;
-      color: #ffffff;
-    }
-
-    .step-desc {
-      color: var(--muted);
-      font-size: 13.5px;
-      margin-right: 26px;
-    }
-
-    .card-footer {
-      padding: 14px 20px;
-      background: #08080b;
-      border-top: 1px solid var(--border-soft);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 10px;
-      font-size: 12.5px;
-      color: var(--muted);
-    }
-
-    .footer-link {
-      color: var(--text);
-      text-decoration: none;
-      font-weight: 600;
-    }
-
-    .footer-link:hover {
-      text-decoration: underline;
-    }
-
-    .toast {
-      position: fixed;
-      bottom: 22px;
-      left: 50%;
-      transform: translateX(-50%) translateY(20px);
-      background: #ffffff;
-      color: #09090b;
-      padding: 10px 18px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 700;
-      opacity: 0;
-      pointer-events: none;
-      transition: 0.22s ease;
-      z-index: 50;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
-    }
-
-    .toast.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DELTA KEY SKIP</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;min-height:100vh;
+ display:flex;align-items:center;justify-content:center;
+ background:radial-gradient(circle at top,#28204a,#090912 65%);
+ color:white;font-family:Arial,sans-serif;
+ padding:20px
+}
+.container{
+ width:100%;max-width:420px;
+ background:#151522;border:1px solid #39304f;
+ border-radius:22px;padding:27px;
+ box-shadow:0 15px 60px #0009;text-align:center
+}
+.logo{
+ width:58px;height:58px;margin:auto;
+ display:grid;place-items:center;
+ background:#7547ec;border-radius:17px;
+ font-size:29px;font-weight:bold
+}
+h1{letter-spacing:3px;margin:15px 0 5px}
+.sub{color:#aaa;font-size:13px}
+.top{display:flex;justify-content:space-between;align-items:center}
+button{
+ border:0;cursor:pointer;font-weight:bold;
+ border-radius:10px;padding:12px;color:white
+}
+.lang{background:#30283f}
+.panel{
+ margin-top:30px;padding:22px;
+ background:#202031;border-radius:17px
+}
+input{
+ width:100%;padding:15px;
+ border:1px solid #48405e;border-radius:10px;
+ background:#11111b;color:white;outline:none;
+ margin:15px 0
+}
+.main{
+ width:100%;background:linear-gradient(90deg,#7547ec,#a04df5);
+ font-size:15px
+}
+.status{font-size:12px;color:#aaa;margin-top:15px}
+footer{color:#777;font-size:11px;margin-top:25px}
+</style>
 </head>
 <body>
-  <header class="topbar">
-    <div class="topbar-inner">
-      <a class="brand" href="#">
-        <div class="brand-icon">S</div>
-        <span class="brand-name">SENA HUB</span>
-      </a>
+<div class="container">
+ <div class="top">
+  <span style="color:#a98aff;font-weight:bold">⚡ DELTA</span>
+  <button class="lang" onclick="toggleLang()" id="lang">عربي</button>
+ </div>
 
-      <nav class="nav-actions">
-        <a class="nav-btn" href="#steps">الخطوات</a>
-        <a class="nav-btn primary" href="https://www.tiktok.com/@mala19868" target="_blank" rel="noopener noreferrer">قناة ماهر</a>
-      </nav>
-    </div>
-  </header>
+ <div class="logo">⚡</div>
+ <h1>KEY SKIP</h1>
+ <p class="sub" id="subtitle">DELTA KEY MANAGEMENT</p>
 
-  <main class="container" id="steps">
-    <section class="hero">
-      <h1>مشغل واحد<br />لكل جولة</h1>
-      <p>انسخ كود التشغيل والصقه في المنفذ الخاص بك لتشغيل السكربت مباشرة داخل اللعبة.</p>
-    </section>
+ <div class="panel">
+  <h3 id="heading">Get Your Key</h3>
+  <p class="sub" id="description">
+   Paste your official Delta key below
+  </p>
 
-    <section class="loader-card" aria-label="Loader Box">
-      <div class="card-head">
-        <div class="card-head-left">
-          <div class="card-avatar">S</div>
-          <div>
-            <div class="card-title">SENA HUB</div>
-            <div class="card-sub">نسخ مباشر • من صنع ماهر</div>
-          </div>
-        </div>
-      </div>
+  <input id="key" type="text"
+   placeholder="Enter your official key">
 
-      <div class="step-block">
-        <div class="step-header">
-          <span class="radio-dot active"></span>
-          <span>انسخ كود التشغيل</span>
-        </div>
+  <button class="main" onclick="copyKey()" id="copy">
+   COPY KEY
+  </button>
 
-        <div class="code-box" id="loaderCode">loadstring(game:HttpGet("https://raw.githubusercontent.com/almastreh14345678-rgb/Vsv/refs/heads/main/Dhh"))()</div>
+  <p class="status" id="status">Ready</p>
+ </div>
 
-        <button class="copy-btn" id="copyBtn" type="button">Copy</button>
-      </div>
+ <footer>DELTA KEY SYSTEM © 2026</footer>
+</div>
 
-      <div class="step-block">
-        <div class="step-header">
-          <span class="radio-dot"></span>
-          <span>الصقه في المنفذ وشغّله</span>
-        </div>
-        <p class="step-desc">افتح المنفذ داخل اللعبة، الصق الكود الذي نسخته، ثم اضغط Execute لفتح الواجهة.</p>
-      </div>
+<script>
+let arabic=false;
 
-      <div class="step-block">
-        <div class="step-header">
-          <span class="radio-dot"></span>
-          <span>اختر النسخة أو أدخل المفتاح عند الطلب</span>
-        </div>
-        <p class="step-desc">اختر النسخة المناسبة لك داخل الواجهة، أو تابع حساب ماهر في تيك توك للحصول على مفتاح النسخة المميزة.</p>
-      </div>
+function toggleLang(){
+ arabic=!arabic;
+ document.documentElement.lang=arabic?"ar":"en";
+ document.documentElement.dir=arabic?"rtl":"ltr";
 
-      <div class="card-footer">
-        <span>متوافق مع الأجهزة والمنفذات المدعومة</span>
-        <a class="footer-link" href="https://www.tiktok.com/@mala19868" target="_blank" rel="noopener noreferrer">@mala19868</a>
-      </div>
-    </section>
-  </main>
+ document.getElementById("lang").textContent=
+ arabic?"English":"عربي";
+ document.getElementById("subtitle").textContent=
+ arabic?"نظام إدارة مفاتيح دلتا":"DELTA KEY MANAGEMENT";
+ document.getElementById("heading").textContent=
+ arabic?"احصل على مفتاحك":"Get Your Key";
+ document.getElementById("description").textContent=
+ arabic?"ضع مفتاح دلتا الرسمي هنا":"Paste your official Delta key below";
+ document.getElementById("key").placeholder=
+ arabic?"أدخل المفتاح الرسمي":"Enter your official key";
+ document.getElementById("copy").textContent=
+ arabic?"نسخ المفتاح":"COPY KEY";
+ document.getElementById("status").textContent=
+ arabic?"جاهز":"Ready";
+}
 
-  <div class="toast" id="toast">تم نسخ الكود بنجاح</div>
+async function copyKey(){
+ const key=document.getElementById("key").value.trim();
+ const status=document.getElementById("status");
 
-  <script>
-    const copyBtn = document.getElementById("copyBtn");
-    const loaderCodeEl = document.getElementById("loaderCode");
-    const toast = document.getElementById("toast");
+ if(!key){
+  status.textContent=arabic?"أدخل المفتاح أولاً":"Enter a key first";
+  return;
+ }
 
-    function showToast(msg) {
-      toast.textContent = msg;
-      toast.classList.add("show");
-      setTimeout(() => toast.classList.remove("show"), 2000);
-    }
-
-    async function copyLoader() {
-      const text = loaderCodeEl.textContent.trim();
-      let copied = false;
-
-      if (navigator.clipboard && window.isSecureContext) {
-        try {
+ try{
+  await navigator.clipboard.writeText(key);
+  status.textContent=arabic?"تم نسخ المفتاح!":"Key copied successfully!";
+ }catch(e){
+  document.getElementById("key").select();
+  status.textContent=arabic?"انسخه يدوياً":"Please copy manually";
+ }
+}
+</script>
+</body>
+</html>
