@@ -717,6 +717,7 @@
             outline: none;
         }
 
+        .modal-card input[type="password"].ltr-field,
         .modal-card input[type="text"].ltr-field {
             direction: ltr;
         }
@@ -1021,9 +1022,8 @@
         </div>
 
         <div class="settings-section">
-            <div class="section-label">رابط الخادم الوسيط (اختياري)</div>
-            <p>إذا كان لديك رابط Worker أو Proxy يربط النموذج بدون مفتاح في المتصفح، ضعه هنا:</p>
-            <input type="text" class="ltr-field" id="proxy-url-field" placeholder="https://your-worker.example.com/chat">
+            <div class="section-label">مفتاح Gemini API والنموذج</div>
+            <input type="password" class="ltr-field" id="api-key-field" placeholder="AIzaSy...">
             <select id="model-select">
                 <option value="gemini-2.5-flash">gemini-2.5-flash</option>
                 <option value="gemini-2.0-flash">gemini-2.0-flash</option>
@@ -1052,9 +1052,6 @@
     const STORAGE_GOOGLE_USER_KEY = 'chathub_google_user_v1';
     const STORAGE_GOOGLE_CLIENT_ID_KEY = 'chathub_google_client_id_v1';
     const STORAGE_CUSTOM_SYSTEM_KEY = 'chathub_custom_system_v1';
-    const STORAGE_PROXY_URL_KEY = 'chathub_proxy_url_v1';
-
-    localStorage.removeItem('chathub_api_key');
 
     const FULL_GEMINI_CORE_SYSTEM = `أنت "شات هاب (Chat Hub)"، مساعد ذكاء اصطناعي متكامل يعمل وفق نظام جيمناي التحليلي والمنهجي.
 
@@ -1079,12 +1076,12 @@
     const headerAvatar = document.getElementById('header-avatar');
     const toastEl = document.getElementById('toast-banner');
 
+    let apiKey = localStorage.getItem('chathub_api_key') || '';
     let selectedModel = localStorage.getItem('chathub_model') || 'gemini-2.5-flash';
     if (selectedModel === 'auto' || selectedModel === 'gemini-3.5-flash-lite') {
         selectedModel = 'gemini-2.5-flash';
         localStorage.setItem('chathub_model', selectedModel);
     }
-    let proxyUrl = localStorage.getItem(STORAGE_PROXY_URL_KEY) || '';
     let googleClientId = localStorage.getItem(STORAGE_GOOGLE_CLIENT_ID_KEY) || '';
     let customSystemBase = localStorage.getItem(STORAGE_CUSTOM_SYSTEM_KEY) || FULL_GEMINI_CORE_SYSTEM;
     let googleUser = loadGoogleUser();
@@ -1098,7 +1095,7 @@
     let currentMessages = [];
     let codeBlocksStore = [];
 
-    document.getElementById('proxy-url-field').value = proxyUrl;
+    document.getElementById('api-key-field').value = apiKey;
     document.getElementById('model-select').value = selectedModel;
     document.getElementById('google-client-id-field').value = googleClientId;
     document.getElementById('custom-system-field').value = customSystemBase;
@@ -1615,7 +1612,7 @@
     }
 
     function openSettings() {
-        document.getElementById('proxy-url-field').value = proxyUrl;
+        document.getElementById('api-key-field').value = apiKey;
         document.getElementById('model-select').value = selectedModel;
         document.getElementById('google-client-id-field').value = googleClientId;
         document.getElementById('custom-system-field').value = customSystemBase;
@@ -1636,13 +1633,13 @@
     }
 
     function saveSettings() {
-        proxyUrl = document.getElementById('proxy-url-field').value.trim();
+        apiKey = document.getElementById('api-key-field').value.trim();
         selectedModel = document.getElementById('model-select').value;
         googleClientId = document.getElementById('google-client-id-field').value.trim();
         const sysVal = document.getElementById('custom-system-field').value.trim();
         customSystemBase = sysVal || FULL_GEMINI_CORE_SYSTEM;
 
-        localStorage.setItem(STORAGE_PROXY_URL_KEY, proxyUrl);
+        localStorage.setItem('chathub_api_key', apiKey);
         localStorage.setItem('chathub_model', selectedModel);
         localStorage.setItem(STORAGE_GOOGLE_CLIENT_ID_KEY, googleClientId);
         localStorage.setItem(STORAGE_CUSTOM_SYSTEM_KEY, customSystemBase);
@@ -1823,27 +1820,24 @@ ${depthRule}
 ${userContext}`;
     }
 
-    async function callModelEndpoint(modelName, payload) {
-        const targetUrl = proxyUrl
-            ? proxyUrl
-            : `[https://generativelanguage.googleapis.com/v1beta/models/$](https://generativelanguage.googleapis.com/v1beta/models/$){encodeURIComponent(modelName)}:generateContent`;
-
+    async function callGeminiWithModel(modelName, payload) {
+        const endpoint = `[https://generativelanguage.googleapis.com/v1beta/models/$](https://generativelanguage.googleapis.com/v1beta/models/$){encodeURIComponent(modelName)}:generateContent?key=${encodeURIComponent(apiKey)}`;
         const controller = new AbortController();
         const timeoutId = setTimeout(() => controller.abort(), 45000);
 
         try {
-            const response = await fetch(targetUrl, {
+            const response = await fetch(endpoint, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ model: modelName, ...payload }),
+                body: JSON.stringify(payload),
                 signal: controller.signal
             });
             const data = await response.json().catch(() => ({}));
             if (!response.ok || data.error) {
-                const msg = data?.error?.message || `HTTP ${response.status} (يلزم ربط خادم وسيط أو مفتاح على الخادم لإتمام الطلب بدون مفتاح في المتصفح)`;
+                const msg = data?.error?.message || `HTTP ${response.status}`;
                 throw new Error(msg);
             }
-            const replyText = data?.reply || data?.candidates?.[0]?.content?.parts?.[0]?.text;
+            const replyText = data?.candidates?.[0]?.content?.parts?.[0]?.text;
             if (!replyText) {
                 throw new Error('لم يتم استلام نص من النموذج.');
             }
@@ -1875,6 +1869,12 @@ ${userContext}`;
         const text = promptBox.value.trim();
         const imgToSend = attachedImage;
         if (!text && !imgToSend) return;
+
+        if (!apiKey) {
+            openSettings();
+            showToast('أدخل مفتاح Gemini API أولاً');
+            return;
+        }
 
         isSending = true;
         sendBtn.disabled = true;
@@ -1921,7 +1921,7 @@ ${userContext}`;
 
         for (const modelName of uniqueModels) {
             try {
-                const replyText = await callModelEndpoint(modelName, payload);
+                const replyText = await callGeminiWithModel(modelName, payload);
                 const modeTag = speedMode === 'deep' ? 'وضع عميق' : 'وضع سريع';
                 const metaLabel = `${activeTool} • ${modeTag} • ${modelName}`;
 
@@ -1954,7 +1954,7 @@ ${userContext}`;
         autoSaveActiveSession();
         const reason = lastError?.name === 'AbortError'
             ? 'انتهت مهلة الانتظار لطول الرد أو بطء الشبكة. جرّب تقسيم الطلب أو الضغط على ↪ أكمل.'
-            : (lastError?.message || 'تحقق من الاتصال بالإنترنت.');
+            : (lastError?.message || 'تحقق من المفتاح أو الاتصال بالإنترنت.');
         bodyEl.innerHTML = `<span style="color:#ff8a80;">تعذر إتمام الطلب: ${escapeHtml(reason)}</span>`;
         isSending = false;
         sendBtn.disabled = false;
