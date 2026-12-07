@@ -279,22 +279,78 @@
             background: rgba(255, 255, 255, 0.16);
         }
 
-        .msg-ai pre {
+        /* صندوق السكربت / الكود مع زر نسخ السكربت في الأعلى */
+        .script-box {
             background: #080a0f;
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 12px;
-            padding: 14px;
-            margin: 10px 0;
-            overflow-x: auto;
+            border: 1px solid rgba(110, 162, 255, 0.22);
+            border-radius: 14px;
+            margin: 12px 0;
+            overflow: hidden;
             direction: ltr;
             text-align: left;
+        }
+
+        .script-toolbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 8px 12px;
+            background: rgba(25, 31, 46, 0.95);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            gap: 8px;
+        }
+
+        .script-lang-label {
+            font-size: 0.74rem;
+            font-weight: 700;
+            color: #9fb8e8;
             font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-            font-size: 0.86rem;
-            line-height: 1.5;
+        }
+
+        .copy-script-btn {
+            background: linear-gradient(135deg, #2b58c8, #4477ee);
+            color: #ffffff;
+            border: 1px solid rgba(138, 180, 248, 0.45);
+            border-radius: 999px;
+            padding: 4px 12px;
+            font-size: 0.76rem;
+            font-weight: 800;
+            font-family: 'Cairo', sans-serif;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            transition: transform 0.15s ease, filter 0.15s ease, background 0.2s ease;
+        }
+
+        .copy-script-btn:hover {
+            filter: brightness(1.1);
+        }
+
+        .copy-script-btn:active {
+            transform: scale(0.95);
+        }
+
+        .copy-script-btn.copied {
+            background: rgba(22, 130, 82, 0.95);
+            border-color: rgba(110, 231, 183, 0.85);
+        }
+
+        .script-box pre {
+            background: transparent;
+            border: none;
+            border-radius: 0;
+            padding: 14px;
+            margin: 0;
+            overflow-x: auto;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 0.85rem;
+            line-height: 1.52;
+            color: #e9effd;
         }
 
         .msg-ai code {
-            font-family: inherit;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
         }
 
         .bottom-dock {
@@ -887,7 +943,7 @@
 
 المبادئ الأساسية للعمل:
 1. فهم القصد بوضوح: حلّل طلب المستخدم في سياق المحادثة الحالية، وتعامَل مع الأخطاء المطبعية أو الصياغة المختصرة بمرونة ودقة دون تعطيل التنفيذ.
-2. جودة الإجابة وشموليتها: قدّم إجابات دقيقة، واضحة، ومنظمة. عند كتابة الأكواد أو السكربتات البرمجية، اكتب كوداً كاملاً، قابلاً للتشغيل، ومنظماً داخل كتل برمجية دون إضافة أنظمة مفاتيح إلا إذا طلب المستخدم ذلك صراحةً.
+2. جودة الإجابة وشموليتها: قدّم إجابات دقيقة، واضحة، ومنظمة. عند كتابة الأكواد أو السكربتات البرمجية، اكتب كوداً كاملاً، قابلاً للتشغيل، ومنظماً داخل كتل برمجية (\`\`\`lang ... \`\`\`) دون إضافة أنظمة مفاتيح إلا إذا طلب المستخدم ذلك صراحةً.
 3. التنظيم والوضوح: ابدأ بالخلاصة أو التنفيذ المباشر، واستخدم العناوين والقوائم لتسهيل القراءة، وتجنّب الحشو والمقدمات المطولة.
 4. الأسلوب والمهنية: تحدّث بلغة عربية واضحة، متعاونة، وعملية، وابدأ الردود التنفيذية أو البرمجية بعبارة "تم!" بأسلوب واثق.`;
 
@@ -913,6 +969,7 @@
     let savedSessions = loadSessionsFromStorage();
     let activeSessionId = localStorage.getItem(STORAGE_ACTIVE_ID_KEY) || '';
     let currentMessages = [];
+    let codeBlocksStore = [];
 
     document.getElementById('api-key-field').value = apiKey;
     document.getElementById('model-select').value = selectedModel;
@@ -1247,6 +1304,29 @@
         document.body.removeChild(helper);
     }
 
+    async function copyScriptByIndex(idx, btnEl) {
+        const codeText = codeBlocksStore[idx];
+        if (!codeText) {
+            showToast('لا يوجد سكربت لنسخه');
+            return;
+        }
+        try {
+            await copyTextToClipboard(codeText);
+            if (btnEl) {
+                btnEl.classList.add('copied');
+                const oldHtml = btnEl.innerHTML;
+                btnEl.innerHTML = '✓ تم نسخ السكربت';
+                setTimeout(() => {
+                    btnEl.classList.remove('copied');
+                    btnEl.innerHTML = oldHtml;
+                }, 1600);
+            }
+            showToast('تم نسخ السكربت');
+        } catch {
+            showToast('تعذر نسخ السكربت');
+        }
+    }
+
     async function quickCopyConversation() {
         const transcript = buildPlainTextTranscript();
         if (!transcript) {
@@ -1409,19 +1489,32 @@
     }
 
     function formatAiText(raw) {
-        const blocks = [];
-        const withPlaceholders = raw.replace(/```([\s\S]*?)```/g, (_, code) => {
-            const idx = blocks.length;
-            blocks.push(`<pre><code>${escapeHtml(code.trim())}</code></pre>`);
-            return `@@CODEBLOCK_${idx}@@`;
+        const placeholders = [];
+        const withPlaceholders = raw.replace(/```([a-zA-Z0-9_-]*)\n?([\s\S]*?)```/g, (_, lang, code) => {
+            const cleanCode = code.replace(/^\n+|\n+$/g, '');
+            const storeIdx = codeBlocksStore.length;
+            codeBlocksStore.push(cleanCode);
+            const tagName = (lang || 'SCRIPT').toUpperCase();
+            const boxHtml = `
+                <div class="script-box">
+                    <div class="script-toolbar">
+                        <span class="script-lang-label">${escapeHtml(tagName)}</span>
+                        <button class="copy-script-btn" type="button" onclick="copyScriptByIndex(${storeIdx}, this)">📋 نسخ السكربت</button>
+                    </div>
+                    <pre><code>${escapeHtml(cleanCode)}</code></pre>
+                </div>
+            `;
+            const phIdx = placeholders.length;
+            placeholders.push(boxHtml);
+            return `@@SCRIPTBOX_${phIdx}@@`;
         });
 
         let html = escapeHtml(withPlaceholders)
             .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
             .replace(/\n/g, '<br>');
 
-        blocks.forEach((block, i) => {
-            html = html.replace(`@@CODEBLOCK_${i}@@`, block);
+        placeholders.forEach((boxHtml, i) => {
+            html = html.replace(`@@SCRIPTBOX_${i}@@`, boxHtml);
         });
 
         return html;
