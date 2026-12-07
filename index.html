@@ -8,8 +8,8 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="شات هاب">
     <title>شات هاب | Chat Hub Pro</title>
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
-    <script src="https://accounts.google.com/gsi/client" async defer></script>
+    <link href="[https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap](https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap)" rel="stylesheet">
+    <script src="[https://accounts.google.com/gsi/client](https://accounts.google.com/gsi/client)" async defer></script>
     <style>
         :root {
             --bg-top: #07090f;
@@ -256,6 +256,12 @@
             flex-wrap: wrap;
         }
 
+        .msg-ai-actions-right {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
         .active-mode-tag {
             font-size: 0.72rem;
             padding: 2px 8px;
@@ -264,9 +270,9 @@
             color: #a8c7fa;
         }
 
-        .copy-single-btn {
+        .copy-single-btn, .continue-reply-btn {
             background: rgba(255, 255, 255, 0.08);
-            border: 1px solid rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.12);
             color: #dce6fa;
             border-radius: 999px;
             padding: 2px 10px;
@@ -275,11 +281,16 @@
             cursor: pointer;
         }
 
-        .copy-single-btn:hover {
+        .continue-reply-btn {
+            background: rgba(76, 141, 255, 0.2);
+            border-color: rgba(138, 180, 248, 0.45);
+            color: #cfe0ff;
+        }
+
+        .copy-single-btn:hover, .continue-reply-btn:hover {
             background: rgba(255, 255, 255, 0.16);
         }
 
-        /* صندوق السكربت / الكود مع زر نسخ السكربت في الأعلى */
         .script-box {
             background: #080a0f;
             border: 1px solid rgba(110, 162, 255, 0.22);
@@ -321,14 +332,6 @@
             align-items: center;
             gap: 5px;
             transition: transform 0.15s ease, filter 0.15s ease, background 0.2s ease;
-        }
-
-        .copy-script-btn:hover {
-            filter: brightness(1.1);
-        }
-
-        .copy-script-btn:active {
-            transform: scale(0.95);
         }
 
         .copy-script-btn.copied {
@@ -943,8 +946,8 @@
 
 المبادئ الأساسية للعمل:
 1. فهم القصد بوضوح: حلّل طلب المستخدم في سياق المحادثة الحالية، وتعامَل مع الأخطاء المطبعية أو الصياغة المختصرة بمرونة ودقة دون تعطيل التنفيذ.
-2. جودة الإجابة وشموليتها: قدّم إجابات دقيقة، واضحة، ومنظمة. عند كتابة الأكواد أو السكربتات البرمجية، اكتب كوداً كاملاً، قابلاً للتشغيل، ومنظماً داخل كتل برمجية (\`\`\`lang ... \`\`\`) دون إضافة أنظمة مفاتيح إلا إذا طلب المستخدم ذلك صراحةً.
-3. التنظيم والوضوح: ابدأ بالخلاصة أو التنفيذ المباشر، واستخدم العناوين والقوائم لتسهيل القراءة، وتجنّب الحشو والمقدمات المطولة.
+2. جودة الإجابة وشموليتها: عند طلب سكربت أو كود، ضع الكود الكامل مباشرة داخل كتلة برمجية (\`\`\`lua ... \`\`\`) ولا تختصر أو توقف وسط الجملة؛ اجعل الشرح قبل الكود سطراً واحداً فقط. لا تضف أنظمة مفاتيح إلا إذا طلب المستخدم ذلك صراحةً.
+3. التنظيم والوضوح: ابدأ بالتنفيذ المباشر، واستخدم العناوين والقوائم لتسهيل القراءة، وتجنّب الحشو والمقدمات المطولة.
 4. الأسلوب والمهنية: تحدّث بلغة عربية واضحة، متعاونة، وعملية، وابدأ الردود التنفيذية أو البرمجية بعبارة "تم!" بأسلوب واثق.`;
 
     const chatStream = document.getElementById('chat-stream');
@@ -978,7 +981,7 @@
 
     function initPwaSupport() {
         try {
-            const svgIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192"><rect width="192" height="192" rx="44" fill="#0c1222"/><text x="96" y="122" font-size="86" text-anchor="middle" fill="#8ab4f8">✦</text></svg>`;
+            const svgIcon = `<svg xmlns="[http://www.w3.org/2000/svg](http://www.w3.org/2000/svg)" viewBox="0 0 192 192"><rect width="192" height="192" rx="44" fill="#0c1222"/><text x="96" y="122" font-size="86" text-anchor="middle" fill="#8ab4f8">✦</text></svg>`;
             const iconDataUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgIcon);
 
             const appleLink = document.createElement('link');
@@ -1074,7 +1077,7 @@
     }
 
     async function fetchGoogleUserInfo(accessToken) {
-        const res = await fetch('https://www.googleapis.com/oauth2/v3/userinfo', {
+        const res = await fetch('[https://www.googleapis.com/oauth2/v3/userinfo](https://www.googleapis.com/oauth2/v3/userinfo)', {
             headers: { Authorization: `Bearer ${accessToken}` }
         });
         if (!res.ok) throw new Error('تعذر جلب بيانات حساب Google');
@@ -1241,6 +1244,7 @@
 
     function renderCurrentMessagesToDom() {
         chatStream.innerHTML = '';
+        codeBlocksStore = [];
         if (!currentMessages.length) {
             chatStream.appendChild(heroEmpty);
             heroEmpty.style.display = 'flex';
@@ -1443,6 +1447,7 @@
         }
         activeSessionId = '';
         currentMessages = [];
+        codeBlocksStore = [];
         localStorage.removeItem(STORAGE_ACTIVE_ID_KEY);
         renderCurrentMessagesToDom();
         renderSettingsHistoryList();
@@ -1520,6 +1525,30 @@
         return html;
     }
 
+    function wireAiHeaderButtons(aiDiv, rawReplyText) {
+        const singleBtn = aiDiv.querySelector('.copy-single-btn');
+        if (singleBtn) {
+            singleBtn.onclick = async () => {
+                const textToCopy = rawReplyText || aiDiv.querySelector('.ai-body').innerText;
+                try {
+                    await copyTextToClipboard(textToCopy);
+                    showToast('تم نسخ الرد');
+                } catch {
+                    showToast('تعذر نسخ الرد');
+                }
+            };
+        }
+
+        const continueBtn = aiDiv.querySelector('.continue-reply-btn');
+        if (continueBtn) {
+            continueBtn.onclick = () => {
+                if (isSending) return;
+                promptBox.value = 'أكمل ما توقفت عنده بالضبط، وإذا كان هناك سكربت ضعه كاملاً داخل بلوك ```lua دون تكرار ما سبق.';
+                sendPrompt();
+            };
+        }
+    }
+
     function addMessageNode(content, isUser, extraTag = '', rawReplyForCopy = '') {
         if (heroEmpty) heroEmpty.style.display = 'none';
 
@@ -1541,20 +1570,14 @@
                         <span>✦ شات هاب</span>
                         <span class="active-mode-tag">${escapeHtml(extraTag || (activeTool + ' • ' + modeTag))}</span>
                     </div>
-                    <button class="copy-single-btn" type="button">نسخ الرد</button>
+                    <div class="msg-ai-actions-right">
+                        <button class="continue-reply-btn" type="button" title="إكمال الرد أو السكربت">↪ أكمل</button>
+                        <button class="copy-single-btn" type="button">نسخ الرد</button>
+                    </div>
                 </div>
                 <div class="ai-body">${content}</div>
             `;
-            const singleBtn = aiDiv.querySelector('.copy-single-btn');
-            singleBtn.onclick = async () => {
-                const textToCopy = rawReplyForCopy || aiDiv.querySelector('.ai-body').innerText;
-                try {
-                    await copyTextToClipboard(textToCopy);
-                    showToast('تم نسخ الرد');
-                } catch {
-                    showToast('تعذر نسخ الرد');
-                }
-            };
+            wireAiHeaderButtons(aiDiv, rawReplyForCopy);
             row.appendChild(aiDiv);
         }
 
@@ -1581,21 +1604,29 @@ ${userContext}`;
 
     async function callGeminiWithModel(modelName, payload) {
         const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(modelName)}:generateContent?key=${encodeURIComponent(apiKey)}`;
-        const response = await fetch(endpoint, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(payload)
-        });
-        const data = await response.json().catch(() => ({}));
-        if (!response.ok || data.error) {
-            const msg = data?.error?.message || `HTTP ${response.status}`;
-            throw new Error(msg);
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), 45000);
+
+        try {
+            const response = await fetch(endpoint, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload),
+                signal: controller.signal
+            });
+            const data = await response.json().catch(() => ({}));
+            if (!response.ok || data.error) {
+                const msg = data?.error?.message || `HTTP ${response.status}`;
+                throw new Error(msg);
+            }
+            const replyText = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+            if (!replyText) {
+                throw new Error('لم يتم استلام نص من النموذج.');
+            }
+            return replyText;
+        } finally {
+            clearTimeout(timeoutId);
         }
-        const replyText = data?.candidates?.[0]?.content?.parts?.[0]?.text;
-        if (!replyText) {
-            throw new Error('لم يتم استلام نص من النموذج.');
-        }
-        return replyText;
     }
 
     async function sendPrompt() {
@@ -1620,9 +1651,10 @@ ${userContext}`;
 
         const pendingRow = addMessageNode('جاري تحليل الطلب وصياغة الإجابة...', false);
         const bodyEl = pendingRow.querySelector('.ai-body');
+        const aiDiv = pendingRow.querySelector('.msg-ai');
         const headerEl = pendingRow.querySelector('.msg-ai-header');
 
-        const apiContents = currentMessages.slice(-10).map(m => ({
+        const apiContents = currentMessages.slice(-8).map(m => ({
             role: m.role === 'user' ? 'user' : 'model',
             parts: [{ text: m.text }]
         }));
@@ -1658,16 +1690,12 @@ ${userContext}`;
                         <span>✦ شات هاب</span>
                         <span class="active-mode-tag">${escapeHtml(metaLabel)}</span>
                     </div>
-                    <button class="copy-single-btn" type="button">نسخ الرد</button>
+                    <div class="msg-ai-actions-right">
+                        <button class="continue-reply-btn" type="button" title="إكمال الرد أو السكربت">↪ أكمل</button>
+                        <button class="copy-single-btn" type="button">نسخ الرد</button>
+                    </div>
                 `;
-                headerEl.querySelector('.copy-single-btn').onclick = async () => {
-                    try {
-                        await copyTextToClipboard(replyText);
-                        showToast('تم نسخ الرد');
-                    } catch {
-                        showToast('تعذر نسخ الرد');
-                    }
-                };
+                wireAiHeaderButtons(aiDiv, replyText);
 
                 bodyEl.innerHTML = formatAiText(replyText);
                 chatStream.scrollTop = chatStream.scrollHeight;
@@ -1681,7 +1709,10 @@ ${userContext}`;
 
         currentMessages.pop();
         autoSaveActiveSession();
-        bodyEl.innerHTML = `<span style="color:#ff8a80;">تعذر إتمام الطلب: ${escapeHtml(lastError?.message || 'تحقق من الاتصال بالإنترنت ومفتاح API.')}</span>`;
+        const reason = lastError?.name === 'AbortError'
+            ? 'انتهت مهلة الانتظار لطول الرد أو بطء الشبكة. جرّب تقسيم الطلب أو الضغط على ↪ أكمل.'
+            : (lastError?.message || 'تحقق من الاتصال بالإنترنت ومفتاح API.');
+        bodyEl.innerHTML = `<span style="color:#ff8a80;">تعذر إتمام الطلب: ${escapeHtml(reason)}</span>`;
         isSending = false;
         sendBtn.disabled = false;
     }
