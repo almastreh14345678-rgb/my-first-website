@@ -3,6 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#07090f">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="شات هاب">
     <title>شات هاب | Chat Hub Pro</title>
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
     <script src="https://accounts.google.com/gsi/client" async defer></script>
@@ -752,7 +756,7 @@
     <div class="hero-empty" id="hero-empty">
         <div class="hero-star">✦</div>
         <h1>هل لديك أي أفكار جديدة لمناقشتها؟</h1>
-        <p class="hero-sub">اسأل شات هاب، انسخ المحادثة بزر (نسخ)، أو افتح الإعدادات (☰) لإنشاء محادثة جديدة أو ربط حساب Google.</p>
+        <p class="hero-sub">اسأل شات هاب، وثبّت الموقع على الشاشة الرئيسية من Safari، أو افتح الإعدادات (☰) لإدارة المحادثات.</p>
     </div>
 </main>
 
@@ -816,12 +820,11 @@
     </div>
 </div>
 
-<!-- نافذة الإعدادات الرئيسية (محادثاتي القديمة + محادثة جديدة + حساب Google + API) -->
+<!-- نافذة الإعدادات الرئيسية -->
 <div class="modal-backdrop" id="settings-modal" onclick="backdropClose(event, 'settings-modal')">
     <div class="modal-card">
         <h3>الإعدادات</h3>
 
-        <!-- إنشاء محادثة جديدة -->
         <div class="settings-section">
             <div class="section-label">المحادثات</div>
             <div class="modal-actions">
@@ -831,7 +834,6 @@
             <div class="history-list" id="settings-history-list"></div>
         </div>
 
-        <!-- ربط حساب Google -->
         <div class="settings-section">
             <div class="section-label">حساب Google</div>
             <div id="google-account-status"></div>
@@ -843,7 +845,6 @@
             </button>
         </div>
 
-        <!-- مفتاح Gemini API والنموذج -->
         <div class="settings-section">
             <div class="section-label">مفتاح Gemini API والنموذج</div>
             <input type="password" id="api-key-field" placeholder="AIzaSy...">
@@ -895,6 +896,49 @@
     document.getElementById('api-key-field').value = apiKey;
     document.getElementById('model-select').value = selectedModel;
     document.getElementById('google-client-id-field').value = googleClientId;
+
+    // تهيئة PWA ديناميكياً لرفع إمكانية التثبيت من المتصفح
+    function initPwaSupport() {
+        try {
+            const svgIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192"><rect width="192" height="192" rx="44" fill="#0c1222"/><text x="96" y="122" font-size="86" text-anchor="middle" fill="#8ab4f8">✦</text></svg>`;
+            const iconDataUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgIcon);
+
+            const appleLink = document.createElement('link');
+            appleLink.rel = 'apple-touch-icon';
+            appleLink.href = iconDataUrl;
+            document.head.appendChild(appleLink);
+
+            const manifestObj = {
+                name: 'شات هاب | Chat Hub Pro',
+                short_name: 'شات هاب',
+                start_url: './',
+                display: 'standalone',
+                background_color: '#07090f',
+                theme_color: '#07090f',
+                icons: [
+                    { src: iconDataUrl, sizes: '192x192', type: 'image/svg+xml' },
+                    { src: iconDataUrl, sizes: '512x512', type: 'image/svg+xml' }
+                ]
+            };
+            const manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
+            const manifestUrl = URL.createObjectURL(manifestBlob);
+            const manifestLink = document.createElement('link');
+            manifestLink.rel = 'manifest';
+            manifestLink.href = manifestUrl;
+            document.head.appendChild(manifestLink);
+
+            if ('serviceWorker' in navigator && window.isSecureContext) {
+                const swCode = `
+                    self.addEventListener('install', () => self.skipWaiting());
+                    self.addEventListener('activate', (e) => e.waitUntil(self.clients.claim()));
+                `;
+                const swBlob = new Blob([swCode], { type: 'application/javascript' });
+                const swUrl = URL.createObjectURL(swBlob);
+                navigator.serviceWorker.register(swUrl).catch(() => {});
+            }
+        } catch {}
+    }
+    initPwaSupport();
 
     function showToast(msg) {
         toastEl.textContent = msg;
@@ -1456,6 +1500,9 @@ ${depthRule}
         const payload = {
             systemInstruction: {
                 parts: [{ text: buildSystemPrompt() }]
+            },
+            generationConfig: {
+                maxOutputTokens: 8192
             },
             contents: apiContents
         };
