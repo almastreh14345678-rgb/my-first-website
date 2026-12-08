@@ -4,8 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <meta name="theme-color" content="#0b0d14">
-    <title>Gemini Delta Studio | سحب وجه السكربت وتخطي مفتاح دلتا</title>
-    <meta name="description" content="استوديو ذكي لسحب وجه السكربت وأكواده وتخطي مفتاح هاك دلتا عبر baconbypass.xyz.">
+    <title>Gemini Delta Studio | سحب وجه السكربت وأداة فتح Bypass</title>
+    <meta name="description" content="استوديو ذكي لسحب وجه السكربت وأكواده وتجهيز روابط التخطي لـ baconbypass.xyz.">
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
     <style>
         :root {
@@ -113,7 +113,6 @@
             cursor: pointer;
         }
 
-        /* صندوق تخطي مفتاح دلتا عبر baconbypass.xyz */
         .bypass-panel {
             background: rgba(19, 23, 34, 0.94);
             border: 1px solid rgba(197, 138, 249, 0.3);
@@ -500,7 +499,7 @@
             <div class="gem-spark">✦</div>
             <div>
                 <div class="brand-name">Gemini Delta Studio</div>
-                <div class="brand-tag">تخطي مفتاح دلتا + سحب وجه السكربت وأكواده</div>
+                <div class="brand-tag">نسخ سريع للرابط + فتح baconbypass.xyz + دمج السكربت</div>
             </div>
         </div>
         <div class="nav-actions">
@@ -509,9 +508,9 @@
         </div>
     </header>
 
-    <section class="bypass-panel" aria-label="تخطي مفتاح دلتا">
+    <section class="bypass-panel" aria-label="تجهيز رابط التخطي">
         <div class="bypass-head">
-            <span>🔓 تخطي مفتاح هاك دلتا (baconbypass.xyz)</span>
+            <span>🔗 تجهيز الرابط لـ baconbypass.xyz</span>
             <span id="bypass-status-text" style="color: var(--text-secondary);">جاهز</span>
         </div>
         <div class="bypass-row">
@@ -519,7 +518,7 @@
                 type="url"
                 class="bypass-input"
                 id="delta-key-link-input"
-                placeholder="اكتب أو الصق رابط مفتاح دلتا هنا..."
+                placeholder="اكتب أو الصق رابط المفتاح هنا..."
                 oninput="onKeyLinkChange(this.value)"
             >
             <button class="bypass-go-btn" type="button" onclick="launchDeltaBypass()">نسخ وفتح Bypass</button>
@@ -529,7 +528,7 @@
                 type="text"
                 class="bypass-input"
                 id="bypassed-key-result"
-                placeholder="الصق المفتاح بعد التخطي لدمجه في السكربت (اختياري)..."
+                placeholder="الصق المفتاح بعد إتمام التخطي لدمجه في السكربت..."
                 oninput="onBypassedKeyChange(this.value)"
             >
             <button class="ghost-btn" type="button" onclick="applyBypassKeyToScript()">دمج المفتاح</button>
@@ -560,7 +559,7 @@
                 class="gem-textarea"
                 id="prompt-box"
                 rows="1"
-                placeholder="اكتب رابط مفتاح دلتا، أو الصق سكربتاً لدمج وجهه وأكواده..."
+                placeholder="اكتب رابط المفتاح أو الصق سكربتاً..."
                 oninput="resizeBox(this)"
                 onkeydown="onPromptKey(event)"
             ></textarea>
@@ -573,8 +572,8 @@
 
 <script>
     const BYPASS_PORTAL_URL = 'https://baconbypass.xyz';
-    const STORAGE_CHAT = 'gem_delta_chat_v9';
-    const STORAGE_STATE = 'gem_delta_script_state_v9';
+    const STORAGE_CHAT = 'gem_delta_chat_v10';
+    const STORAGE_STATE = 'gem_delta_script_state_v10';
 
     const DEFAULT_STATE = {
         active: false,
@@ -630,7 +629,7 @@
         return [
             {
                 role: 'ai',
-                text: 'أهلاً بك ✦\nأضفت أداة تخطي مفتاح دلتا عبر baconbypass.xyz مع نسخ وتعبئة الرابط تلقائياً، بالإضافة لسحب وجه السكربت وأكواده في صناديق صغيرة قابلة للتوسيع.',
+                text: 'أهلاً بك ✦\nبسبب حماية المتصفح و Cloudflare Turnstile لا يمكن لموقع خارجي تعبئة خانة baconbypass.xyz أو ضغط زرها تلقائياً نيابة عنك؛ لذلك يجهز الموقع الرابط وينسخه للحافظة ويفتح baconbypass.xyz لتلصقه بضغطة Paste وتضغط Bypass now ->.',
                 code: null
             }
         ];
@@ -654,7 +653,7 @@
         if (stEl) {
             stEl.textContent = scriptState.bypassedKey
                 ? 'تم حفظ المفتاح المتخطّى'
-                : (scriptState.lastKeyLink ? 'رابط المفتاح جاهز' : 'جاهز');
+                : (scriptState.lastKeyLink ? 'الرابط منسوخ وجاهز للصق' : 'جاهز');
         }
     }
 
@@ -694,7 +693,7 @@
     async function launchDeltaBypass(explicitUrl) {
         const rawUrl = (explicitUrl || document.getElementById('delta-key-link-input').value || '').trim();
         if (!rawUrl) {
-            showToast('اكتب أو الصق رابط مفتاح دلتا أولاً');
+            showToast('اكتب أو الصق الرابط أولاً');
             return;
         }
         scriptState.lastKeyLink = rawUrl;
@@ -703,8 +702,7 @@
         syncBypassInputs();
 
         const copied = await copyToClipboard(rawUrl);
-        const targetUrl = `${BYPASS_PORTAL_URL}/?url=${encodeURIComponent(rawUrl)}`;
-        window.open(targetUrl, '_blank', 'noopener,noreferrer');
+        window.open(`${BYPASS_PORTAL_URL}/?url=${encodeURIComponent(rawUrl)}`, '_blank', 'noopener,noreferrer');
         showToast(copied ? 'تم نسخ الرابط وفتح baconbypass.xyz' : 'تم فتح baconbypass.xyz');
     }
 
@@ -737,7 +735,7 @@
             return;
         }
         const items = [`الوجه: ${scriptState.hubTitle}`];
-        if (scriptState.lastKeyLink) items.push('رابط مفتاح دلتا محفوظ');
+        if (scriptState.lastKeyLink) items.push('رابط التخطي محفوظ');
         if (scriptState.bypassedKey) items.push('مفتاح متخطّى مدمج');
         if (scriptState.importedRawScripts.length) items.push(`أكواد (${scriptState.importedRawScripts.length})`);
         if (scriptState.espRoles) items.push('ESP قاتل/شريف');
@@ -786,7 +784,7 @@
         chatHistory = [
             {
                 role: 'ai',
-                text: 'تمت إعادة التعيين ✦ الصق رابط مفتاح دلتا أو سكربتاً.',
+                text: 'تمت إعادة التعيين ✦ الصق رابط المفتاح أو سكربتاً.',
                 code: null
             }
         ];
@@ -1237,7 +1235,7 @@
                 syncBypassInputs();
                 await copyToClipboard(foundUrl);
                 window.open(`${BYPASS_PORTAL_URL}/?url=${encodeURIComponent(foundUrl)}`, '_blank', 'noopener,noreferrer');
-                changes.push(`تم نسخ رابط المفتاح وفتح ${BYPASS_PORTAL_URL} لتخطي مفتاح دلتا`);
+                changes.push(`تم نسخ الرابط للحافظة وفتح ${BYPASS_PORTAL_URL} لتلصقه بضغطة Paste`);
             }
 
             if (looksLikeLuaCode(text)) {
