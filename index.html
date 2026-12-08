@@ -497,7 +497,7 @@
             <div class="gem-spark">✦</div>
             <div>
                 <div class="brand-name">Gemini Delta Studio</div>
-                <div class="brand-tag">واجهة لوحة SENA MM2 + تراكم المزايا + تحليل الصور</div>
+                <div class="brand-tag">واجهة SENA MM2 + أزرار X و - وفتح + إيقاف تلقائي</div>
             </div>
         </div>
         <div class="nav-actions">
@@ -515,10 +515,9 @@
     </div>
 
     <div class="suggestions-row">
-        <button class="suggest-pill" type="button" onclick="quickSend('سو لي سكربت بواجهة SENA MM2 فيه التقاط السلاح وتجميع العملات وكشف القاتل والشريف')">✦ واجهة SENA MM2 كاملة</button>
-        <button class="suggest-pill" type="button" onclick="quickSend('أضف عليه كشف الأبرياء والسرعة 75')">+ أضف كشف الأبرياء وسرعة 75</button>
-        <button class="suggest-pill" type="button" onclick="quickSend('أضف عليه اختراق الجدران Noclip وطيران Fly')">+ أضف Noclip و Fly</button>
-        <button class="suggest-pill" type="button" onclick="quickSend('أضف عليه قسم معلومات اللاعب وطرد الهدف')">+ أضف لوحة اللاعب</button>
+        <button class="suggest-pill" type="button" onclick="quickSend('صلح كشف القاتل والشريف وخلي لما أشغل السكربت لا تخلي المميزات تشتغل لحاله وضيف زر X لإلغاء الواجهة وزر - لإخفاء النافذة وزر فتح لإظهارها')">✦ تطبيق التعديلات كاملة</button>
+        <button class="suggest-pill" type="button" onclick="quickSend('أضف عليه تجميع العملات الآمن والتقاط السلاح')">+ أضف العملات والسلاح</button>
+        <button class="suggest-pill" type="button" onclick="quickSend('أضف عليه سرعة 80 واختراق الجدران Noclip')">+ أضف السرعة و Noclip</button>
     </div>
 
     <main class="chat-feed" id="chat-feed"></main>
@@ -537,7 +536,7 @@
                 class="gem-textarea"
                 id="prompt-box"
                 rows="1"
-                placeholder="اطلب الواجهة أو قل (أضف عليه كذا...) أو أرفق صورة..."
+                placeholder="اكتب تعديلك كامل هنا بدون اختصار..."
                 oninput="resizeBox(this)"
                 onkeydown="onPromptKey(event)"
             ></textarea>
@@ -553,7 +552,7 @@
             <button class="ghost-btn" type="button" onclick="closeSettings()">✕</button>
         </div>
         <p class="modal-desc">
-            يبني المحرك المدمج واجهة لوحة التحكم الكاملة (أقسام علوية، مفاتيح تبديل منزلقة، شريط مدى، وقسم معلومات اللاعب) ويحافظ على كل ميزة تضيفها. ويمكنك أيضاً ربط مفتاح Gemini API:
+            المحرك المدمج يبني السكربت ويدعم أزرار X و - وفتح وإصلاح كشف القاتل والشريف مع إيقاف التشغيل التلقائي. ويمكنك إضافة مفتاح Gemini API اختيارياً:
         </p>
         <input type="password" class="modal-key-input" id="api-key-input" placeholder="AIzaSy... (اختياري)">
         <div style="display:flex;gap:8px;justify-content:flex-end;">
@@ -566,22 +565,21 @@
 <div class="toast" id="toast"></div>
 
 <script>
-    const STORAGE_CHAT = 'gem_delta_chat_v4';
-    const STORAGE_STATE = 'gem_delta_script_state_v4';
+    const STORAGE_CHAT = 'gem_delta_chat_v5';
+    const STORAGE_STATE = 'gem_delta_script_state_v5';
     const STORAGE_API = 'gem_delta_api_key_v1';
 
     const DEFAULT_STATE = {
         active: false,
         hubTitle: 'SENA MM2',
-        speed: 16,
+        speed: 65,
         rangeMeters: 120,
         autoGun: false,
         safeCoins: false,
         espInnocent: false,
-        espRoles: false,
+        espRoles: true,
         noclip: false,
         fly: false,
-        aim: false,
         playerPanel: true,
         customNotes: []
     };
@@ -615,7 +613,7 @@
         return [
             {
                 role: 'ai',
-                text: 'أهلاً بك يا ماهر ✦\nالآن الـ AI يبني واجهة لوحة التحكم الكاملة بنظام SENA MM2 (تبويبات علوية، مفاتيح تبديل منزلقة Toggle Switches، شريط مدى، ولوحة اللاعب)، وعندما تقول (أضف عليه كذا...) يضيفها فوق نفس السكربت الحالي دون أن يبدأ سكربتاً جديداً.',
+                text: 'أهلاً بك يا ماهر ✦\nتم ضبط النظام بحيث لا يقص كلامك أبداً، ولا يشغّل أي ميزة تلقائياً عند فتح السكربت، مع إصلاح كشف القاتل والشريف وإضافة أزرار (X) و (-) وزر (فتح).',
                 code: null
             }
         ];
@@ -638,18 +636,16 @@
             return;
         }
         const items = [];
-        if (scriptState.autoGun) items.push('التقاط السلاح');
-        if (scriptState.safeCoins) items.push('تجميع العملات الآمن');
-        if (scriptState.espInnocent) items.push('كشف الأبرياء');
-        if (scriptState.espRoles) items.push('كشف القاتل والشريف');
-        if (scriptState.speed > 16) items.push(`السرعة ${scriptState.speed}`);
-        if (scriptState.noclip) items.push('Noclip');
-        if (scriptState.fly) items.push('Fly');
-        if (scriptState.aim) items.push('Aim');
-        if (scriptState.playerPanel) items.push('لوحة اللاعب');
+        if (scriptState.espRoles) items.push('كشف القاتل والشريف (OFF عند البدء)');
+        if (scriptState.espInnocent) items.push('كشف الأبرياء (OFF عند البدء)');
+        if (scriptState.autoGun) items.push('التقاط السلاح (OFF عند البدء)');
+        if (scriptState.safeCoins) items.push('تجميع العملات (OFF عند البدء)');
+        if (scriptState.noclip) items.push('Noclip (OFF عند البدء)');
+        if (scriptState.fly) items.push('Fly (OFF عند البدء)');
+        items.push('أزرار X و - وفتح');
         if (scriptState.customNotes.length) items.push(...scriptState.customNotes.slice(-2));
 
-        modsEl.textContent = items.length ? items.join(' • ') : 'واجهة SENA MM2';
+        modsEl.textContent = items.join(' • ');
         bar.classList.add('show');
     }
 
@@ -679,9 +675,9 @@
     }
 
     function startFreshScript() {
-        scriptState = { ...DEFAULT_STATE, customNotes: [] };
+        scriptState = { ...DEFAULT_STATE, active: true, customNotes: [] };
         saveScriptState();
-        showToast('تم بدء سكربت جديد من الصفر');
+        showToast('بدأنا سكربتاً جديداً');
     }
 
     function resetAll() {
@@ -690,7 +686,7 @@
         chatHistory = [
             {
                 role: 'ai',
-                text: 'تم بدء جلسة جديدة ✦ اكتب ما تريد أو أرفق صورة الواجهة.',
+                text: 'تمت إعادة التعيين ✦ اكتب طلبك أو أرفق صورة.',
                 code: null
             }
         ];
@@ -732,16 +728,9 @@
                 const c = document.createElement('canvas');
                 c.width = w;
                 c.height = h;
-                const ctx = c.getContext('2d');
-                ctx.drawImage(img, 0, 0, w, h);
+                c.getContext('2d').drawImage(img, 0, 0, w, h);
                 const dataUrl = c.toDataURL('image/jpeg', 0.85);
-
-                attachedImg = {
-                    dataUrl,
-                    base64: dataUrl.split(',')[1],
-                    mimeType: 'image/jpeg'
-                };
-
+                attachedImg = { dataUrl, base64: dataUrl.split(',')[1], mimeType: 'image/jpeg' };
                 document.getElementById('img-thumb').src = dataUrl;
                 document.getElementById('img-caption').textContent = `صورة جاهزة (${img.width}×${img.height})`;
                 document.getElementById('img-strip').classList.add('show');
@@ -773,7 +762,7 @@
             const codeBlock = m.code ? `
                 <div class="lua-box">
                     <div class="lua-topbar">
-                        <span class="lua-badge">Delta Luau • SENA MM2 Dashboard</span>
+                        <span class="lua-badge">Delta Luau • SENA MM2 Fixed</span>
                         <div class="lua-actions">
                             <button class="lua-btn" type="button" onclick="copyCode(${i})">📋 نسخ</button>
                             <button class="lua-btn save" type="button" onclick="downloadCode(${i})">⬇ .lua</button>
@@ -824,7 +813,7 @@
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
-        a.download = `sena_mm2_hub_${Date.now()}.lua`;
+        a.download = `sena_mm2_fixed_${Date.now()}.lua`;
         document.body.appendChild(a);
         a.click();
         document.body.removeChild(a);
@@ -836,7 +825,7 @@
         const t = userText.toLowerCase();
         const explicitNew = /(سكربت جديد|ابدأ من جديد|امسح السابق|من الصفر|new script|reset script)/.test(t);
         const isAdditiveEdit = scriptState.active && !explicitNew && (
-            /(أضف|اضف|زيد|حط|ضيف|عدل|غير|شيل|احذف|على السكربت|عليه|معاه|وكمان|بعد|add|more|also|update|change|include)/.test(t) ||
+            /(أضف|اضف|زيد|حط|ضيف|عدل|غير|صلح|خلي|شيل|احذف|على السكربت|عليه|معاه|وكمان|بعد|add|more|also|update|change|fix)/.test(t) ||
             Boolean(img)
         );
 
@@ -844,9 +833,6 @@
             scriptState = {
                 ...DEFAULT_STATE,
                 active: true,
-                autoGun: true,
-                safeCoins: true,
-                espRoles: true,
                 customNotes: []
             };
         } else {
@@ -870,13 +856,19 @@
             scriptState.espInnocent = true;
         }
         if (/قاتل|شريف|murder|sheriff|esp|كشف/.test(t)) {
-            if (!scriptState.espRoles) addedNow.push('كشف القاتل والشريف (ESP)');
             scriptState.espRoles = true;
+            addedNow.push('إصلاح كشف القاتل والشريف (ESP)');
+        }
+        if (/تشتغل لحاله|لحالها|تلقائ|auto|off|ايقاف|إيقاف/.test(t)) {
+            addedNow.push('إيقاف التشغيل التلقائي للميزات عند فتح السكربت');
+        }
+        if (/\bx\b|إلغاء|الغاء|اغلاق|إغلاق|close/.test(t) || /-|إخفاء|اخفاء|فتح|minimize|hide|open/.test(t)) {
+            addedNow.push('زر (X) لإلغاء الواجهة وزر (-) لإخفائها وزر (فتح) لإظهارها');
         }
         if (/speed|سرع|walkspeed|ركض|جري/.test(t) || numVal) {
-            const nextSpd = numVal || (scriptState.speed > 16 ? scriptState.speed : 65);
-            addedNow.push(`السرعة (${nextSpd})`);
+            const nextSpd = numVal || scriptState.speed;
             scriptState.speed = nextSpd;
+            addedNow.push(`السرعة (${nextSpd})`);
         }
         if (/noclip|جدران|اختراق|تعدي/.test(t)) {
             if (!scriptState.noclip) addedNow.push('اختراق الجدران (Noclip)');
@@ -886,20 +878,12 @@
             if (!scriptState.fly) addedNow.push('الطيران (Fly)');
             scriptState.fly = true;
         }
-        if (/aim|تصويب|fov|ايم/.test(t)) {
-            if (!scriptState.aim) addedNow.push('مساعدة التصويب');
-            scriptState.aim = true;
-        }
-        if (/لاعب|طرد|معلومات|player/.test(t)) {
-            scriptState.playerPanel = true;
-            addedNow.push('لوحة معلومات اللاعب وطرد الهدف');
-        }
 
         if (addedNow.length === 0 && userText.trim()) {
-            const shortNote = userText.trim().slice(0, 32);
-            if (!scriptState.customNotes.includes(shortNote)) {
-                scriptState.customNotes.push(shortNote);
-                addedNow.push(`ميزة: ${shortNote}`);
+            const fullNote = userText.trim();
+            if (!scriptState.customNotes.includes(fullNote)) {
+                scriptState.customNotes.push(fullNote);
+                addedNow.push(fullNote);
             }
         }
 
@@ -911,6 +895,7 @@
         const s = scriptState;
         const lines = [
             `-- SENA MM2 Style Dashboard | Delta Executor Luau`,
+            `-- جميع المميزات تبدأ مطفأة (OFF) ولا تعمل تلقائياً إلا عند الضغط على زرها`,
             `local Players = game:GetService("Players")`,
             `local RunService = game:GetService("RunService")`,
             `local lp = Players.LocalPlayer`,
@@ -925,22 +910,39 @@
             `gui.ResetOnSpawn = false`,
             `gui.Parent = (gethui and gethui()) or game:GetService("CoreGui")`,
             ``,
-            `-- اللوحة الرئيسية الداكنة بأسلوب SENA MM2`,
-            `local win = Instance.new("Frame")`,
+            `-- زر "فتح" يظهر فقط عند إخفاء النافذة بزر "-"`,
+            `local openBtn = Instance.new("TextButton", gui)`,
+            `openBtn.Name = "OpenHubButton"`,
+            `openBtn.Size = UDim2.new(0, 74, 0, 34)`,
+            `openBtn.Position = UDim2.new(0, 14, 0.5, -17)`,
+            `openBtn.BackgroundColor3 = Color3.fromRGB(30, 34, 46)`,
+            `openBtn.TextColor3 = Color3.fromRGB(245, 246, 250)`,
+            `openBtn.Font = Enum.Font.GothamBold`,
+            `openBtn.TextSize = 13`,
+            `openBtn.Text = "فتح"`,
+            `openBtn.Visible = false`,
+            `openBtn.Active = true`,
+            `openBtn.Draggable = true`,
+            `Instance.new("UICorner", openBtn).CornerRadius = UDim.new(0, 10)`,
+            `local openStroke = Instance.new("UIStroke", openBtn)`,
+            `openStroke.Color = Color3.fromRGB(138, 180, 248)`,
+            `openStroke.Thickness = 1.3`,
+            ``,
+            `-- النافذة الرئيسية`,
+            `local win = Instance.new("Frame", gui)`,
             `win.Size = UDim2.new(0, 620, 0, 330)`,
             `win.Position = UDim2.new(0.5, -310, 0.5, -165)`,
             `win.BackgroundColor3 = Color3.fromRGB(22, 23, 27)`,
             `win.BorderSizePixel = 0`,
             `win.Active = true`,
             `win.Draggable = true`,
-            `win.Parent = gui`,
             `Instance.new("UICorner", win).CornerRadius = UDim.new(0, 12)`,
             ``,
             `local winStroke = Instance.new("UIStroke", win)`,
             `winStroke.Color = Color3.fromRGB(55, 58, 66)`,
             `winStroke.Thickness = 1.2`,
             ``,
-            `-- الشريط العلوي والأقسام`,
+            `-- الشريط العلوي مع أزرار "-" و "X"`,
             `local topBar = Instance.new("Frame", win)`,
             `topBar.Size = UDim2.new(1, 0, 0, 42)`,
             `topBar.BackgroundColor3 = Color3.fromRGB(16, 17, 21)`,
@@ -948,49 +950,64 @@
             `Instance.new("UICorner", topBar).CornerRadius = UDim.new(0, 12)`,
             ``,
             `local brandLbl = Instance.new("TextLabel", topBar)`,
-            `brandLbl.Size = UDim2.new(0, 130, 1, 0)`,
-            `brandLbl.Position = UDim2.new(0, 14, 0, 0)`,
+            `brandLbl.Size = UDim2.new(0, 120, 1, 0)`,
+            `brandLbl.Position = UDim2.new(0, 12, 0, 0)`,
             `brandLbl.BackgroundTransparency = 1`,
             `brandLbl.Text = "${s.hubTitle}"`,
             `brandLbl.TextColor3 = Color3.fromRGB(245, 246, 250)`,
             `brandLbl.Font = Enum.Font.GothamBlack`,
-            `brandLbl.TextSize = 15`,
+            `brandLbl.TextSize = 14`,
             `brandLbl.TextXAlignment = Enum.TextXAlignment.Left`,
             ``,
-            `local tabsBar = Instance.new("Frame", topBar)`,
-            `tabsBar.Size = UDim2.new(0, 380, 0, 30)`,
-            `tabsBar.Position = UDim2.new(1, -394, 0.5, -15)`,
-            `tabsBar.BackgroundTransparency = 1`,
+            `-- زر "-" لإخفاء النافذة وإظهار زر "فتح"`,
+            `local minBtn = Instance.new("TextButton", topBar)`,
+            `minBtn.Size = UDim2.new(0, 28, 0, 28)`,
+            `minBtn.Position = UDim2.new(1, -68, 0.5, -14)`,
+            `minBtn.BackgroundColor3 = Color3.fromRGB(42, 46, 58)`,
+            `minBtn.TextColor3 = Color3.fromRGB(255, 255, 255)`,
+            `minBtn.Font = Enum.Font.GothamBlack`,
+            `minBtn.TextSize = 15`,
+            `minBtn.Text = "-"`,
+            `Instance.new("UICorner", minBtn).CornerRadius = UDim.new(0, 7)`,
             ``,
-            `local tabsLayout = Instance.new("UIListLayout", tabsBar)`,
-            `tabsLayout.FillDirection = Enum.FillDirection.Horizontal`,
-            `tabsLayout.HorizontalAlignment = Enum.HorizontalAlignment.Right`,
-            `tabsLayout.Padding = UDim.new(0, 8)`,
+            `-- زر "X" لإلغاء وإغلاق واجهة السكربت بالكامل`,
+            `local closeBtn = Instance.new("TextButton", topBar)`,
+            `closeBtn.Size = UDim2.new(0, 28, 0, 28)`,
+            `closeBtn.Position = UDim2.new(1, -34, 0.5, -14)`,
+            `closeBtn.BackgroundColor3 = Color3.fromRGB(185, 28, 28)`,
+            `closeBtn.TextColor3 = Color3.fromRGB(255, 255, 255)`,
+            `closeBtn.Font = Enum.Font.GothamBlack`,
+            `closeBtn.TextSize = 13`,
+            `closeBtn.Text = "X"`,
+            `Instance.new("UICorner", closeBtn).CornerRadius = UDim.new(0, 7)`,
             ``,
-            `for _, tabName in ipairs({"الإعدادات", "الذكاء AI", "اللاعبون", "الحماية"}) do`,
-            `    local tb = Instance.new("TextButton", tabsBar)`,
-            `    tb.Size = UDim2.new(0, 86, 1, 0)`,
-            `    tb.BackgroundColor3 = Color3.fromRGB(34, 36, 42)`,
-            `    tb.TextColor3 = Color3.fromRGB(220, 223, 230)`,
-            `    tb.Font = Enum.Font.GothamBold`,
-            `    tb.TextSize = 11`,
-            `    tb.Text = tabName`,
-            `    Instance.new("UICorner", tb).CornerRadius = UDim.new(0, 8)`,
-            `end`,
+            `minBtn.MouseButton1Click:Connect(function()`,
+            `    win.Visible = false`,
+            `    openBtn.Visible = true`,
+            `end)`,
             ``,
-            `-- العمود الأيسر: قائمة المزايا بمفاتيح تبديل منزلقة (Toggle Switches)`,
+            `openBtn.MouseButton1Click:Connect(function()`,
+            `    win.Visible = true`,
+            `    openBtn.Visible = false`,
+            `end)`,
+            ``,
+            `closeBtn.MouseButton1Click:Connect(function()`,
+            `    gui:Destroy()`,
+            `end)`,
+            ``,
+            `-- العمود الأيسر: مفاتيح التبديل (تبدأ جميعها مطفأة OFF)`,
             `local leftScroll = Instance.new("ScrollingFrame", win)`,
             `leftScroll.Size = UDim2.new(0.56, -12, 1, -54)`,
             `leftScroll.Position = UDim2.new(0, 8, 0, 48)`,
             `leftScroll.BackgroundTransparency = 1`,
             `leftScroll.ScrollBarThickness = 3`,
-            `leftScroll.CanvasSize = UDim2.new(0, 0, 0, 460)`,
+            `leftScroll.CanvasSize = UDim2.new(0, 0, 0, 480)`,
             ``,
             `local leftLayout = Instance.new("UIListLayout", leftScroll)`,
             `leftLayout.Padding = UDim.new(0, 8)`,
             ``,
-            `local function createSwitchRow(titleText, defaultOn, onToggle)`,
-            `    local state = defaultOn or false`,
+            `local function createSwitchRow(titleText, onToggle)`,
+            `    local state = false -- يبدأ دائماً OFF عند تشغيل السكربت`,
             `    local row = Instance.new("Frame", leftScroll)`,
             `    row.Size = UDim2.new(1, -4, 0, 46)`,
             `    row.BackgroundColor3 = Color3.fromRGB(30, 32, 38)`,
@@ -1010,68 +1027,84 @@
             `    local track = Instance.new("TextButton", row)`,
             `    track.Size = UDim2.new(0, 48, 0, 24)`,
             `    track.Position = UDim2.new(1, -60, 0.5, -12)`,
-            `    track.BackgroundColor3 = state and Color3.fromRGB(240, 242, 248) or Color3.fromRGB(16, 17, 21)`,
+            `    track.BackgroundColor3 = Color3.fromRGB(16, 17, 21)`,
             `    track.Text = ""`,
             `    Instance.new("UICorner", track).CornerRadius = UDim.new(1, 0)`,
             ``,
             `    local knob = Instance.new("Frame", track)`,
             `    knob.Size = UDim2.new(0, 18, 0, 18)`,
-            `    knob.Position = state and UDim2.new(1, -21, 0.5, -9) or UDim2.new(0, 3, 0.5, -9)`,
-            `    knob.BackgroundColor3 = state and Color3.fromRGB(20, 22, 28) or Color3.fromRGB(230, 232, 240)`,
+            `    knob.Position = UDim2.new(0, 3, 0.5, -9)`,
+            `    knob.BackgroundColor3 = Color3.fromRGB(230, 232, 240)`,
             `    Instance.new("UICorner", knob).CornerRadius = UDim.new(1, 0)`,
             ``,
-            `    local function applyVisual()`,
+            `    track.MouseButton1Click:Connect(function()`,
+            `        state = not state`,
             `        track.BackgroundColor3 = state and Color3.fromRGB(240, 242, 248) or Color3.fromRGB(16, 17, 21)`,
             `        knob.Position = state and UDim2.new(1, -21, 0.5, -9) or UDim2.new(0, 3, 0.5, -9)`,
             `        knob.BackgroundColor3 = state and Color3.fromRGB(20, 22, 28) or Color3.fromRGB(230, 232, 240)`,
             `        task.spawn(function() pcall(onToggle, state) end)`,
-            `    end`,
-            ``,
-            `    track.MouseButton1Click:Connect(function()`,
-            `        state = not state`,
-            `        applyVisual()`,
             `    end)`,
-            `    if state then applyVisual() end`,
             `end`,
             ``
         ];
 
-        if (s.autoGun) {
+        // دالة موحدة ومصلحة لكشف القاتل والشريف
+        if (s.espRoles) {
             lines.push(
-                `local gunLoop = false`,
-                `createSwitchRow("التقاط السلاح تلقائياً", ${s.autoGun}, function(v)`,
-                `    gunLoop = v`,
-                `    while gunLoop do`,
-                `        local root = lp.Character and lp.Character:FindFirstChild("HumanoidRootPart")`,
-                `        local gunDrop = workspace:FindFirstChild("GunDrop", true)`,
-                `        if root and gunDrop and gunDrop:IsA("BasePart") then`,
-                `            firetouchinterest(root, gunDrop, 0); firetouchinterest(root, gunDrop, 1)`,
+                `-- كشف القاتل والشريف (ESP) - يعمل فقط عند تفعيل الزر`,
+                `local rolesEspActive = false`,
+                `local function getPlayerRole(plr)`,
+                `    local char = plr.Character`,
+                `    local bp = plr:FindFirstChild("Backpack")`,
+                `    local hasKnife = (char and (char:FindFirstChild("Knife") or char:FindFirstChildWhichIsA("Tool") and string.find(string.lower(char:FindFirstChildWhichIsA("Tool").Name), "knife")))`,
+                `        or (bp and (bp:FindFirstChild("Knife") or bp:FindFirstChildWhichIsA("Tool") and string.find(string.lower(bp:FindFirstChildWhichIsA("Tool").Name), "knife")))`,
+                `    local hasGun = (char and (char:FindFirstChild("Gun") or char:FindFirstChildWhichIsA("Tool") and string.find(string.lower(char:FindFirstChildWhichIsA("Tool").Name), "gun")))`,
+                `        or (bp and (bp:FindFirstChild("Gun") or bp:FindFirstChildWhichIsA("Tool") and string.find(string.lower(bp:FindFirstChildWhichIsA("Tool").Name), "gun")))`,
+                `    if hasKnife then return "Murderer", Color3.fromRGB(239, 68, 68) end`,
+                `    if hasGun then return "Sheriff", Color3.fromRGB(59, 130, 246) end`,
+                `    return "Innocent", Color3.fromRGB(34, 197, 94)`,
+                `end`,
+                ``,
+                `local function clearRolesEsp()`,
+                `    for _, plr in ipairs(Players:GetPlayers()) do`,
+                `        if plr.Character and plr.Character:FindFirstChild("SenaRoleHighlight") then`,
+                `            plr.Character.SenaRoleHighlight:Destroy()`,
                 `        end`,
-                `        task.wait(0.35)`,
                 `    end`,
-                `end)`,
-                ``
-            );
-        }
-
-        if (s.safeCoins) {
-            lines.push(
-                `local coinLoop = false`,
-                `createSwitchRow("تجميع العملات الآمن", ${s.safeCoins}, function(v)`,
-                `    coinLoop = v`,
-                `    while coinLoop do`,
-                `        local root = lp.Character and lp.Character:FindFirstChild("HumanoidRootPart")`,
-                `        if root then`,
-                `            for _, obj in ipairs(workspace:GetDescendants()) do`,
-                `                if not coinLoop then break end`,
-                `                if obj:IsA("BasePart") and string.find(string.lower(obj.Name), "coin") then`,
-                `                    root.CFrame = obj.CFrame + Vector3.new(0, 2, 0)`,
-                `                    task.wait(0.18)`,
-                `                end`,
+                `end`,
+                ``,
+                `local function syncRolesEsp()`,
+                `    for _, plr in ipairs(Players:GetPlayers()) do`,
+                `        if plr ~= lp and plr.Character then`,
+                `            local _, col = getPlayerRole(plr)`,
+                `            local hl = plr.Character:FindFirstChild("SenaRoleHighlight")`,
+                `            if not hl then`,
+                `                hl = Instance.new("Highlight")`,
+                `                hl.Name = "SenaRoleHighlight"`,
+                `                hl.DepthMode = Enum.HighlightDepthMode.AlwaysOnTop`,
+                `                hl.FillTransparency = 0.45`,
+                `                hl.OutlineTransparency = 0`,
+                `                hl.Parent = plr.Character`,
                 `            end`,
+                `            hl.FillColor = col`,
+                `            hl.OutlineColor = col`,
                 `        end`,
-                `        task.wait(0.6)`,
                 `    end`,
+                `end`,
+                ``,
+                `createSwitchRow("كشف القاتل والشريف (ESP)", function(v)`,
+                `    rolesEspActive = v`,
+                `    if not rolesEspActive then`,
+                `        clearRolesEsp()`,
+                `        return`,
+                `    end`,
+                `    task.spawn(function()`,
+                `        while rolesEspActive do`,
+                `            pcall(syncRolesEsp)`,
+                `            task.wait(0.5)`,
+                `        end`,
+                `        clearRolesEsp()`,
+                `    end)`,
                 `end)`,
                 ``
             );
@@ -1079,12 +1112,14 @@
 
         if (s.espInnocent) {
             lines.push(
-                `createSwitchRow("كشف الأبرياء (ESP)", ${s.espInnocent}, function(v)`,
+                `local innEspActive = false`,
+                `createSwitchRow("كشف الأبرياء (ESP)", function(v)`,
+                `    innEspActive = v`,
                 `    for _, plr in ipairs(Players:GetPlayers()) do`,
                 `        if plr ~= lp and plr.Character then`,
-                `            local hl = plr.Character:FindFirstChild("InnocentESP")`,
+                `            local hl = plr.Character:FindFirstChild("SenaInnHighlight")`,
                 `            if v then`,
-                `                if not hl then hl = Instance.new("Highlight", plr.Character); hl.Name = "InnocentESP" end`,
+                `                if not hl then hl = Instance.new("Highlight", plr.Character); hl.Name = "SenaInnHighlight" end`,
                 `                hl.FillColor = Color3.fromRGB(74, 222, 128)`,
                 `            elseif hl then hl:Destroy() end`,
                 `        end`,
@@ -1094,102 +1129,98 @@
             );
         }
 
-        if (s.espRoles) {
+        if (s.autoGun) {
             lines.push(
-                `createSwitchRow("كشف القاتل والشريف (ESP)", ${s.espRoles}, function(v)`,
-                `    for _, plr in ipairs(Players:GetPlayers()) do`,
-                `        if plr ~= lp and plr.Character then`,
-                `            local hl = plr.Character:FindFirstChild("RolesESP")`,
-                `            if v then`,
-                `                if not hl then hl = Instance.new("Highlight", plr.Character); hl.Name = "RolesESP" end`,
-                `                local bp = plr:FindFirstChild("Backpack")`,
-                `                local hasKnife = (bp and bp:FindFirstChild("Knife")) or plr.Character:FindFirstChild("Knife")`,
-                `                local hasGun = (bp and bp:FindFirstChild("Gun")) or plr.Character:FindFirstChild("Gun")`,
-                `                hl.FillColor = hasKnife and Color3.fromRGB(239, 68, 68) or (hasGun and Color3.fromRGB(59, 130, 246) or Color3.fromRGB(34, 197, 94))`,
-                `            elseif hl then hl:Destroy() end`,
+                `local autoGunActive = false`,
+                `createSwitchRow("التقاط السلاح تلقائياً", function(v)`,
+                `    autoGunActive = v`,
+                `    task.spawn(function()`,
+                `        while autoGunActive do`,
+                `            local root = lp.Character and lp.Character:FindFirstChild("HumanoidRootPart")`,
+                `            local gunDrop = workspace:FindFirstChild("GunDrop", true)`,
+                `            if root and gunDrop and gunDrop:IsA("BasePart") then`,
+                `                firetouchinterest(root, gunDrop, 0); firetouchinterest(root, gunDrop, 1)`,
+                `            end`,
+                `            task.wait(0.35)`,
                 `        end`,
-                `    end`,
+                `    end)`,
                 `end)`,
                 ``
             );
         }
 
-        if (s.speed > 16) {
+        if (s.safeCoins) {
             lines.push(
-                `createSwitchRow("السرعة (${s.speed})", true, function(v)`,
-                `    local hum = lp.Character and lp.Character:FindFirstChildOfClass("Humanoid")`,
-                `    if hum then hum.WalkSpeed = v and ${s.speed} or 16 end`,
+                `local safeCoinsActive = false`,
+                `createSwitchRow("تجميع العملات الآمن", function(v)`,
+                `    safeCoinsActive = v`,
+                `    task.spawn(function()`,
+                `        while safeCoinsActive do`,
+                `            local root = lp.Character and lp.Character:FindFirstChild("HumanoidRootPart")`,
+                `            if root then`,
+                `                for _, obj in ipairs(workspace:GetDescendants()) do`,
+                `                    if not safeCoinsActive then break end`,
+                `                    if obj:IsA("BasePart") and string.find(string.lower(obj.Name), "coin") then`,
+                `                        root.CFrame = obj.CFrame + Vector3.new(0, 2, 0)`,
+                `                        task.wait(0.18)`,
+                `                    end`,
+                `                end`,
+                `            end`,
+                `            task.wait(0.6)`,
+                `        end`,
+                `    end)`,
                 `end)`,
                 ``
             );
         }
+
+        lines.push(
+            `createSwitchRow("السرعة (${s.speed})", function(v)`,
+            `    local hum = lp.Character and lp.Character:FindFirstChildOfClass("Humanoid")`,
+            `    if hum then hum.WalkSpeed = v and ${s.speed} or 16 end`,
+            `end)`,
+            ``
+        );
 
         if (s.noclip) {
             lines.push(
-                `local ncEnabled = false`,
+                `local noclipActive = false`,
                 `RunService.Stepped:Connect(function()`,
-                `    if ncEnabled and lp.Character then`,
+                `    if noclipActive and lp.Character then`,
                 `        for _, p in ipairs(lp.Character:GetDescendants()) do`,
                 `            if p:IsA("BasePart") then p.CanCollide = false end`,
                 `        end`,
                 `    end`,
                 `end)`,
-                `createSwitchRow("اختراق الجدران (Noclip)", ${s.noclip}, function(v) ncEnabled = v end)`,
+                `createSwitchRow("اختراق الجدران (Noclip)", function(v) noclipActive = v end)`,
                 ``
             );
         }
 
         if (s.fly) {
             lines.push(
-                `local flyEnabled = false`,
-                `createSwitchRow("الطيران (Fly)", ${s.fly}, function(v)`,
-                `    flyEnabled = v`,
+                `local flyActive = false`,
+                `createSwitchRow("الطيران (Fly)", function(v)`,
+                `    flyActive = v`,
                 `    local root = lp.Character and lp.Character:FindFirstChild("HumanoidRootPart")`,
                 `    if v and root then`,
                 `        local bv = Instance.new("BodyVelocity", root)`,
-                `        bv.Name = "SenaFly"; bv.MaxForce = Vector3.new(9e9, 9e9, 9e9)`,
-                `        while flyEnabled and root.Parent do`,
-                `            bv.Velocity = workspace.CurrentCamera.CFrame.LookVector * 55`,
-                `            task.wait()`,
-                `        end`,
-                `        bv:Destroy()`,
-                `    elseif root and root:FindFirstChild("SenaFly") then`,
-                `        root.SenaFly:Destroy()`,
+                `        bv.Name = "SenaFlyBV"; bv.MaxForce = Vector3.new(9e9, 9e9, 9e9)`,
+                `        task.spawn(function()`,
+                `            while flyActive and root.Parent do`,
+                `                bv.Velocity = workspace.CurrentCamera.CFrame.LookVector * 55`,
+                `                task.wait()`,
+                `            end`,
+                `            if bv and bv.Parent then bv:Destroy() end`,
+                `        end)`,
+                `    elseif root and root:FindFirstChild("SenaFlyBV") then`,
+                `        root.SenaFlyBV:Destroy()`,
                 `    end`,
                 `end)`,
                 ``
             );
         }
 
-        if (s.aim) {
-            lines.push(
-                `createSwitchRow("مساعدة التصويب (Aim)", ${s.aim}, function(v)`,
-                `    print("Aim Assist:", v)`,
-                `end)`,
-                ``
-            );
-        }
-
-        // شريط المدى السفلي مثل 120m
-        lines.push(
-            `local rangeBar = Instance.new("Frame", leftScroll)`,
-            `rangeBar.Size = UDim2.new(1, -4, 0, 42)`,
-            `rangeBar.BackgroundColor3 = Color3.fromRGB(30, 32, 38)`,
-            `Instance.new("UICorner", rangeBar).CornerRadius = UDim.new(0, 10)`,
-            ``,
-            `local meterBadge = Instance.new("TextLabel", rangeBar)`,
-            `meterBadge.Size = UDim2.new(0, 56, 0, 26)`,
-            `meterBadge.Position = UDim2.new(0, 10, 0.5, -13)`,
-            `meterBadge.BackgroundColor3 = Color3.fromRGB(20, 22, 28)`,
-            `meterBadge.Text = "${s.rangeMeters}m"`,
-            `meterBadge.TextColor3 = Color3.fromRGB(240, 242, 248)`,
-            `meterBadge.Font = Enum.Font.GothamBold`,
-            `meterBadge.TextSize = 12`,
-            `Instance.new("UICorner", meterBadge).CornerRadius = UDim.new(0, 7)`,
-            ``
-        );
-
-        // القسم الأيمن: معلومات اللاعب وزر طرد الهدف
         if (s.playerPanel) {
             lines.push(
                 `local rightPanel = Instance.new("Frame", win)`,
@@ -1222,10 +1253,10 @@
         }
 
         if (s.customNotes.length) {
-            lines.push(`-- إضافات مخصصة: ${s.customNotes.join(' | ')}`, ``);
+            lines.push(`-- ملاحظات إضافية: ${s.customNotes.join(' | ')}`, ``);
         }
 
-        lines.push(`print("SENA MM2 Style Hub Loaded!")`);
+        lines.push(`print("SENA MM2 Fixed Hub Loaded (All Toggles Start OFF)")`);
         return lines.join('\n');
     }
 
@@ -1236,9 +1267,8 @@
         try {
             const sys =
                 'أنت مبرمج سكربتات Roblox Luau لدلتا. ' +
-                'ابنِ دائماً واجهة لوحة تحكم داكنة منظمة بأسلوب SENA MM2 (تبويبات علوية، مفاتيح تبديل منزلقة Toggle Switches، شريط مدى، وقسم أيمن لمعلومات اللاعب)، ' +
-                'واحفظ المزايا السابقة في الحالة المرفقة وأضف أو عدّل عليها دون حذف السابق إلا إذا طلب سكربتاً جديداً. ' +
-                'الحالة الحالية: ' + JSON.stringify(scriptState);
+                'اجعل جميع الميزات تبدأ مطفأة (OFF) ولا تعمل تلقائياً عند فتح السكربت إلا عند تفعيل زرها، وأصلح كشف القاتل والشريف، وأضف زر X لإغلاق/إلغاء الواجهة وزر - لإخفاء النافذة وزر فتح لإظهارها. ' +
+                'حافظ على المزايا السابقة وأضف الجديد بدون بتر. الحالة: ' + JSON.stringify(scriptState);
 
             const parts = [{ text: sys + '\n\nطلب المستخدم: ' + userText }];
             if (img && img.base64) {
@@ -1259,7 +1289,7 @@
             const match = raw.match(/```(?:lua|luau)?\s*([\s\S]*?)```/i);
             if (!match) return null;
             return {
-                text: raw.replace(/```(?:lua|luau)?[\s\S]*?```/gi, '').trim() || 'تم تحديث الواجهة بنظام SENA MM2:',
+                text: raw.replace(/```(?:lua|luau)?[\s\S]*?```/gi, '').trim() || 'تم تحديث السكربت:',
                 code: match[1].trim()
             };
         } catch {
@@ -1302,8 +1332,8 @@
             const compiledCode = compileSenaStyleLuau();
 
             let explanation = isAdditiveEdit
-                ? `تم التحديث على **نفس السكربت الحالي** بواجهة SENA MM2 وإضافة: ${addedNow.join('، ') || 'التعديل المطلوب'}.`
-                : `تم بناء واجهة لوحة التحكم بنظام **SENA MM2** (أقسام علوية، مفاتيح تبديل منزلقة، وشريط مدى) مع: ${addedNow.join('، ') || 'المزايا الأساسية'}.`;
+                ? `تم التحديث على **نفس السكربت الحالي** بواجهة SENA MM2:\n• ${addedNow.join('\n• ')}\n• جميع المميزات تبدأ مطفأة (OFF) عند فتح السكربت.`
+                : `تم بناء واجهة **SENA MM2** مع:\n• ${addedNow.join('\n• ')}\n• جميع المميزات تبدأ مطفأة (OFF) عند فتح السكربت.`;
 
             const aiCloud = await callGeminiIfConfigured(effectiveText, imgSnap);
             if (aiCloud) {
