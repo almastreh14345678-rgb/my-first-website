@@ -551,8 +551,8 @@
 <div class="toast" id="toast"></div>
 
 <script>
-    const USERS_DB_KEY = 'ai_studio_users_v7';
-    const SESSION_KEY = 'ai_studio_session_v7';
+    const USERS_DB_KEY = 'ai_studio_users_v8';
+    const SESSION_KEY = 'ai_studio_session_v8';
 
     let currentUserEmail = null;
     let currentProjectId = null;
@@ -725,7 +725,7 @@
         return [
             {
                 role: 'ai',
-                text: 'أعتذر منك على أي خلل سابق، وتم إصلاح المشاكل بالكامل.\nاكتب وصف الموقع الذي تريده (مثلاً: «سوي موقع سؤال وجواب وخلي خلفية الموقع هذي الصورة»)، ثم اضغط «🚀 دخول الموقع» لتجربته والكتابة بداخله.',
+                text: 'أعتذر منك على أي إعادة تحميل أو خطأ سابق، وتم إصلاحه بالكامل.\nاكتب وصف الموقع الذي تريده (مثلاً: «سوي موقع سؤال وجواب وخلي خلفية الموقع هذي الصورة»)، ثم اضغط «🚀 دخول الموقع» لتجربته والكتابة بداخله بدون أي إعادة تشغيل.',
                 hasSite: false,
                 image: null
             }
@@ -819,7 +819,7 @@
 
     function isQuestionOrComplaint(text) {
         const t = text.trim();
-        return /(\?|؟)$/.test(t) || /^(ليه|ليش|كيف|وش|شو|ما|ماذا|متى|وين|أين|صلح|اصلح|ما يشتغل|ما يتكتب|مشكلة)/.test(t);
+        return /(\?|؟)$/.test(t) || /^(ليه|ليش|كيف|وش|شو|ما|ماذا|متى|وين|أين|صلح|اصلح|ما يشتغل|ما يتكتب|مشكلة|ريس تارت|ريستارت)/.test(t);
     }
 
     function applySmartPrompt(prompt, imgObj) {
@@ -843,11 +843,11 @@
         if (isQA) {
             s.mode = 'qa';
             s.title = 'موقع سؤال وجواب';
-            s.subtitle = 'اكتب أي سؤال أو مسألة أو كلمة في الصندوق بالأسفل وسأرد عليك فوراً.';
+            s.subtitle = 'اكتب أي سؤال أو مسألة أو كلمة في الصندوق بالأسفل وسأرد عليك فوراً بدون إعادة تحميل.';
             s.badge = '🤖 سؤال وجواب';
             s.primaryBtnText = 'اكتب هنا الآن ↓';
             s.features = [];
-            changes.push('إنشاء موقع سؤال وجواب مع صندوق كتابة نشط يعمل فوراً');
+            changes.push('إنشاء موقع سؤال وجواب مستقر بدون إعادة تحميل عند الكتابة');
         } else if (isScripts && isNewStart) {
             s.mode = 'scripts';
             s.title = 'مركز السكربتات';
@@ -894,30 +894,29 @@
     function buildSiteHTML() {
         const s = state.site;
         const bgStyle = s.bgImage
-            ? `background-image: linear-gradient(rgba(5, 8, 17, 0.55), rgba(5, 8, 17, 0.7)), url('${s.bgImage}'); background-size: cover; background-position: center; background-attachment: fixed;`
+            ? `background-image: linear-gradient(rgba(5, 8, 17, 0.55), rgba(5, 8, 17, 0.7)), url('${s.bgImage}'); background-size: cover; background-position: center;`
             : `background: #060811; background-image: radial-gradient(circle at 20% 10%, ${s.accent}33, transparent 45%), radial-gradient(circle at 80% 25%, ${s.accent2}33, transparent 45%);`;
 
         const qaBoxHtml = s.mode === 'qa' ? `
             <section class="qa-studio">
                 <div class="qa-head">
                     <span>🤖 اكتب أي سؤال أو أي شيء وسأرد عليك فوراً</span>
-                    <button type="button" onclick="clearQaFeed()">مسح</button>
+                    <button type="button" id="qa-clear-btn">مسح</button>
                 </div>
                 <div class="qa-feed" id="qa-feed">
-                    <div class="msg ai">أهلاً بك! اضغط على خانة الكتابة بالأسفل واكتب سؤالك أو مسألتك أو أي شيء تريد.</div>
+                    <div class="msg ai">أهلاً بك! اكتب سؤالك أو مسألتك أو أي شيء في الأسفل واضغط إرسال.</div>
                 </div>
-                <form class="qa-form" id="qa-form" onsubmit="askSiteQuestion(event)">
+                <div class="qa-form" id="qa-form">
                     <input
                         type="text"
                         id="qa-input"
                         autocomplete="off"
                         autocorrect="off"
                         autocapitalize="off"
-                        inputmode="text"
                         placeholder="اكتب هنا أي سؤال أو مسألة..."
                     >
-                    <button type="submit" id="qa-send-btn">إرسال ✦</button>
-                </form>
+                    <button type="button" id="qa-send-btn">إرسال ✦</button>
+                </div>
             </section>
         ` : '';
 
@@ -927,7 +926,7 @@
             <section class="script-box">
                 <div class="script-head">
                     <span>⚡ كود السكربت</span>
-                    <button type="button" onclick="navigator.clipboard?.writeText(document.getElementById('sc-code').textContent); alert('تم النسخ!')">📋 نسخ</button>
+                    <button type="button" id="copy-sc-btn">📋 نسخ</button>
                 </div>
                 <pre id="sc-code">${escapeHtml(s.scriptBox)}</pre>
             </section>
@@ -981,9 +980,6 @@ header{display:flex;align-items:center;justify-content:space-between;padding:12p
     color:#ffffff;
     font-size:16px;
     outline:none;
-    -webkit-user-select:text;
-    user-select:text;
-    pointer-events:auto;
 }
 .qa-form input:focus{border-color:${s.accent2};box-shadow:0 0 0 3px ${s.accent}28}
 .qa-form button{border:none;border-radius:13px;padding:12px 18px;background:linear-gradient(135deg,${s.accent},${s.accent2});color:#040812;font-weight:900;cursor:pointer;font-size:.88rem;flex-shrink:0}
@@ -1009,7 +1005,7 @@ footer{text-align:center;color:#cbd5e1;font-size:.8rem;padding-top:6px}
         <h1>${escapeHtml(s.title)}</h1>
         <p>${escapeHtml(s.subtitle)}</p>
         ${heroImgHtml}
-        <button class="cta" type="button" onclick="${s.mode === 'qa' ? "focusQaBox()" : "alert('أهلاً بك!')"}">${escapeHtml(s.primaryBtnText)}</button>
+        <button class="cta" type="button" id="hero-cta-btn">${escapeHtml(s.primaryBtnText)}</button>
     </section>
     ${qaBoxHtml}
     ${featuresHtml}
@@ -1017,64 +1013,100 @@ footer{text-align:center;color:#cbd5e1;font-size:.8rem;padding-top:6px}
     <footer>${escapeHtml(s.footerText)}</footer>
 </div>
 <script>
-function focusQaBox(){
+(function(){
     var inp = document.getElementById('qa-input');
-    if(inp){
-        inp.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        setTimeout(function(){ inp.focus(); }, 120);
-    }
-}
-function clearQaFeed(){
-    var f = document.getElementById('qa-feed');
-    if(f) f.innerHTML = '<div class="msg ai">تم المسح. اكتب ما تريد في الأسفل!</div>';
-}
-function askSiteQuestion(e){
-    if(e) e.preventDefault();
-    var inp = document.getElementById('qa-input');
+    var sendBtn = document.getElementById('qa-send-btn');
+    var clearBtn = document.getElementById('qa-clear-btn');
     var feed = document.getElementById('qa-feed');
-    if(!inp || !feed) return;
-    var q = inp.value.trim();
-    if(!q){ inp.focus(); return; }
+    var ctaBtn = document.getElementById('hero-cta-btn');
+    var copyBtn = document.getElementById('copy-sc-btn');
 
-    var uDiv = document.createElement('div');
-    uDiv.className = 'msg user';
-    uDiv.textContent = q;
-    feed.appendChild(uDiv);
-    inp.value = '';
+    if(ctaBtn){
+        ctaBtn.addEventListener('click', function(){
+            if(inp){ inp.focus(); }
+        });
+    }
+    if(copyBtn){
+        copyBtn.addEventListener('click', function(){
+            var sc = document.getElementById('sc-code');
+            if(sc && navigator.clipboard){ navigator.clipboard.writeText(sc.textContent); }
+            alert('تم نسخ كود السكربت!');
+        });
+    }
+    if(clearBtn && feed){
+        clearBtn.addEventListener('click', function(){
+            feed.innerHTML = '<div class="msg ai">تم المسح. اكتب ما تريد في الأسفل!</div>';
+        });
+    }
 
-    var aDiv = document.createElement('div');
-    aDiv.className = 'msg ai';
-    aDiv.textContent = solveQuestion(q);
-    feed.appendChild(aDiv);
-    feed.scrollTop = feed.scrollHeight;
-}
-function solveQuestion(rawQ){
-    var expr = rawQ
-        .replace(/[٠-٩]/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'.indexOf(d); })
-        .replace(/×/g, '*')
-        .replace(/÷/g, '/')
-        .replace(/كم|يساوي|\?|؟/g, '')
-        .trim();
+    function addBubble(cls, txt){
+        if(!feed) return;
+        var d = document.createElement('div');
+        d.className = 'msg ' + cls;
+        d.textContent = txt;
+        feed.appendChild(d);
+        feed.scrollTop = feed.scrollHeight;
+    }
 
-    if (/^[0-9+\-*/().\s^]+$/.test(expr) && /[0-9]/.test(expr) && /[+\-*/^]/.test(expr)) {
-        try {
-            var jsExpr = expr.replace(/\^/g, '**');
-            var result = Function('"use strict"; return (' + jsExpr + ')')();
-            if (typeof result === 'number' && !isNaN(result) && isFinite(result)) {
-                return 'الجواب هو: ' + result;
+    function simpleCalc(expr){
+        var clean = expr.replace(/[^0-9+\-*/().]/g, '');
+        if(!clean) return null;
+        var tokens = clean.match(/(\d+(?:\.\d+)?|[+\-*/()])/g);
+        if(!tokens || tokens.length < 3) return null;
+        var total = parseFloat(tokens[0]);
+        if(isNaN(total)) return null;
+        for(var i = 1; i < tokens.length - 1; i += 2){
+            var op = tokens[i];
+            var num = parseFloat(tokens[i+1]);
+            if(isNaN(num)) return null;
+            if(op === '+') total += num;
+            else if(op === '-') total -= num;
+            else if(op === '*') total *= num;
+            else if(op === '/') total = num !== 0 ? total / num : NaN;
+        }
+        return isFinite(total) ? total : null;
+    }
+
+    function replyToInput(q){
+        var norm = q
+            .replace(/[٠-٩]/g, function(ch){ return String('٠١٢٣٤٥٦٧٨٩'.indexOf(ch)); })
+            .replace(/×/g, '*')
+            .replace(/÷/g, '/');
+        var calcRes = simpleCalc(norm);
+        if(calcRes !== null){
+            return 'الجواب هو: ' + calcRes;
+        }
+        var low = q.toLowerCase();
+        if(/وقت|ساعة|تاريخ|اليوم/.test(low)){
+            return 'الوقت والتاريخ الحالي: ' + new Date().toLocaleString('ar-SA');
+        }
+        if(/اسمك|من انت|من أنت/.test(low)){
+            return 'أنا المساعد المدمج في هذا الموقع.';
+        }
+        return 'تم استلام نصك («' + q + '»):\\nالجواب: هذا رد فوري داخل الموقع بدون إعادة تحميل.';
+    }
+
+    function submitNow(){
+        if(!inp) return;
+        var q = inp.value.trim();
+        if(!q){ inp.focus(); return; }
+        addBubble('user', q);
+        inp.value = '';
+        addBubble('ai', replyToInput(q));
+    }
+
+    if(sendBtn){
+        sendBtn.addEventListener('click', submitNow);
+    }
+    if(inp){
+        inp.addEventListener('keydown', function(ev){
+            if(ev.key === 'Enter'){
+                ev.preventDefault();
+                submitNow();
             }
-        } catch(err) {}
+        });
     }
-
-    var low = rawQ.toLowerCase();
-    if (/وقت|ساعة|تاريخ|اليوم/.test(low)) {
-        return 'الوقت والتاريخ الحالي: ' + new Date().toLocaleString('ar-SA');
-    }
-    if (/اسمك|من انت|من أنت/.test(low)) {
-        return 'أنا مساعد الأسئلة والكتابة التفاعلي داخل هذا الموقع.';
-    }
-    return 'تم استلام نصك («' + rawQ + '»):\\nالجواب: يمكنك كتابة أي سؤال أو عملية حسابية أو نص هنا وسأرد عليك مباشرة.';
-}
+})();
 <\/script>
 </body>
 </html>`;
@@ -1098,7 +1130,7 @@ function solveQuestion(rawQ){
 
         const changes = applySmartPrompt(effectivePrompt, imgSnap);
         const replyText = changes.length
-            ? 'أعتذر منك على أي خلل سابق، وتم تحديث الموقع بنجاح:\n• ' + changes.join('\n• ')
+            ? 'أعتذر منك على أي إعادة تحميل أو خطأ سابق، وتم تحديث الموقع بنجاح:\n• ' + changes.join('\n• ')
             : 'أعتذر منك؛ تم استلام سؤالك ولم أضفه كبطاقة. إذا أردت تعديل الموقع اكتب مثل: «أضف قسم...» أو «غير العنوان إلى...».';
 
         state.messages.push({
@@ -1118,17 +1150,9 @@ function solveQuestion(rawQ){
             return;
         }
         const frame = document.getElementById('preview-frame');
+        frame.onload = null;
         frame.srcdoc = buildSiteHTML();
         document.getElementById('preview-overlay').classList.add('open');
-        frame.onload = () => {
-            try {
-                const doc = frame.contentDocument || frame.contentWindow.document;
-                const qaInp = doc && doc.getElementById('qa-input');
-                if (qaInp) {
-                    setTimeout(() => qaInp.focus(), 200);
-                }
-            } catch {}
-        };
     }
 
     function closeSitePreview() {
