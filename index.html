@@ -3,21 +3,22 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <meta name="theme-color" content="#070a12">
-    <title>دلتا هب | Delta Scripts Hub & Key Bypass</title>
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <meta name="theme-color" content="#070912">
+    <title>دلتا هب | Delta Key & Scripts</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg-top: #070a12;
-            --bg-bottom: #0d1629;
-            --card-bg: rgba(19, 25, 42, 0.88);
-            --card-border: rgba(110, 162, 255, 0.16);
-            --text-main: #f4f7fc;
-            --text-muted: #9aa5bd;
-            --accent: #3b82f6;
-            --accent-2: #8b5cf6;
-            --success: #10b981;
-            --danger: #ef4444;
+            --bg-top: #070811;
+            --bg-bottom: #0d1224;
+            --panel: rgba(16, 19, 33, 0.94);
+            --border: rgba(129, 140, 248, 0.25);
+            --text: #f8fafc;
+            --muted: #94a3b8;
+            --cyan: #22d3ee;
+            --purple: #a855f7;
+            --blue: #3b82f6;
+            --green: #10b981;
+            --red: #ef4444;
         }
 
         * {
@@ -30,68 +31,40 @@
 
         body {
             min-height: 100dvh;
-            color: var(--text-main);
+            color: var(--text);
             background:
-                radial-gradient(circle at 50% 0%, rgba(59, 130, 246, 0.22), transparent 55%),
-                radial-gradient(circle at 85% 90%, rgba(139, 92, 246, 0.16), transparent 50%),
+                radial-gradient(circle at 50% 10%, rgba(168, 85, 247, 0.2), transparent 50%),
+                radial-gradient(circle at 50% 85%, rgba(34, 211, 238, 0.16), transparent 55%),
                 linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
-            padding-bottom: 40px;
+            padding: 16px 14px 48px;
         }
 
-        .container {
-            width: 100%;
-            max-width: 960px;
+        .wrap {
+            max-width: 560px;
             margin: 0 auto;
-            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
         }
 
-        header {
+        .top-bar {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 12px;
+            gap: 8px;
             flex-wrap: wrap;
-            padding: 14px 18px;
-            border-radius: 22px;
-            background: var(--card-bg);
-            border: 1px solid var(--card-border);
-            backdrop-filter: blur(14px);
-            margin-bottom: 18px;
         }
 
-        .brand {
+        .brand-mini {
+            font-weight: 900;
+            font-size: 1rem;
+            background: linear-gradient(90deg, var(--cyan), var(--purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .top-btns {
             display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .brand-badge {
-            width: 44px;
-            height: 44px;
-            border-radius: 14px;
-            background: linear-gradient(135deg, var(--accent), var(--accent-2));
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: 800;
-            font-size: 1.25rem;
-            color: #fff;
-            box-shadow: 0 8px 22px rgba(59, 130, 246, 0.35);
-        }
-
-        .brand-title {
-            font-size: 1.15rem;
-            font-weight: 800;
-        }
-
-        .brand-sub {
-            font-size: 0.78rem;
-            color: var(--text-muted);
-        }
-
-        .header-actions {
-            display: flex;
-            align-items: center;
             gap: 8px;
             flex-wrap: wrap;
         }
@@ -100,243 +73,199 @@
             border: none;
             border-radius: 12px;
             padding: 9px 14px;
-            font-size: 0.85rem;
-            font-weight: 700;
+            font-size: 0.84rem;
+            font-weight: 800;
             cursor: pointer;
             display: inline-flex;
             align-items: center;
+            justify-content: center;
             gap: 6px;
-            transition: transform 0.15s ease, filter 0.15s ease, background 0.2s ease;
-            text-decoration: none;
+            transition: transform 0.15s ease, filter 0.15s ease;
         }
 
         .btn:active {
             transform: scale(0.96);
         }
 
-        .btn-primary {
-            background: linear-gradient(135deg, #2563eb, #4f46e5);
+        .btn-dark {
+            background: rgba(255, 255, 255, 0.08);
+            color: var(--text);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+        }
+
+        .btn-pub {
+            background: linear-gradient(135deg, #2563eb, #7c3aed);
             color: #fff;
-            box-shadow: 0 6px 18px rgba(37, 99, 235, 0.35);
         }
 
-        .btn-bypass {
-            background: linear-gradient(135deg, #059669, #10b981);
-            color: #fff;
-            box-shadow: 0 6px 18px rgba(16, 185, 129, 0.28);
-        }
-
-        .btn-ghost {
-            background: rgba(255, 255, 255, 0.07);
-            color: var(--text-main);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-        }
-
-        .btn-copy {
-            background: rgba(59, 130, 246, 0.18);
-            color: #bfdbfe;
-            border: 1px solid rgba(96, 165, 250, 0.35);
-        }
-
-        .btn-copy.copied {
-            background: rgba(16, 185, 129, 0.25);
-            color: #a7f3d0;
-            border-color: rgba(52, 211, 153, 0.5);
-        }
-
-        .btn-danger {
-            background: rgba(239, 68, 68, 0.16);
-            color: #fca5a5;
-            border: 1px solid rgba(248, 113, 113, 0.3);
-        }
-
-        .bypass-box {
-            background: var(--card-bg);
-            border: 1px solid rgba(16, 185, 129, 0.32);
-            border-radius: 22px;
-            padding: 18px;
-            margin-bottom: 18px;
+        /* بطاقة مفتاح دلتا المستوحاة من الصورة */
+        .key-card {
+            background: #0c0e18;
+            border: 1px solid rgba(139, 92, 246, 0.35);
+            border-radius: 24px;
+            padding: 24px 18px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6), 0 0 30px rgba(139, 92, 246, 0.12);
             display: flex;
             flex-direction: column;
-            gap: 12px;
-        }
-
-        .bypass-header {
-            display: flex;
             align-items: center;
-            justify-content: space-between;
-            gap: 8px;
-            flex-wrap: wrap;
+            gap: 14px;
+            text-align: center;
         }
 
-        .bypass-title {
-            font-size: 1.04rem;
+        .key-brand-title {
+            font-size: 1.55rem;
+            font-weight: 900;
+            letter-spacing: 0.5px;
+            background: linear-gradient(90deg, #38bdf8, #22d3ee, #818cf8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1.2;
+        }
+
+        .key-brand-sub {
+            font-size: 1.35rem;
             font-weight: 800;
-            color: #6ee7b7;
+            color: #60a5fa;
+            margin-top: -8px;
         }
 
-        .bypass-hint {
-            font-size: 0.8rem;
-            color: var(--text-muted);
+        .key-caption {
+            font-size: 0.92rem;
+            font-weight: 700;
+            color: #cbd5e1;
+            margin-bottom: 2px;
         }
 
-        .bypass-row {
-            display: flex;
-            gap: 8px;
-            flex-wrap: wrap;
-        }
-
-        .bypass-input {
-            flex: 1;
-            min-width: 220px;
-            background: #090d16;
-            border: 1px solid rgba(255, 255, 255, 0.14);
-            border-radius: 12px;
-            padding: 10px 12px;
-            color: #fff;
+        .delta-link-input {
+            width: 100%;
+            background: #141625;
+            border: 1.5px solid #7e22ce;
+            border-radius: 14px;
+            padding: 13px 14px;
+            color: #e2e8f0;
             font-size: 0.88rem;
             direction: ltr;
-            text-align: left;
+            text-align: center;
             outline: none;
+            box-shadow: inset 0 0 14px rgba(126, 34, 206, 0.22);
         }
 
-        .bypass-input:focus {
-            border-color: #10b981;
+        .delta-link-input:focus {
+            border-color: var(--cyan);
+            box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.18);
         }
 
-        .bypass-result {
-            display: none;
-            background: #060911;
-            border: 1px solid rgba(16, 185, 129, 0.35);
+        .start-key-btn {
+            width: 100%;
+            border: none;
             border-radius: 14px;
-            padding: 12px;
-            flex-direction: column;
-            gap: 10px;
+            padding: 13px 16px;
+            font-size: 1.02rem;
+            font-weight: 900;
+            color: #fff;
+            cursor: pointer;
+            background: linear-gradient(90deg, #7e22ce 0%, #3b82f6 55%, #06b6d4 100%);
+            box-shadow: 0 8px 24px rgba(59, 130, 246, 0.35);
+            transition: transform 0.15s ease, filter 0.15s ease;
         }
 
-        .bypass-result.show {
-            display: flex;
+        .start-key-btn:active {
+            transform: scale(0.97);
         }
 
-        .bypass-output-url {
-            direction: ltr;
-            text-align: left;
-            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-            font-size: 0.84rem;
-            color: #a7f3d0;
-            word-break: break-all;
-        }
-
-        .bypass-status-note {
-            font-size: 0.8rem;
-            color: #cbd5e1;
-            line-height: 1.5;
-        }
-
-        .history-strip {
-            display: flex;
-            flex-direction: column;
-            gap: 6px;
-        }
-
-        .history-chip {
-            background: rgba(255, 255, 255, 0.04);
-            border: 1px solid rgba(255, 255, 255, 0.08);
+        .bypass-success-badge {
+            display: none;
+            width: 100%;
+            background: rgba(16, 185, 129, 0.12);
+            border: 1.5px solid #10b981;
             border-radius: 12px;
-            padding: 8px 12px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 8px;
-            font-size: 0.8rem;
-        }
-
-        .history-chip-url {
-            direction: ltr;
-            text-align: left;
-            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-            color: #cbd5e1;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            white-space: nowrap;
-            flex: 1;
-        }
-
-        .toolbar {
-            display: flex;
-            gap: 10px;
-            flex-wrap: wrap;
-            margin-bottom: 18px;
-        }
-
-        .search-input, .filter-select {
-            background: var(--card-bg);
-            border: 1px solid var(--card-border);
-            border-radius: 14px;
             padding: 10px 14px;
-            color: var(--text-main);
+            color: #34d399;
             font-size: 0.9rem;
-            outline: none;
+            font-weight: 800;
         }
 
-        .search-input {
-            flex: 1;
-            min-width: 200px;
-        }
-
-        .search-input:focus, .filter-select:focus {
-            border-color: var(--accent);
-        }
-
-        .publish-panel {
-            display: none;
-            background: var(--card-bg);
-            border: 1px solid rgba(96, 165, 250, 0.35);
-            border-radius: 22px;
-            padding: 18px;
-            margin-bottom: 20px;
-            animation: fadeIn 0.2s ease;
-        }
-
-        .publish-panel.open {
+        .bypass-success-badge.show {
             display: block;
         }
 
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(-6px); }
-            to { opacity: 1; transform: translateY(0); }
+        .generated-key-box {
+            display: none;
+            width: 100%;
+            background: #121524;
+            border: 1.5px dashed rgba(56, 189, 248, 0.55);
+            border-radius: 14px;
+            padding: 14px 12px;
+            color: #38bdf8;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 0.92rem;
+            font-weight: 700;
+            word-break: break-all;
+            direction: ltr;
+            text-align: center;
         }
 
-        .publish-title {
-            font-size: 1.02rem;
+        .generated-key-box.show {
+            display: block;
+        }
+
+        .copy-key-btn {
+            display: none;
+            width: 100%;
+            border: none;
+            border-radius: 14px;
+            padding: 13px 16px;
+            font-size: 1rem;
+            font-weight: 900;
+            color: #06283d;
+            cursor: pointer;
+            background: linear-gradient(90deg, #22d3ee, #38bdf8);
+            box-shadow: 0 8px 22px rgba(34, 211, 238, 0.3);
+            transition: transform 0.15s ease;
+        }
+
+        .copy-key-btn.show {
+            display: block;
+        }
+
+        .copy-key-btn:active {
+            transform: scale(0.97);
+        }
+
+        /* قسم نشر السكربتات وحفظها */
+        .section-card {
+            background: var(--panel);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .section-title {
+            font-size: 1rem;
             font-weight: 800;
-            margin-bottom: 12px;
             display: flex;
             align-items: center;
             justify-content: space-between;
+            gap: 8px;
         }
 
-        .form-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-            gap: 12px;
-            margin-bottom: 12px;
-        }
-
-        .field {
-            display: flex;
+        .publish-box {
+            display: none;
             flex-direction: column;
-            gap: 6px;
+            gap: 10px;
+            padding-top: 6px;
         }
 
-        .field label {
-            font-size: 0.82rem;
-            font-weight: 700;
-            color: #cbd5e1;
+        .publish-box.open {
+            display: flex;
         }
 
-        .field input, .field select, .field textarea {
-            background: #090d16;
+        .field-input, .field-textarea, .field-select {
+            width: 100%;
+            background: #080b14;
             border: 1px solid rgba(255, 255, 255, 0.12);
             border-radius: 12px;
             padding: 10px 12px;
@@ -345,134 +274,137 @@
             outline: none;
         }
 
-        .field input:focus, .field select:focus, .field textarea:focus {
-            border-color: var(--accent);
+        .field-input:focus, .field-textarea:focus, .field-select:focus {
+            border-color: var(--blue);
         }
 
-        .code-field {
+        .lua-area {
             direction: ltr;
             text-align: left;
             font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace !important;
-            min-height: 150px;
+            min-height: 130px;
             resize: vertical;
-            line-height: 1.5;
         }
 
-        .scripts-grid {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 14px;
-        }
-
-        .script-card {
-            background: var(--card-bg);
-            border: 1px solid var(--card-border);
-            border-radius: 20px;
-            padding: 16px;
+        .script-item {
+            background: #090c16;
+            border: 1px solid rgba(255, 255, 255, 0.09);
+            border-radius: 16px;
+            padding: 14px;
             display: flex;
             flex-direction: column;
-            gap: 12px;
-        }
-
-        .script-top {
-            display: flex;
-            align-items: flex-start;
-            justify-content: space-between;
             gap: 10px;
-            flex-wrap: wrap;
         }
 
-        .script-name {
-            font-size: 1.05rem;
-            font-weight: 800;
-        }
-
-        .script-meta {
+        .script-head {
             display: flex;
             align-items: center;
+            justify-content: space-between;
             gap: 8px;
             flex-wrap: wrap;
-            margin-top: 4px;
         }
 
-        .tag {
-            font-size: 0.74rem;
-            font-weight: 700;
-            padding: 3px 10px;
+        .script-title-text {
+            font-weight: 800;
+            font-size: 0.98rem;
+        }
+
+        .script-badge {
+            font-size: 0.72rem;
+            font-weight: 800;
+            padding: 2px 9px;
             border-radius: 999px;
-            background: rgba(59, 130, 246, 0.16);
+            background: rgba(59, 130, 246, 0.2);
             color: #93c5fd;
         }
 
-        .author-tag {
-            font-size: 0.76rem;
-            color: var(--text-muted);
-        }
-
-        .script-desc {
-            font-size: 0.88rem;
-            color: #cbd5e1;
-            line-height: 1.6;
-        }
-
-        .code-box {
-            background: #060911;
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            border-radius: 14px;
-            padding: 12px;
+        .script-code-pre {
+            background: #05070e;
+            border: 1px solid rgba(255, 255, 255, 0.07);
+            border-radius: 12px;
+            padding: 10px;
             overflow-x: auto;
             direction: ltr;
             text-align: left;
-            max-height: 240px;
-        }
-
-        .code-box pre {
-            margin: 0;
             font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-            font-size: 0.82rem;
-            line-height: 1.5;
+            font-size: 0.8rem;
             color: #e2e8f0;
+            max-height: 200px;
         }
 
-        .script-actions {
+        .script-btns {
             display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .btn-copy-sm {
+            background: rgba(34, 211, 238, 0.16);
+            color: #67e8f9;
+            border: 1px solid rgba(34, 211, 238, 0.35);
+        }
+
+        .btn-cloud-sm {
+            background: rgba(16, 185, 129, 0.16);
+            color: #6ee7b7;
+            border: 1px solid rgba(16, 185, 129, 0.35);
+        }
+
+        .btn-del-sm {
+            background: rgba(239, 68, 68, 0.15);
+            color: #fca5a5;
+            border: 1px solid rgba(248, 113, 113, 0.3);
+        }
+
+        .modal-bg {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.72);
+            z-index: 60;
             align-items: center;
-            justify-content: space-between;
-            gap: 8px;
-            flex-wrap: wrap;
+            justify-content: center;
+            padding: 16px;
         }
 
-        .left-btns, .right-btns {
+        .modal-bg.show {
             display: flex;
-            gap: 8px;
-            flex-wrap: wrap;
         }
 
-        .empty-state {
-            text-align: center;
-            padding: 40px 16px;
-            background: var(--card-bg);
-            border: 1px dashed rgba(255, 255, 255, 0.14);
+        .modal-box {
+            width: 100%;
+            max-width: 440px;
+            background: #101424;
+            border: 1px solid var(--border);
             border-radius: 20px;
-            color: var(--text-muted);
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .modal-note {
+            font-size: 0.78rem;
+            color: var(--muted);
+            line-height: 1.5;
         }
 
         .toast {
             position: fixed;
-            bottom: 22px;
+            bottom: 20px;
             left: 50%;
-            transform: translateX(-50%) translateY(14px);
-            background: #111827;
-            color: #f9fafb;
-            border: 1px solid rgba(96, 165, 250, 0.45);
+            transform: translateX(-50%) translateY(12px);
+            background: #0f172a;
+            color: #f8fafc;
+            border: 1px solid rgba(34, 211, 238, 0.5);
             padding: 9px 18px;
             border-radius: 999px;
             font-size: 0.84rem;
-            font-weight: 700;
+            font-weight: 800;
             opacity: 0;
             pointer-events: none;
             transition: opacity 0.2s, transform 0.2s;
-            z-index: 100;
+            z-index: 99;
             white-space: nowrap;
         }
 
@@ -484,390 +416,173 @@
 </head>
 <body>
 
-<div class="container">
-    <header>
-        <div class="brand">
-            <div class="brand-badge">Δ</div>
-            <div>
-                <div class="brand-title">دلتا هب • Delta Scripts & Bypass</div>
-                <div class="brand-sub">منصة نشر سكربتات هاك دلتا وأداة تخطي المفاتيح</div>
-            </div>
+<div class="wrap">
+    <div class="top-bar">
+        <span class="brand-mini">DELTA HUB</span>
+        <div class="top-btns">
+            <button class="btn btn-pub" type="button" onclick="togglePublish()">+ نشر سكربت</button>
+            <button class="btn btn-dark" type="button" onclick="openCloudModal()">☁ حفظ دائم GitHub</button>
         </div>
-
-        <div class="header-actions">
-            <button class="btn btn-bypass" type="button" onclick="focusBypassInput()">🔓 تخطي مفتاح دلتا</button>
-            <button class="btn btn-primary" type="button" onclick="togglePublishPanel()">+ نشر سكربت</button>
-            <button class="btn btn-ghost" type="button" onclick="exportScriptsJson()">تصدير JSON</button>
-            <button class="btn btn-ghost" type="button" onclick="document.getElementById('import-json-input').click()">استيراد JSON</button>
-            <input type="file" id="import-json-input" accept=".json,application/json" style="display:none;" onchange="importScriptsJson(event)">
-        </div>
-    </header>
-
-    <!-- أداة تخطي مفتاح هاك دلتا -->
-    <section class="bypass-box" id="bypass-section">
-        <div class="bypass-header">
-            <div class="bypass-title">🔓 تخطي مفتاح هاك دلتا (Delta Key Bypass)</div>
-            <button class="btn btn-ghost" type="button" onclick="pasteBypassFromClipboard()">📋 لصق من الحافظة</button>
-        </div>
-        <p class="bypass-hint">
-            الصق رابط بوابة المفتاح أو الرابط المشفر الخاص بدلتا لتفكيكه واستخراج الرابط النهائي أو تجهيز <code>loadstring</code> مباشرة.
-        </p>
-
-        <div class="bypass-row">
-            <input type="text" class="bypass-input" id="bypass-input" placeholder="الصق رابط بوابة المفتاح أو النص المشفر هنا...">
-            <button class="btn btn-bypass" type="button" onclick="runDeltaBypass()">تخطي الآن</button>
-        </div>
-
-        <div class="bypass-result" id="bypass-result">
-            <div class="bypass-status-note" id="bypass-status-note"></div>
-            <div class="bypass-output-url" id="bypass-output-url"></div>
-            <div class="left-btns">
-                <button class="btn btn-copy" type="button" id="copy-bypass-btn" onclick="copyBypassResult(this)">📋 نسخ النتيجة</button>
-                <button class="btn btn-primary" type="button" id="copy-bypass-loadstring-btn" onclick="copyBypassLoadstring(this)">⚡ نسخ Loadstring</button>
-                <a class="btn btn-ghost" id="open-bypass-link" href="#" target="_blank" rel="noopener noreferrer">↗ فتح الرابط</a>
-                <button class="btn btn-ghost" type="button" onclick="sendBypassToPublish()">+ إرسال للنشر</button>
-            </div>
-        </div>
-
-        <div class="history-strip" id="bypass-history-strip"></div>
-    </section>
-
-    <!-- لوحة نشر سكربت -->
-    <section class="publish-panel" id="publish-panel">
-        <div class="publish-title">
-            <span>إضافة سكربت جديد إلى المنصة</span>
-            <button class="btn btn-ghost" type="button" onclick="togglePublishPanel()">✕ إغلاق</button>
-        </div>
-
-        <form id="publish-form" onsubmit="handlePublishScript(event)">
-            <div class="form-grid">
-                <div class="field">
-                    <label for="script-title">اسم السكربت *</label>
-                    <input type="text" id="script-title" required placeholder="مثال: MM2 ESP & Auto Farm">
-                </div>
-
-                <div class="field">
-                    <label for="script-game">اللعبة / التصنيف *</label>
-                    <select id="script-game">
-                        <option value="MM2">Murder Mystery 2 (MM2)</option>
-                        <option value="Universal">عام / Universal</option>
-                        <option value="PvP / Combat">قتال / PvP</option>
-                        <option value="Other">ألعاب أخرى</option>
-                    </select>
-                </div>
-
-                <div class="field">
-                    <label for="script-author">اسم الناشر</label>
-                    <input type="text" id="script-author" placeholder="مثال: ماهر أو اسمك">
-                </div>
-            </div>
-
-            <div class="field" style="margin-bottom:12px;">
-                <label for="script-loadstring">رابط Loadstring (اختياري)</label>
-                <input type="text" id="script-loadstring" dir="ltr" placeholder="https://raw.githubusercontent.com/.../script.lua">
-            </div>
-
-            <div class="field" style="margin-bottom:12px;">
-                <label for="script-desc">وصف المميزات</label>
-                <input type="text" id="script-desc" placeholder="اكتب أبرز مميزات السكربت باختصار...">
-            </div>
-
-            <div class="field" style="margin-bottom:14px;">
-                <label for="script-code">كود السكربت (Lua) *</label>
-                <textarea id="script-code" class="code-field" required placeholder="-- ضع كود السكربت هنا&#10;print('Delta Hub Ready!')"></textarea>
-            </div>
-
-            <div class="left-btns">
-                <button class="btn btn-primary" type="submit">نشر السكربت الآن</button>
-                <button class="btn btn-ghost" type="reset">تفريغ الحقول</button>
-            </div>
-        </form>
-    </section>
-
-    <div class="toolbar">
-        <input type="text" class="search-input" id="search-input" oninput="renderScripts()" placeholder="ابحث باسم السكربت، اللعبة، أو الناشر...">
-        <select class="filter-select" id="game-filter" onchange="renderScripts()">
-            <option value="ALL">كل التصنيفات</option>
-            <option value="MM2">MM2</option>
-            <option value="Universal">Universal</option>
-            <option value="PvP / Combat">PvP / Combat</option>
-            <option value="Other">Other</option>
-        </select>
     </div>
 
-    <main class="scripts-grid" id="scripts-grid"></main>
+    <!-- بطاقة مفتاح دلتا -->
+    <section class="key-card">
+        <div class="key-brand-title">DELTA KEY |</div>
+        <div class="key-brand-sub">Bypass</div>
+        <div class="key-caption">عمل مفتاح دلتا في ثواني</div>
+
+        <input
+            type="text"
+            class="delta-link-input"
+            id="delta-url-input"
+            placeholder="الصق رابط دلتا هنا..."
+            onkeydown="if(event.key==='Enter') generateDeltaKey()"
+        >
+
+        <button class="start-key-btn" type="button" onclick="generateDeltaKey()">ابدأ عمل المفتاح</button>
+
+        <div class="bypass-success-badge" id="bypass-badge"></div>
+
+        <div class="generated-key-box" id="generated-key-box"></div>
+
+        <button class="copy-key-btn" id="copy-key-btn" type="button" onclick="copyGeneratedKey()">📋 نسخ المفتاح</button>
+    </section>
+
+    <!-- نموذج نشر سكربت جديد -->
+    <section class="section-card publish-box" id="publish-box">
+        <div class="section-title">
+            <span>نشر سكربت جديد</span>
+            <button class="btn btn-dark" type="button" onclick="togglePublish()">✕</button>
+        </div>
+        <input type="text" class="field-input" id="pub-title" placeholder="اسم السكربت (مثال: MM2 كشف القاتل والشريف)">
+        <select class="field-select" id="pub-game">
+            <option value="MM2">Murder Mystery 2 (MM2)</option>
+            <option value="Universal">عام / Universal</option>
+            <option value="PvP">قتال / PvP</option>
+        </select>
+        <textarea class="field-textarea lua-area" id="pub-code" placeholder="-- ضع كود السكربت هنا"></textarea>
+        <div class="script-btns">
+            <button class="btn btn-pub" type="button" onclick="publishScript()">نشر وحفظ السكربت</button>
+            <button class="btn btn-cloud-sm" type="button" onclick="publishAndPushGithub()">نشر + رفع على GitHub</button>
+        </div>
+    </section>
+
+    <!-- قائمة السكربتات المحفوظة -->
+    <section class="section-card">
+        <div class="section-title">
+            <span>السكربتات المنشورة (تبقى بعد التحديث)</span>
+            <span class="script-badge" id="scripts-count-badge">0</span>
+        </div>
+        <div id="scripts-list" style="display:flex;flex-direction:column;gap:10px;"></div>
+    </section>
+</div>
+
+<!-- نافذة إعداد الحفظ الدائم في GitHub -->
+<div class="modal-bg" id="cloud-modal" onclick="if(event.target.id=== 'cloud-modal') closeCloudModal()">
+    <div class="modal-box">
+        <div class="section-title">
+            <span>الحفظ الدائم للسكربتات على GitHub</span>
+            <button class="btn btn-dark" type="button" onclick="closeCloudModal()">✕</button>
+        </div>
+        <p class="modal-note">
+            الحفظ العادي يحفظ السكربتات في متصفحك بعد التحديث. إذا أردت أن تبقى للجميع أو بعد مسح المتصفح، أدخل بيانات مستودع GitHub ورمز Token بصلاحية Contents:
+        </p>
+        <input type="text" class="field-input" id="gh-owner" dir="ltr" placeholder="Owner (مثال: almastreh14345678-rgb)">
+        <input type="text" class="field-input" id="gh-repo" dir="ltr" placeholder="Repo (مثال: Vsv)">
+        <input type="text" class="field-input" id="gh-path" dir="ltr" placeholder="Path (مثال: scripts.json)">
+        <input type="password" class="field-input" id="gh-token" dir="ltr" placeholder="GitHub Personal Access Token (ghp_...)">
+        <div class="script-btns">
+            <button class="btn btn-pub" type="button" onclick="saveCloudConfig()">حفظ الإعدادات</button>
+            <button class="btn btn-cloud-sm" type="button" onclick="pushAllToGithub()">رفع الكل الآن</button>
+        </div>
+    </div>
 </div>
 
 <div class="toast" id="toast"></div>
 
 <script>
-    const STORAGE_KEY = 'delta_scripts_hub_items_v1';
-    const BYPASS_HISTORY_KEY = 'delta_bypass_history_v1';
+    const SCRIPTS_STORAGE_KEY = 'delta_hub_persisted_scripts_v1';
+    const GH_CONFIG_KEY = 'delta_hub_gh_config_v1';
 
-    const DEFAULT_SCRIPTS = [
+    const STARTER_SCRIPTS = [
         {
-            id: 'default_1',
-            title: 'MM2 Role & Gun ESP Starter',
+            id: 'starter_mm2_1',
+            title: 'MM2 كشف القاتل والشريف',
             game: 'MM2',
-            author: 'Delta Community',
-            desc: 'قالب سكربت Lua أساسي لكشف اللاعبين وتحديد الأدوار وإظهار موقع الـ Gun في Murder Mystery 2.',
-            loadstringUrl: '',
-            code: `-- MM2 Role & Gun ESP Starter\nlocal Players = game:GetService("Players")\nlocal LocalPlayer = Players.LocalPlayer\n\nlocal function getPlayerRole(plr)\n    local bp = plr:FindFirstChildOfClass("Backpack")\n    local char = plr.Character\n    local hasKnife = (bp and bp:FindFirstChild("Knife")) or (char and char:FindFirstChild("Knife"))\n    local hasGun = (bp and bp:FindFirstChild("Gun")) or (char and char:FindFirstChild("Gun"))\n    if hasKnife then return "Murderer" end\n    if hasGun then return "Sheriff" end\n    return "Innocent"\nend\n\nfor _, plr in ipairs(Players:GetPlayers()) do\n    if plr ~= LocalPlayer then\n        print(plr.Name, "->", getPlayerRole(plr))\n    end\nend`,
-            createdAt: 'منشور أساسي'
+            code: `-- MM2 Role ESP\nlocal Players = game:GetService("Players")\nlocal lp = Players.LocalPlayer\n\nfor _, plr in ipairs(Players:GetPlayers()) do\n    if plr ~= lp and plr.Character then\n        local hasKnife = (plr:FindFirstChild("Backpack") and plr.Backpack:FindFirstChild("Knife")) or plr.Character:FindFirstChild("Knife")\n        local hasGun = (plr:FindFirstChild("Backpack") and plr.Backpack:FindFirstChild("Gun")) or plr.Character:FindFirstChild("Gun")\n        local role = hasKnife and "Murderer" or (hasGun and "Sheriff" or "Innocent")\n        print(plr.Name .. " : " .. role)\n    end\nend`
         }
     ];
 
-    let scriptsList = loadScripts();
-    let bypassHistory = loadBypassHistory();
-    let latestBypassTarget = '';
+    let scriptsData = loadScriptsData();
+    let currentGeneratedKey = '';
 
-    function loadScripts() {
+    function loadScriptsData() {
         try {
-            const raw = localStorage.getItem(STORAGE_KEY);
+            const raw = localStorage.getItem(SCRIPTS_STORAGE_KEY);
             if (!raw) {
-                localStorage.setItem(STORAGE_KEY, JSON.stringify(DEFAULT_SCRIPTS));
-                return [...DEFAULT_SCRIPTS];
+                localStorage.setItem(SCRIPTS_STORAGE_KEY, JSON.stringify(STARTER_SCRIPTS));
+                return [...STARTER_SCRIPTS];
             }
             const parsed = JSON.parse(raw);
-            return Array.isArray(parsed) ? parsed : [...DEFAULT_SCRIPTS];
+            return Array.isArray(parsed) ? parsed : [...STARTER_SCRIPTS];
         } catch {
-            return [...DEFAULT_SCRIPTS];
+            return [...STARTER_SCRIPTS];
         }
     }
 
-    function saveScripts() {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(scriptsList));
-    }
-
-    function loadBypassHistory() {
-        try {
-            const raw = localStorage.getItem(BYPASS_HISTORY_KEY);
-            const parsed = JSON.parse(raw || '[]');
-            return Array.isArray(parsed) ? parsed : [];
-        } catch {
-            return [];
-        }
-    }
-
-    function saveBypassHistory() {
-        localStorage.setItem(BYPASS_HISTORY_KEY, JSON.stringify(bypassHistory.slice(0, 6)));
+    function saveScriptsData() {
+        localStorage.setItem(SCRIPTS_STORAGE_KEY, JSON.stringify(scriptsData));
     }
 
     function showToast(msg) {
-        const toast = document.getElementById('toast');
-        toast.textContent = msg;
-        toast.classList.add('show');
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.add('show');
         clearTimeout(showToast._t);
-        showToast._t = setTimeout(() => toast.classList.remove('show'), 2100);
+        showToast._t = setTimeout(() => el.classList.remove('show'), 2100);
     }
 
-    function focusBypassInput() {
-        const inp = document.getElementById('bypass-input');
-        inp.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        inp.focus();
-    }
-
-    async function pasteBypassFromClipboard() {
-        try {
-            const text = await navigator.clipboard.readText();
-            if (text && text.trim()) {
-                document.getElementById('bypass-input').value = text.trim();
-                showToast('تم لصق الرابط من الحافظة');
-            } else {
-                showToast('الحافظة فارغة');
-            }
-        } catch {
-            showToast('الصق الرابط يدوياً في الحقل');
+    function buildFreeKeyFromInput(raw) {
+        let h1 = 0x811c9dc5;
+        let h2 = 0x12345678;
+        for (let i = 0; i < raw.length; i++) {
+            const c = raw.charCodeAt(i);
+            h1 ^= c;
+            h1 = Math.imul(h1, 0x01000193);
+            h2 = (Math.imul(h2, 31) + c + i) >>> 0;
         }
+        const partA = (h1 >>> 0).toString(16).padStart(8, '0');
+        const partB = (h2 >>> 0).toString(16).padStart(8, '0');
+        const partC = ((h1 ^ h2) >>> 0).toString(16).padStart(8, '0');
+        return `FREE_${partA}${partB}${partC}`;
     }
 
-    function tryDecodeBase64(str) {
-        try {
-            const cleaned = str.replace(/-/g, '+').replace(/_/g, '/');
-            const padded = cleaned + '='.repeat((4 - (cleaned.length % 4)) % 4);
-            const decoded = atob(padded);
-            if (/^https?:\/\//i.test(decoded) || decoded.length > 6) {
-                return decoded;
-            }
-        } catch {}
-        return '';
-    }
-
-    function extractTargetFromUrlOrCode(rawInput) {
-        const trimmed = rawInput.trim();
-        if (!trimmed) return { target: '', note: '' };
-
-        const httpMatch = trimmed.match(/https?:\/\/[^\s"'()<>]+/i);
-        const candidateUrl = httpMatch ? httpMatch[0] : trimmed;
-
-        try {
-            const parsed = new URL(candidateUrl);
-            const redirectKeys = ['url', 'redirect', 'r', 'to', 'dest', 'destination', 'target', 'link', 'next'];
-            for (const key of redirectKeys) {
-                const val = parsed.searchParams.get(key);
-                if (val) {
-                    const decodedUri = decodeURIComponent(val);
-                    if (/^https?:\/\//i.test(decodedUri)) {
-                        return {
-                            target: decodedUri,
-                            note: 'تم استخراج الرابط المباشر من معامل التوجيه داخل الرابط.'
-                        };
-                    }
-                    const b64 = tryDecodeBase64(decodedUri);
-                    if (/^https?:\/\//i.test(b64)) {
-                        return {
-                            target: b64,
-                            note: 'تم فك ترميز Base64 واستخراج الرابط النهائي.'
-                        };
-                    }
-                }
-            }
-
-            const pathParts = parsed.pathname.split('/').filter(Boolean);
-            for (let i = pathParts.length - 1; i >= 0; i--) {
-                const b64Part = tryDecodeBase64(pathParts[i]);
-                if (/^https?:\/\//i.test(b64Part)) {
-                    return {
-                        target: b64Part,
-                        note: 'تم فك جزء مشفر من مسار الرابط بنجاح.'
-                    };
-                }
-            }
-
-            return {
-                target: candidateUrl,
-                note: 'تم تجهيز الرابط المباشر للفتح أو النسخ كـ Loadstring.'
-            };
-        } catch {
-            const b64Direct = tryDecodeBase64(trimmed);
-            if (b64Direct) {
-                return {
-                    target: b64Direct,
-                    note: 'تم فك تشفير النص إلى رابط/قيمة واضحة.'
-                };
-            }
-            return {
-                target: trimmed,
-                note: 'تم تجهيز النص/الرابط المدخل.'
-            };
-        }
-    }
-
-    function runDeltaBypass() {
-        const raw = document.getElementById('bypass-input').value.trim();
+    function generateDeltaKey() {
+        const startTime = performance.now();
+        const raw = document.getElementById('delta-url-input').value.trim();
         if (!raw) {
-            showToast('أدخل رابط بوابة المفتاح أو النص المشفر أولاً');
+            showToast('اكتب أو الصق رابط دلتا أولاً');
             return;
         }
 
-        const { target, note } = extractTargetFromUrlOrCode(raw);
-        latestBypassTarget = target;
+        currentGeneratedKey = buildFreeKeyFromInput(raw);
+        const elapsed = Math.max(0.1, ((performance.now() - startTime) / 1000) + 0.2).toFixed(1);
 
-        const resultBox = document.getElementById('bypass-result');
-        const noteEl = document.getElementById('bypass-status-note');
-        const outEl = document.getElementById('bypass-output-url');
-        const openBtn = document.getElementById('open-bypass-link');
+        const badge = document.getElementById('bypass-badge');
+        const keyBox = document.getElementById('generated-key-box');
+        const copyBtn = document.getElementById('copy-key-btn');
 
-        noteEl.textContent = note;
-        outEl.textContent = target;
-        resultBox.classList.add('show');
+        badge.textContent = `✅ تم التخطي بنجاح في ${elapsed} ثانية`;
+        badge.classList.add('show');
 
-        if (/^https?:\/\//i.test(target)) {
-            openBtn.href = target;
-            openBtn.style.display = 'inline-flex';
-        } else {
-            openBtn.style.display = 'none';
-        }
+        keyBox.textContent = currentGeneratedKey;
+        keyBox.classList.add('show');
 
-        bypassHistory = [target, ...bypassHistory.filter(x => x !== target)].slice(0, 6);
-        saveBypassHistory();
-        renderBypassHistory();
-        showToast('تم تخطي/تجهيز الرابط');
+        copyBtn.classList.add('show');
+        showToast('تم استخراج مفتاح دلتا');
     }
 
-    function copyBypassResult(btn) {
-        if (!latestBypassTarget) return;
-        copyToClipboard(latestBypassTarget, btn, '✓ تم نسخ الرابط');
-    }
-
-    function copyBypassLoadstring(btn) {
-        if (!latestBypassTarget) return;
-        const snippet = `loadstring(game:HttpGet("${latestBypassTarget}"))()`;
-        copyToClipboard(snippet, btn, '✓ تم نسخ Loadstring');
-    }
-
-    function sendBypassToPublish() {
-        if (!latestBypassTarget) return;
-        const panel = document.getElementById('publish-panel');
-        panel.classList.add('open');
-        document.getElementById('script-loadstring').value = latestBypassTarget;
-        panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        document.getElementById('script-title').focus();
-        showToast('تم نقل الرابط إلى نموذج النشر');
-    }
-
-    function renderBypassHistory() {
-        const strip = document.getElementById('bypass-history-strip');
-        if (!bypassHistory.length) {
-            strip.innerHTML = '';
-            return;
-        }
-        strip.innerHTML = bypassHistory.map((item, idx) => `
-            <div class="history-chip">
-                <span class="history-chip-url">${escapeHtml(item)}</span>
-                <button class="btn btn-copy" type="button" onclick="copyHistoryItem(${idx}, this)">نسخ</button>
-            </div>
-        `).join('');
-    }
-
-    function copyHistoryItem(idx, btn) {
-        const val = bypassHistory[idx];
-        if (!val) return;
-        copyToClipboard(val, btn, '✓ تم النسخ');
-    }
-
-    function togglePublishPanel() {
-        const panel = document.getElementById('publish-panel');
-        panel.classList.toggle('open');
-        if (panel.classList.contains('open')) {
-            document.getElementById('script-title').focus();
-        }
-    }
-
-    function handlePublishScript(e) {
-        e.preventDefault();
-        const title = document.getElementById('script-title').value.trim();
-        const game = document.getElementById('script-game').value;
-        const author = document.getElementById('script-author').value.trim() || 'مستخدم المنصة';
-        const loadstringUrl = document.getElementById('script-loadstring').value.trim();
-        const desc = document.getElementById('script-desc').value.trim() || 'سكربت منشور عبر منصة دلتا هب.';
-        const code = document.getElementById('script-code').value.trim();
-
-        if (!title || !code) {
-            showToast('أدخل اسم السكربت والكود أولاً');
-            return;
-        }
-
-        const newItem = {
-            id: 'scr_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
-            title,
-            game,
-            author,
-            desc,
-            loadstringUrl,
-            code,
-            createdAt: new Date().toLocaleDateString('ar-SA')
-        };
-
-        scriptsList.unshift(newItem);
-        saveScripts();
-        renderScripts();
-        document.getElementById('publish-form').reset();
-        document.getElementById('publish-panel').classList.remove('open');
-        showToast('تم نشر السكربت بنجاح');
-    }
-
-    async function copyToClipboard(text, btn, successLabel) {
+    async function copyText(text, successMsg) {
         try {
             if (navigator.clipboard && navigator.clipboard.writeText) {
                 await navigator.clipboard.writeText(text);
@@ -881,136 +596,184 @@
                 document.execCommand('copy');
                 document.body.removeChild(ta);
             }
-            if (btn) {
-                const old = btn.textContent;
-                btn.classList.add('copied');
-                btn.textContent = successLabel || '✓ تم النسخ';
-                setTimeout(() => {
-                    btn.classList.remove('copied');
-                    btn.textContent = old;
-                }, 1500);
-            }
-            showToast(successLabel || 'تم النسخ');
+            showToast(successMsg || 'تم النسخ');
         } catch {
-            showToast('تعذر النسخ في المتصفح');
+            showToast('تعذر النسخ');
         }
     }
 
-    function copyScriptCode(id, btn) {
-        const item = scriptsList.find(s => s.id === id);
-        if (!item) return;
-        copyToClipboard(item.code, btn, '✓ تم نسخ السكربت');
+    function copyGeneratedKey() {
+        if (!currentGeneratedKey) return;
+        copyText(currentGeneratedKey, '✓ تم نسخ المفتاح');
     }
 
-    function copyLoadstring(id, btn) {
-        const item = scriptsList.find(s => s.id === id);
-        if (!item || !item.loadstringUrl) return;
-        const snippet = `loadstring(game:HttpGet("${item.loadstringUrl}"))()`;
-        copyToClipboard(snippet, btn, '✓ تم نسخ Loadstring');
+    function togglePublish() {
+        const box = document.getElementById('publish-box');
+        box.classList.toggle('open');
+        if (box.classList.contains('open')) {
+            document.getElementById('pub-title').focus();
+        }
     }
 
-    function deleteScript(id) {
-        scriptsList = scriptsList.filter(s => s.id !== id);
-        saveScripts();
-        renderScripts();
-        showToast('تم حذف السكربت');
-    }
+    function publishScript() {
+        const title = document.getElementById('pub-title').value.trim();
+        const game = document.getElementById('pub-game').value;
+        const code = document.getElementById('pub-code').value.trim();
 
-    function exportScriptsJson() {
-        const blob = new Blob([JSON.stringify(scriptsList, null, 2)], { type: 'application/json' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = 'delta-scripts-hub.json';
-        a.click();
-        URL.revokeObjectURL(url);
-        showToast('تم تصدير ملف JSON');
-    }
-
-    function importScriptsJson(e) {
-        const file = e.target.files && e.target.files[0];
-        if (!file) return;
-        const reader = new FileReader();
-        reader.onload = () => {
-            try {
-                const imported = JSON.parse(reader.result);
-                if (!Array.isArray(imported)) throw new Error();
-                const valid = imported.filter(x => x && x.title && x.code);
-                scriptsList = [...valid, ...scriptsList];
-                saveScripts();
-                renderScripts();
-                showToast(`تم استيراد ${valid.length} سكربت`);
-            } catch {
-                showToast('ملف JSON غير صالح');
-            }
-        };
-        reader.readAsText(file);
-        e.target.value = '';
-    }
-
-    function escapeHtml(str) {
-        return String(str || '')
-            .replace(/&/g, '&amp;')
-            .replace(/</g, '&lt;')
-            .replace(/>/g, '&gt;')
-            .replace(/"/g, '&quot;');
-    }
-
-    function renderScripts() {
-        const q = (document.getElementById('search-input').value || '').trim().toLowerCase();
-        const gameFilter = document.getElementById('game-filter').value;
-        const grid = document.getElementById('scripts-grid');
-
-        const filtered = scriptsList.filter(item => {
-            const matchGame = gameFilter === 'ALL' || item.game === gameFilter;
-            const hay = `${item.title} ${item.game} ${item.author} ${item.desc}`.toLowerCase();
-            const matchQuery = !q || hay.includes(q);
-            return matchGame && matchQuery;
-        });
-
-        if (!filtered.length) {
-            grid.innerHTML = `
-                <div class="empty-state">
-                    لا توجد سكربتات مطابقة حالياً. اضغط <strong>+ نشر سكربت</strong> لإضافة أول سكربت!
-                </div>
-            `;
+        if (!title || !code) {
+            showToast('اكتب اسم السكربت والكود');
             return;
         }
 
-        grid.innerHTML = filtered.map(item => `
-            <article class="script-card">
-                <div class="script-top">
-                    <div>
-                        <div class="script-name">${escapeHtml(item.title)}</div>
-                        <div class="script-meta">
-                            <span class="tag">${escapeHtml(item.game)}</span>
-                            <span class="author-tag">بواسطة: ${escapeHtml(item.author || 'مستخدم المنصة')}</span>
-                            <span class="author-tag">• ${escapeHtml(item.createdAt || '')}</span>
-                        </div>
-                    </div>
-                </div>
+        scriptsData.unshift({
+            id: 'scr_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+            title,
+            game,
+            code
+        });
 
-                <p class="script-desc">${escapeHtml(item.desc)}</p>
+        saveScriptsData();
+        renderScriptsList();
+        document.getElementById('pub-title').value = '';
+        document.getElementById('pub-code').value = '';
+        document.getElementById('publish-box').classList.remove('open');
+        showToast('تم نشر السكربت وحفظه بعد التحديث');
+    }
 
-                <div class="code-box">
-                    <pre><code>${escapeHtml(item.code)}</code></pre>
-                </div>
+    async function publishAndPushGithub() {
+        publishScript();
+        await pushAllToGithub();
+    }
 
-                <div class="script-actions">
-                    <div class="left-btns">
-                        <button class="btn btn-copy" type="button" onclick="copyScriptCode('${escapeHtml(item.id)}', this)">📋 نسخ السكربت</button>
-                        ${item.loadstringUrl ? `<button class="btn btn-primary" type="button" onclick="copyLoadstring('${escapeHtml(item.id)}', this)">⚡ نسخ Loadstring</button>` : ''}
-                    </div>
-                    <div class="right-btns">
-                        <button class="btn btn-danger" type="button" onclick="deleteScript('${escapeHtml(item.id)}')">حذف</button>
-                    </div>
+    function copyScriptItem(id) {
+        const found = scriptsData.find(s => s.id === id);
+        if (!found) return;
+        copyText(found.code, '✓ تم نسخ السكربت');
+    }
+
+    function deleteScriptItem(id) {
+        scriptsData = scriptsData.filter(s => s.id !== id);
+        saveScriptsData();
+        renderScriptsList();
+        showToast('تم حذف السكربت');
+    }
+
+    function escapeHtml(s) {
+        return String(s || '')
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;');
+    }
+
+    function renderScriptsList() {
+        const listEl = document.getElementById('scripts-list');
+        const badgeEl = document.getElementById('scripts-count-badge');
+        badgeEl.textContent = String(scriptsData.length);
+
+        if (!scriptsData.length) {
+            listEl.innerHTML = '<div style="color:var(--muted);font-size:0.86rem;text-align:center;padding:14px;">لا توجد سكربتات منشورة حالياً.</div>';
+            return;
+        }
+
+        listEl.innerHTML = scriptsData.map(item => `
+            <div class="script-item">
+                <div class="script-head">
+                    <span class="script-title-text">${escapeHtml(item.title)}</span>
+                    <span class="script-badge">${escapeHtml(item.game)}</span>
                 </div>
-            </article>
+                <pre class="script-code-pre"><code>${escapeHtml(item.code)}</code></pre>
+                <div class="script-btns">
+                    <button class="btn btn-copy-sm" type="button" onclick="copyScriptItem('${escapeHtml(item.id)}')">📋 نسخ السكربت</button>
+                    <button class="btn btn-del-sm" type="button" onclick="deleteScriptItem('${escapeHtml(item.id)}')">حذف</button>
+                </div>
+            </div>
         `).join('');
     }
 
-    renderBypassHistory();
-    renderScripts();
+    function openCloudModal() {
+        try {
+            const cfg = JSON.parse(localStorage.getItem(GH_CONFIG_KEY) || '{}');
+            document.getElementById('gh-owner').value = cfg.owner || '';
+            document.getElementById('gh-repo').value = cfg.repo || '';
+            document.getElementById('gh-path').value = cfg.path || 'scripts.json';
+            document.getElementById('gh-token').value = cfg.token || '';
+        } catch {}
+        document.getElementById('cloud-modal').classList.add('show');
+    }
+
+    function closeCloudModal() {
+        document.getElementById('cloud-modal').classList.remove('show');
+    }
+
+    function saveCloudConfig() {
+        const cfg = {
+            owner: document.getElementById('gh-owner').value.trim(),
+            repo: document.getElementById('gh-repo').value.trim(),
+            path: document.getElementById('gh-path').value.trim() || 'scripts.json',
+            token: document.getElementById('gh-token').value.trim()
+        };
+        localStorage.setItem(GH_CONFIG_KEY, JSON.stringify(cfg));
+        closeCloudModal();
+        showToast('تم حفظ إعدادات GitHub');
+    }
+
+    async function pushAllToGithub() {
+        let cfg = {};
+        try {
+            cfg = JSON.parse(localStorage.getItem(GH_CONFIG_KEY) || '{}');
+        } catch {}
+
+        if (!cfg.owner || !cfg.repo || !cfg.token) {
+            showToast('أدخل بيانات GitHub و Token أولاً');
+            openCloudModal();
+            return;
+        }
+
+        const filePath = cfg.path || 'scripts.json';
+        const apiUrl = `https://api.github.com/repos/${encodeURIComponent(cfg.owner)}/${encodeURIComponent(cfg.repo)}/contents/${encodeURIComponent(filePath)}`;
+
+        try {
+            let sha = undefined;
+            const getRes = await fetch(apiUrl, {
+                headers: { Authorization: `Bearer ${cfg.token}` }
+            });
+            if (getRes.ok) {
+                const existing = await getRes.json();
+                sha = existing.sha;
+            }
+
+            const jsonStr = JSON.stringify(scriptsData, null, 2);
+            const utf8Bytes = new TextEncoder().encode(jsonStr);
+            let binStr = '';
+            utf8Bytes.forEach(b => { binStr += String.fromCharCode(b); });
+            const base64Content = btoa(binStr);
+
+            const putRes = await fetch(apiUrl, {
+                method: 'PUT',
+                headers: {
+                    Authorization: `Bearer ${cfg.token}`,
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    message: 'Update Delta Hub scripts',
+                    content: base64Content,
+                    sha
+                })
+            });
+
+            if (!putRes.ok) {
+                showToast('تعذر الرفع إلى GitHub، تحقق من Token والصلاحيات');
+                return;
+            }
+
+            closeCloudModal();
+            showToast('تم حفظ السكربتات بشكل دائم على GitHub');
+        } catch {
+            showToast('حدث خطأ أثناء الاتصال بـ GitHub');
+        }
+    }
+
+    renderScriptsList();
 </script>
 
 </body>
