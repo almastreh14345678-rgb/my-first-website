@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <meta name="theme-color" content="#070912">
-    <title>دلتا هب | Delta Key & Scripts</title>
+    <title>دلتا هب | GitHub Login & Scripts</title>
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
     <style>
         :root {
@@ -99,220 +99,151 @@
             color: #fff;
         }
 
-        .key-card {
+        .gh-card {
             background: #0c0e18;
             border: 1px solid rgba(139, 92, 246, 0.35);
             border-radius: 24px;
-            padding: 24px 18px;
+            padding: 22px 18px;
             box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6), 0 0 30px rgba(139, 92, 246, 0.12);
             display: flex;
             flex-direction: column;
-            align-items: center;
-            gap: 14px;
-            text-align: center;
+            gap: 12px;
         }
 
-        .key-brand-title {
-            font-size: 1.55rem;
+        .gh-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .gh-title {
+            font-size: 1.25rem;
             font-weight: 900;
-            letter-spacing: 0.5px;
-            background: linear-gradient(90deg, #38bdf8, #22d3ee, #818cf8);
+            background: linear-gradient(90deg, #38bdf8, #a855f7);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
-            line-height: 1.2;
         }
 
-        .key-brand-sub {
-            font-size: 1.35rem;
+        .gh-pill {
+            font-size: 0.76rem;
             font-weight: 800;
-            color: #60a5fa;
-            margin-top: -8px;
+            padding: 4px 10px;
+            border-radius: 999px;
+            background: rgba(148, 163, 184, 0.16);
+            color: #cbd5e1;
         }
 
-        .key-caption {
-            font-size: 0.9rem;
-            font-weight: 700;
-            color: #cbd5e1;
+        .gh-pill.logged-in {
+            background: rgba(16, 185, 129, 0.18);
+            color: #34d399;
+            border: 1px solid rgba(16, 185, 129, 0.4);
+        }
+
+        .gh-desc {
+            font-size: 0.86rem;
+            color: var(--muted);
             line-height: 1.5;
         }
 
-        .input-group-row {
+        .field-input, .field-textarea, .field-select {
             width: 100%;
-            display: flex;
-            gap: 8px;
-            align-items: stretch;
-        }
-
-        .delta-link-input {
-            flex: 1;
-            min-width: 0;
-            background: #141625;
-            border: 1.5px solid #7e22ce;
-            border-radius: 14px;
-            padding: 13px 14px;
-            color: #e2e8f0;
+            background: #080b14;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 12px;
+            padding: 11px 13px;
+            color: #fff;
             font-size: 0.88rem;
-            direction: ltr;
-            text-align: center;
             outline: none;
-            box-shadow: inset 0 0 14px rgba(126, 34, 206, 0.22);
         }
 
-        .delta-link-input:focus {
+        .field-input:focus, .field-textarea:focus, .field-select:focus {
             border-color: var(--cyan);
-            box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.18);
         }
 
-        .paste-mini-btn {
-            border: 1px solid rgba(255, 255, 255, 0.14);
-            background: #171b2e;
-            color: #e2e8f0;
-            border-radius: 14px;
-            padding: 0 12px;
-            font-size: 0.82rem;
-            font-weight: 800;
-            cursor: pointer;
-            flex-shrink: 0;
-        }
-
-        .auto-go-row {
-            width: 100%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            font-size: 0.84rem;
-            color: #cbd5e1;
-            font-weight: 700;
-        }
-
-        .auto-go-row input {
-            accent-color: var(--cyan);
-            width: 16px;
-            height: 16px;
-            cursor: pointer;
-        }
-
-        .start-key-btn {
+        .gh-login-btn {
             width: 100%;
             border: none;
             border-radius: 14px;
-            padding: 13px 16px;
-            font-size: 1.02rem;
+            padding: 12px 16px;
+            font-size: 0.98rem;
             font-weight: 900;
             color: #fff;
             cursor: pointer;
-            background: linear-gradient(90deg, #7e22ce 0%, #3b82f6 55%, #06b6d4 100%);
-            box-shadow: 0 8px 24px rgba(59, 130, 246, 0.35);
-            transition: transform 0.15s ease, filter 0.15s ease;
+            background: linear-gradient(90deg, #2563eb 0%, #7c3aed 60%, #06b6d4 100%);
+            box-shadow: 0 8px 24px rgba(59, 130, 246, 0.32);
         }
 
-        .start-key-btn:disabled {
+        .gh-login-btn:disabled {
             opacity: 0.65;
             cursor: wait;
         }
 
-        .start-key-btn:active {
-            transform: scale(0.97);
-        }
-
-        .step-tracker {
+        .gh-profile-box {
             display: none;
-            width: 100%;
-            background: rgba(15, 23, 42, 0.85);
-            border: 1px solid rgba(129, 140, 248, 0.25);
-            border-radius: 12px;
-            padding: 10px 12px;
-            font-size: 0.84rem;
-            font-weight: 700;
-            color: #93c5fd;
-        }
-
-        .step-tracker.show {
-            display: block;
-        }
-
-        .bypass-status-badge {
-            display: none;
-            width: 100%;
-            border-radius: 12px;
-            padding: 10px 14px;
-            font-size: 0.88rem;
-            font-weight: 800;
-        }
-
-        .bypass-status-badge.show.ok {
-            display: block;
-            background: rgba(16, 185, 129, 0.12);
-            border: 1.5px solid #10b981;
-            color: #34d399;
-        }
-
-        .bypass-status-badge.show.err {
-            display: block;
-            background: rgba(239, 68, 68, 0.14);
-            border: 1.5px solid #ef4444;
-            color: #fca5a5;
-        }
-
-        .target-box {
-            display: none;
-            width: 100%;
-            background: #121524;
-            border: 1.5px dashed rgba(56, 189, 248, 0.55);
-            border-radius: 14px;
+            background: rgba(16, 185, 129, 0.08);
+            border: 1px solid rgba(16, 185, 129, 0.35);
+            border-radius: 16px;
             padding: 12px;
-            color: #38bdf8;
-            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-            font-size: 0.82rem;
-            font-weight: 700;
-            word-break: break-all;
-            direction: ltr;
-            text-align: center;
-        }
-
-        .target-box.show {
-            display: block;
-        }
-
-        .key-actions-row {
-            display: none;
-            width: 100%;
-            gap: 8px;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
             flex-wrap: wrap;
         }
 
-        .key-actions-row.show {
+        .gh-profile-box.show {
             display: flex;
         }
 
-        .go-now-btn {
-            flex: 1;
-            min-width: 180px;
-            border: none;
-            border-radius: 14px;
-            padding: 13px 16px;
-            font-size: 0.98rem;
-            font-weight: 900;
-            color: #06283d;
-            cursor: pointer;
-            background: linear-gradient(90deg, #22d3ee, #38bdf8);
-            box-shadow: 0 8px 22px rgba(34, 211, 238, 0.3);
-            text-decoration: none;
-            display: inline-flex;
+        .gh-user-info {
+            display: flex;
             align-items: center;
-            justify-content: center;
+            gap: 10px;
         }
 
-        .copy-url-btn {
-            border: 1px solid rgba(129, 140, 248, 0.35);
-            border-radius: 14px;
-            padding: 13px 14px;
-            font-size: 0.86rem;
+        .gh-avatar {
+            width: 44px;
+            height: 44px;
+            border-radius: 999px;
+            border: 2px solid var(--green);
+            object-fit: cover;
+            background: #111827;
+        }
+
+        .gh-user-name {
+            font-weight: 900;
+            font-size: 0.95rem;
+            color: #f8fafc;
+        }
+
+        .gh-user-sub {
+            font-size: 0.78rem;
+            color: #6ee7b7;
+            direction: ltr;
+            text-align: right;
+        }
+
+        .gh-status-msg {
+            display: none;
+            border-radius: 12px;
+            padding: 10px 12px;
+            font-size: 0.85rem;
             font-weight: 800;
-            color: #e2e8f0;
-            background: rgba(255, 255, 255, 0.06);
-            cursor: pointer;
+        }
+
+        .gh-status-msg.show.ok {
+            display: block;
+            background: rgba(16, 185, 129, 0.12);
+            border: 1px solid #10b981;
+            color: #34d399;
+        }
+
+        .gh-status-msg.show.err {
+            display: block;
+            background: rgba(239, 68, 68, 0.14);
+            border: 1px solid #ef4444;
+            color: #fca5a5;
         }
 
         .section-card {
@@ -343,21 +274,6 @@
 
         .publish-box.open {
             display: flex;
-        }
-
-        .field-input, .field-textarea, .field-select {
-            width: 100%;
-            background: #080b14;
-            border: 1px solid rgba(255, 255, 255, 0.12);
-            border-radius: 12px;
-            padding: 10px 12px;
-            color: #fff;
-            font-size: 0.88rem;
-            outline: none;
-        }
-
-        .field-input:focus, .field-textarea:focus, .field-select:focus {
-            border-color: var(--blue);
         }
 
         .lua-area {
@@ -438,39 +354,6 @@
             border: 1px solid rgba(248, 113, 113, 0.3);
         }
 
-        .modal-bg {
-            display: none;
-            position: fixed;
-            inset: 0;
-            background: rgba(0, 0, 0, 0.72);
-            z-index: 60;
-            align-items: center;
-            justify-content: center;
-            padding: 16px;
-        }
-
-        .modal-bg.show {
-            display: flex;
-        }
-
-        .modal-box {
-            width: 100%;
-            max-width: 440px;
-            background: #101424;
-            border: 1px solid var(--border);
-            border-radius: 20px;
-            padding: 18px;
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-        }
-
-        .modal-note {
-            font-size: 0.78rem;
-            color: var(--muted);
-            line-height: 1.5;
-        }
-
         .toast {
             position: fixed;
             bottom: 20px;
@@ -503,45 +386,42 @@
         <span class="brand-mini">DELTA HUB</span>
         <div class="top-btns">
             <button class="btn btn-pub" type="button" onclick="togglePublish()">+ نشر سكربت</button>
-            <button class="btn btn-dark" type="button" onclick="openCloudModal()">☁ حفظ دائم GitHub</button>
+            <button class="btn btn-cloud-sm" type="button" onclick="pushAllToGithub()">☁ رفع الكل لـ GitHub</button>
         </div>
     </div>
 
-    <section class="key-card">
-        <div class="key-brand-title">DELTA KEY |</div>
-        <div class="key-brand-sub">Bypass</div>
-        <div class="key-caption">أدخل رابط المفتاح ليقوم الموقع بفحصه ونقلك مباشرة إلى مكان إكمال المفتاح في ثوانٍ</div>
+    <!-- بطاقة تسجيل الدخول عبر GitHub -->
+    <section class="gh-card">
+        <div class="gh-header">
+            <div class="gh-title">تسجيل الدخول عبر GitHub</div>
+            <span class="gh-pill" id="gh-session-pill">غير مسجل</span>
+        </div>
+        <p class="gh-desc">
+            سجّل دخولك بحساب GitHub ورمز Access Token (بصلاحية Contents) لربط الموقع بمستودعك وحفظ السكربتات بشكل دائم.
+        </p>
 
-        <div class="input-group-row">
-            <input
-                type="text"
-                class="delta-link-input"
-                id="delta-url-input"
-                placeholder="الصق رابط دلتا هنا (مثال: https://auth.platorelay.com/a?d=...)"
-                onkeydown="if(event.key==='Enter') startKeyRedirect()"
-            >
-            <button class="paste-mini-btn" type="button" onclick="pasteLinkInput()">لصق</button>
+        <div class="gh-profile-box" id="gh-profile-box">
+            <div class="gh-user-info">
+                <img class="gh-avatar" id="gh-avatar" src="" alt="Avatar">
+                <div>
+                    <div class="gh-user-name" id="gh-display-name"></div>
+                    <div class="gh-user-sub" id="gh-repo-label"></div>
+                </div>
+            </div>
+            <button class="btn btn-del-sm" type="button" onclick="logoutGithub()">تسجيل خروج</button>
         </div>
 
-        <label class="auto-go-row">
-            <input type="checkbox" id="auto-redirect-toggle" checked>
-            <span>انتقال تلقائي إلى مكان المفتاح خلال ثانية واحدة</span>
-        </label>
+        <input type="text" class="field-input" id="gh-owner" dir="ltr" placeholder="اسم المستخدم / Owner (مثال: almastreh14345678-rgb)">
+        <input type="text" class="field-input" id="gh-repo" dir="ltr" placeholder="اسم المستودع / Repo (مثال: Vsv)">
+        <input type="text" class="field-input" id="gh-path" dir="ltr" placeholder="مسار الملف / Path (مثال: scripts.json)">
+        <input type="password" class="field-input" id="gh-token" dir="ltr" placeholder="GitHub Personal Access Token (ghp_...)">
 
-        <button class="start-key-btn" id="start-key-btn" type="button" onclick="startKeyRedirect()">ابدأ عمل المفتاح</button>
+        <button class="gh-login-btn" id="gh-login-btn" type="button" onclick="loginWithGithub()">تسجيل الدخول عبر GitHub</button>
 
-        <div class="step-tracker" id="step-tracker"></div>
-
-        <div class="bypass-status-badge" id="bypass-badge"></div>
-
-        <div class="target-box" id="target-box"></div>
-
-        <div class="key-actions-row" id="key-actions-row">
-            <a class="go-now-btn" id="go-now-btn" href="#" target="_blank" rel="noopener noreferrer">↗ الانتقال لمكان المفتاح الآن</a>
-            <button class="copy-url-btn" type="button" onclick="copyTargetLink()">📋 نسخ الرابط</button>
-        </div>
+        <div class="gh-status-msg" id="gh-status-msg"></div>
     </section>
 
+    <!-- نموذج نشر سكربت جديد -->
     <section class="section-card publish-box" id="publish-box">
         <div class="section-title">
             <span>نشر سكربت جديد</span>
@@ -560,6 +440,7 @@
         </div>
     </section>
 
+    <!-- قائمة السكربتات المحفوظة -->
     <section class="section-card">
         <div class="section-title">
             <span>السكربتات المنشورة (تبقى بعد التحديث)</span>
@@ -569,31 +450,11 @@
     </section>
 </div>
 
-<div class="modal-bg" id="cloud-modal" onclick="if(event.target.id=== 'cloud-modal') closeCloudModal()">
-    <div class="modal-box">
-        <div class="section-title">
-            <span>الحفظ الدائم للسكربتات على GitHub</span>
-            <button class="btn btn-dark" type="button" onclick="closeCloudModal()">✕</button>
-        </div>
-        <p class="modal-note">
-            الحفظ العادي يحفظ السكربتات في متصفحك بعد التحديث. إذا أردت أن تبقى للجميع أو بعد مسح المتصفح، أدخل بيانات مستودع GitHub ورمز Token بصلاحية Contents:
-        </p>
-        <input type="text" class="field-input" id="gh-owner" dir="ltr" placeholder="Owner (مثال: almastreh14345678-rgb)">
-        <input type="text" class="field-input" id="gh-repo" dir="ltr" placeholder="Repo (مثال: Vsv)">
-        <input type="text" class="field-input" id="gh-path" dir="ltr" placeholder="Path (مثال: scripts.json)">
-        <input type="password" class="field-input" id="gh-token" dir="ltr" placeholder="GitHub Personal Access Token (ghp_...)">
-        <div class="script-btns">
-            <button class="btn btn-pub" type="button" onclick="saveCloudConfig()">حفظ الإعدادات</button>
-            <button class="btn btn-cloud-sm" type="button" onclick="pushAllToGithub()">رفع الكل الآن</button>
-        </div>
-    </div>
-</div>
-
 <div class="toast" id="toast"></div>
 
 <script>
     const SCRIPTS_STORAGE_KEY = 'delta_hub_persisted_scripts_v1';
-    const GH_CONFIG_KEY = 'delta_hub_gh_config_v1';
+    const GH_SESSION_KEY = 'delta_hub_gh_session_v1';
 
     const STARTER_SCRIPTS = [
         {
@@ -605,8 +466,7 @@
     ];
 
     let scriptsData = loadScriptsData();
-    let currentDestinationUrl = '';
-    let isRunningTask = false;
+    let ghSession = loadGhSession();
 
     function loadScriptsData() {
         try {
@@ -626,6 +486,23 @@
         localStorage.setItem(SCRIPTS_STORAGE_KEY, JSON.stringify(scriptsData));
     }
 
+    function loadGhSession() {
+        try {
+            return JSON.parse(localStorage.getItem(GH_SESSION_KEY) || 'null');
+        } catch {
+            return null;
+        }
+    }
+
+    function saveGhSession(session) {
+        if (session) {
+            localStorage.setItem(GH_SESSION_KEY, JSON.stringify(session));
+        } else {
+            localStorage.removeItem(GH_SESSION_KEY);
+        }
+        ghSession = session;
+    }
+
     function showToast(msg) {
         const el = document.getElementById('toast');
         el.textContent = msg;
@@ -634,132 +511,107 @@
         showToast._t = setTimeout(() => el.classList.remove('show'), 2100);
     }
 
-    async function pasteLinkInput() {
-        try {
-            const text = await navigator.clipboard.readText();
-            if (text && text.trim()) {
-                document.getElementById('delta-url-input').value = text.trim();
-                showToast('تم لصق الرابط');
-            } else {
-                showToast('الحافظة فارغة');
-            }
-        } catch {
-            showToast('الصق الرابط يدوياً في الحقل');
+    function setGhMessage(msg, type) {
+        const box = document.getElementById('gh-status-msg');
+        box.className = 'gh-status-msg';
+        if (!msg) {
+            box.textContent = '';
+            return;
+        }
+        box.textContent = msg;
+        box.classList.add('show', type || 'ok');
+    }
+
+    function syncGhUi() {
+        const pill = document.getElementById('gh-session-pill');
+        const profileBox = document.getElementById('gh-profile-box');
+        const ownerInput = document.getElementById('gh-owner');
+        const repoInput = document.getElementById('gh-repo');
+        const pathInput = document.getElementById('gh-path');
+        const tokenInput = document.getElementById('gh-token');
+
+        if (ghSession && ghSession.token) {
+            pill.textContent = 'متصل بـ GitHub';
+            pill.classList.add('logged-in');
+            profileBox.classList.add('show');
+            document.getElementById('gh-avatar').src = ghSession.avatarUrl || '';
+            document.getElementById('gh-display-name').textContent = ghSession.name || ghSession.login || 'GitHub User';
+            document.getElementById('gh-repo-label').textContent = `${ghSession.owner || ghSession.login} / ${ghSession.repo || ''} (${ghSession.path || 'scripts.json'})`;
+
+            ownerInput.value = ghSession.owner || ghSession.login || '';
+            repoInput.value = ghSession.repo || '';
+            pathInput.value = ghSession.path || 'scripts.json';
+            tokenInput.value = ghSession.token || '';
+        } else {
+            pill.textContent = 'غير مسجل';
+            pill.classList.remove('logged-in');
+            profileBox.classList.remove('show');
+            if (!pathInput.value) pathInput.value = 'scripts.json';
         }
     }
 
-    function tryDecodeBase64Url(val) {
-        try {
-            const norm = val.replace(/-/g, '+').replace(/_/g, '/');
-            const pad = norm + '='.repeat((4 - (norm.length % 4)) % 4);
-            const dec = atob(pad);
-            if (/^https?:\/\//i.test(dec)) return dec;
-        } catch {}
-        return '';
-    }
+    async function loginWithGithub() {
+        const ownerInputVal = document.getElementById('gh-owner').value.trim();
+        const repo = document.getElementById('gh-repo').value.trim();
+        const path = document.getElementById('gh-path').value.trim() || 'scripts.json';
+        const token = document.getElementById('gh-token').value.trim();
+        const btn = document.getElementById('gh-login-btn');
 
-    function resolveDestinationUrl(raw) {
-        const clean = raw.trim();
-        if (!clean) {
-            return { valid: false, reason: 'اكتب أو الصق رابط المفتاح أولاً.' };
+        if (!token) {
+            setGhMessage('أدخل GitHub Personal Access Token أولاً.', 'err');
+            return;
         }
-
-        let parsedUrl = null;
-        try {
-            parsedUrl = new URL(/^https?:\/\//i.test(clean) ? clean : 'https://' + clean);
-        } catch {
-            return { valid: false, reason: 'صيغة الرابط غير صحيحة.' };
-        }
-
-        const redirectKeys = ['url', 'redirect', 'r', 'to', 'dest', 'destination', 'target', 'link', 'next'];
-        let embedded = '';
-        for (const k of redirectKeys) {
-            const paramVal = parsedUrl.searchParams.get(k);
-            if (paramVal) {
-                const decodedUri = decodeURIComponent(paramVal);
-                if (/^https?:\/\//i.test(decodedUri)) {
-                    embedded = decodedUri;
-                    break;
-                }
-                const b64 = tryDecodeBase64Url(decodedUri);
-                if (b64) {
-                    embedded = b64;
-                    break;
-                }
-            }
-        }
-
-        const finalUrl = embedded || parsedUrl.toString();
-        return {
-            valid: true,
-            host: parsedUrl.hostname,
-            destination: finalUrl,
-            extractedDirect: Boolean(embedded)
-        };
-    }
-
-    function sleepMs(ms) {
-        return new Promise(resolve => setTimeout(resolve, ms));
-    }
-
-    async function startKeyRedirect() {
-        if (isRunningTask) return;
-        const raw = document.getElementById('delta-url-input').value;
-        const tracker = document.getElementById('step-tracker');
-        const badge = document.getElementById('bypass-badge');
-        const targetBox = document.getElementById('target-box');
-        const actionsRow = document.getElementById('key-actions-row');
-        const goNowBtn = document.getElementById('go-now-btn');
-        const startBtn = document.getElementById('start-key-btn');
-        const autoGo = document.getElementById('auto-redirect-toggle').checked;
-
-        badge.className = 'bypass-status-badge';
-        badge.textContent = '';
-        targetBox.classList.remove('show');
-        actionsRow.classList.remove('show');
-        currentDestinationUrl = '';
-
-        const res = resolveDestinationUrl(raw);
-        if (!res.valid) {
-            tracker.classList.remove('show');
-            badge.textContent = `❌ ${res.reason}`;
-            badge.classList.add('show', 'err');
+        if (!repo) {
+            setGhMessage('أدخل اسم المستودع (Repo) لحفظ السكربتات فيه.', 'err');
             return;
         }
 
-        isRunningTask = true;
-        startBtn.disabled = true;
-        const t0 = performance.now();
+        btn.disabled = true;
+        setGhMessage('جاري التحقق من حساب GitHub...', 'ok');
 
-        tracker.classList.add('show');
-        tracker.textContent = `1/2 التحقق من الرابط (${res.host})...`;
-        await sleepMs(180);
+        try {
+            const res = await fetch('https://api.github.com/user', {
+                headers: {
+                    Authorization: `Bearer ${token}`,
+                    Accept: 'application/vnd.github+json'
+                }
+            });
 
-        tracker.textContent = '2/2 تجهيز وجهة إكمال المفتاح...';
-        await sleepMs(220);
+            if (!res.ok) {
+                setGhMessage('فشل تسجيل الدخول: تحقق من صحة Token والصلاحيات.', 'err');
+                btn.disabled = false;
+                return;
+            }
 
-        currentDestinationUrl = res.destination;
-        const secs = Math.max(0.2, (performance.now() - t0) / 1000).toFixed(1);
+            const user = await res.json();
+            const resolvedOwner = ownerInputVal || user.login;
 
-        tracker.classList.remove('show');
-        badge.textContent = res.extractedDirect
-            ? `✅ تم استخراج الوجهة المباشرة في ${secs} ثانية`
-            : `✅ تم تجهيز مكان إكمال المفتاح في ${secs} ثانية`;
-        badge.classList.add('show', 'ok');
+            saveGhSession({
+                login: user.login,
+                name: user.name || user.login,
+                avatarUrl: user.avatar_url || '',
+                owner: resolvedOwner,
+                repo,
+                path,
+                token
+            });
 
-        targetBox.textContent = currentDestinationUrl;
-        targetBox.classList.add('show');
-
-        goNowBtn.href = currentDestinationUrl;
-        actionsRow.classList.add('show');
-
-        startBtn.disabled = false;
-        isRunningTask = false;
-
-        if (autoGo) {
-            await sleepMs(650);
-            window.open(currentDestinationUrl, '_blank', 'noopener,noreferrer');
+            syncGhUi();
+            setGhMessage(`تم تسجيل الدخول بنجاح باسم @${user.login}`, 'ok');
+            showToast('تم تسجيل الدخول عبر GitHub');
+        } catch {
+            setGhMessage('تعذر الاتصال بخوادم GitHub، حاول مرة أخرى.', 'err');
+        } finally {
+            btn.disabled = false;
         }
+    }
+
+    function logoutGithub() {
+        saveGhSession(null);
+        document.getElementById('gh-token').value = '';
+        syncGhUi();
+        setGhMessage('تم تسجيل الخروج من GitHub.', 'ok');
+        showToast('تم تسجيل الخروج');
     }
 
     async function copyText(text, successMsg) {
@@ -780,11 +632,6 @@
         } catch {
             showToast('تعذر النسخ');
         }
-    }
-
-    function copyTargetLink() {
-        if (!currentDestinationUrl) return;
-        copyText(currentDestinationUrl, '✓ تم نسخ الرابط');
     }
 
     function togglePublish() {
@@ -870,52 +717,24 @@
         `).join('');
     }
 
-    function openCloudModal() {
-        try {
-            const cfg = JSON.parse(localStorage.getItem(GH_CONFIG_KEY) || '{}');
-            document.getElementById('gh-owner').value = cfg.owner || '';
-            document.getElementById('gh-repo').value = cfg.repo || '';
-            document.getElementById('gh-path').value = cfg.path || 'scripts.json';
-            document.getElementById('gh-token').value = cfg.token || '';
-        } catch {}
-        document.getElementById('cloud-modal').classList.add('show');
-    }
-
-    function closeCloudModal() {
-        document.getElementById('cloud-modal').classList.remove('show');
-    }
-
-    function saveCloudConfig() {
-        const cfg = {
-            owner: document.getElementById('gh-owner').value.trim(),
-            repo: document.getElementById('gh-repo').value.trim(),
-            path: document.getElementById('gh-path').value.trim() || 'scripts.json',
-            token: document.getElementById('gh-token').value.trim()
-        };
-        localStorage.setItem(GH_CONFIG_KEY, JSON.stringify(cfg));
-        closeCloudModal();
-        showToast('تم حفظ إعدادات GitHub');
-    }
-
     async function pushAllToGithub() {
-        let cfg = {};
-        try {
-            cfg = JSON.parse(localStorage.getItem(GH_CONFIG_KEY) || '{}');
-        } catch {}
+        const owner = (ghSession && ghSession.owner) || document.getElementById('gh-owner').value.trim() || (ghSession && ghSession.login) || '';
+        const repo = (ghSession && ghSession.repo) || document.getElementById('gh-repo').value.trim() || '';
+        const filePath = (ghSession && ghSession.path) || document.getElementById('gh-path').value.trim() || 'scripts.json';
+        const token = (ghSession && ghSession.token) || document.getElementById('gh-token').value.trim() || '';
 
-        if (!cfg.owner || !cfg.repo || !cfg.token) {
-            showToast('أدخل بيانات GitHub و Token أولاً');
-            openCloudModal();
+        if (!owner || !repo || !token) {
+            setGhMessage('سجّل الدخول عبر GitHub وأدخل المستودع و Token أولاً.', 'err');
+            showToast('سجّل الدخول عبر GitHub أولاً');
             return;
         }
 
-        const filePath = cfg.path || 'scripts.json';
-        const apiUrl = `https://api.github.com/repos/${encodeURIComponent(cfg.owner)}/${encodeURIComponent(cfg.repo)}/contents/${encodeURIComponent(filePath)}`;
+        const apiUrl = `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents/${encodeURIComponent(filePath)}`;
 
         try {
             let sha = undefined;
             const getRes = await fetch(apiUrl, {
-                headers: { Authorization: `Bearer ${cfg.token}` }
+                headers: { Authorization: `Bearer ${token}` }
             });
             if (getRes.ok) {
                 const existing = await getRes.json();
@@ -931,28 +750,31 @@
             const putRes = await fetch(apiUrl, {
                 method: 'PUT',
                 headers: {
-                    Authorization: `Bearer ${cfg.token}`,
+                    Authorization: `Bearer ${token}`,
                     'Content-Type': 'application/json'
                 },
                 body: JSON.stringify({
-                    message: 'Update Delta Hub scripts',
+                    message: 'Update scripts via GitHub login',
                     content: base64Content,
                     sha
                 })
             });
 
             if (!putRes.ok) {
-                showToast('تعذر الرفع إلى GitHub، تحقق من Token والصلاحيات');
+                setGhMessage('تعذر الرفع إلى GitHub، تحقق من صلاحية Contents للمستودع.', 'err');
+                showToast('تعذر الرفع إلى GitHub');
                 return;
             }
 
-            closeCloudModal();
-            showToast('تم حفظ السكربتات بشكل دائم على GitHub');
+            setGhMessage(`تم رفع السكربتات إلى ${owner}/${repo}/${filePath}`, 'ok');
+            showToast('تم حفظ السكربتات على GitHub');
         } catch {
-            showToast('حدث خطأ أثناء الاتصال بـ GitHub');
+            setGhMessage('حدث خطأ أثناء الاتصال بـ GitHub.', 'err');
+            showToast('حدث خطأ أثناء الرفع');
         }
     }
 
+    syncGhUi();
     renderScriptsList();
 </script>
 
