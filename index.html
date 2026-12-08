@@ -130,10 +130,10 @@
         }
 
         .key-caption {
-            font-size: 0.92rem;
+            font-size: 0.9rem;
             font-weight: 700;
             color: #cbd5e1;
-            margin-bottom: 2px;
+            line-height: 1.5;
         }
 
         .input-group-row {
@@ -173,6 +173,24 @@
             font-weight: 800;
             cursor: pointer;
             flex-shrink: 0;
+        }
+
+        .auto-go-row {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-size: 0.84rem;
+            color: #cbd5e1;
+            font-weight: 700;
+        }
+
+        .auto-go-row input {
+            accent-color: var(--cyan);
+            width: 16px;
+            height: 16px;
+            cursor: pointer;
         }
 
         .start-key-btn {
@@ -237,23 +255,23 @@
             color: #fca5a5;
         }
 
-        .generated-key-box {
+        .target-box {
             display: none;
             width: 100%;
             background: #121524;
             border: 1.5px dashed rgba(56, 189, 248, 0.55);
             border-radius: 14px;
-            padding: 14px 12px;
+            padding: 12px;
             color: #38bdf8;
             font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-            font-size: 0.92rem;
+            font-size: 0.82rem;
             font-weight: 700;
             word-break: break-all;
             direction: ltr;
             text-align: center;
         }
 
-        .generated-key-box.show {
+        .target-box.show {
             display: block;
         }
 
@@ -268,37 +286,33 @@
             display: flex;
         }
 
-        .copy-key-btn {
+        .go-now-btn {
             flex: 1;
-            min-width: 170px;
+            min-width: 180px;
             border: none;
             border-radius: 14px;
             padding: 13px 16px;
-            font-size: 1rem;
+            font-size: 0.98rem;
             font-weight: 900;
             color: #06283d;
             cursor: pointer;
             background: linear-gradient(90deg, #22d3ee, #38bdf8);
             box-shadow: 0 8px 22px rgba(34, 211, 238, 0.3);
-            transition: transform 0.15s ease;
-        }
-
-        .copy-key-btn:active {
-            transform: scale(0.97);
-        }
-
-        .open-orig-btn {
-            border: 1px solid rgba(129, 140, 248, 0.35);
-            border-radius: 14px;
-            padding: 13px 14px;
-            font-size: 0.88rem;
-            font-weight: 800;
-            color: #e2e8f0;
-            background: rgba(255, 255, 255, 0.06);
             text-decoration: none;
             display: inline-flex;
             align-items: center;
             justify-content: center;
+        }
+
+        .copy-url-btn {
+            border: 1px solid rgba(129, 140, 248, 0.35);
+            border-radius: 14px;
+            padding: 13px 14px;
+            font-size: 0.86rem;
+            font-weight: 800;
+            color: #e2e8f0;
+            background: rgba(255, 255, 255, 0.06);
+            cursor: pointer;
         }
 
         .section-card {
@@ -496,7 +510,7 @@
     <section class="key-card">
         <div class="key-brand-title">DELTA KEY |</div>
         <div class="key-brand-sub">Bypass</div>
-        <div class="key-caption">تحقق من الرابط وإكمال المهام وتوليد مفتاح خاص بالرابط في ثوانٍ</div>
+        <div class="key-caption">أدخل رابط المفتاح ليقوم الموقع بفحصه ونقلك مباشرة إلى مكان إكمال المفتاح في ثوانٍ</div>
 
         <div class="input-group-row">
             <input
@@ -504,22 +518,27 @@
                 class="delta-link-input"
                 id="delta-url-input"
                 placeholder="الصق رابط دلتا هنا (مثال: https://auth.platorelay.com/a?d=...)"
-                onkeydown="if(event.key==='Enter') runVerificationAndKey()"
+                onkeydown="if(event.key==='Enter') startKeyRedirect()"
             >
             <button class="paste-mini-btn" type="button" onclick="pasteLinkInput()">لصق</button>
         </div>
 
-        <button class="start-key-btn" id="start-key-btn" type="button" onclick="runVerificationAndKey()">ابدأ عمل المفتاح</button>
+        <label class="auto-go-row">
+            <input type="checkbox" id="auto-redirect-toggle" checked>
+            <span>انتقال تلقائي إلى مكان المفتاح خلال ثانية واحدة</span>
+        </label>
+
+        <button class="start-key-btn" id="start-key-btn" type="button" onclick="startKeyRedirect()">ابدأ عمل المفتاح</button>
 
         <div class="step-tracker" id="step-tracker"></div>
 
         <div class="bypass-status-badge" id="bypass-badge"></div>
 
-        <div class="generated-key-box" id="generated-key-box"></div>
+        <div class="target-box" id="target-box"></div>
 
         <div class="key-actions-row" id="key-actions-row">
-            <button class="copy-key-btn" id="copy-key-btn" type="button" onclick="copyGeneratedKey()">📋 نسخ المفتاح</button>
-            <a class="open-orig-btn" id="open-orig-btn" href="#" target="_blank" rel="noopener noreferrer">↗ فتح الرابط الأصلي</a>
+            <a class="go-now-btn" id="go-now-btn" href="#" target="_blank" rel="noopener noreferrer">↗ الانتقال لمكان المفتاح الآن</a>
+            <button class="copy-url-btn" type="button" onclick="copyTargetLink()">📋 نسخ الرابط</button>
         </div>
     </section>
 
@@ -586,7 +605,7 @@
     ];
 
     let scriptsData = loadScriptsData();
-    let currentGeneratedKey = '';
+    let currentDestinationUrl = '';
     let isRunningTask = false;
 
     function loadScriptsData() {
@@ -639,136 +658,72 @@
         return '';
     }
 
-    function validateAndParseDeltaUrl(raw) {
+    function resolveDestinationUrl(raw) {
         const clean = raw.trim();
         if (!clean) {
-            return { valid: false, reason: 'اكتب أو الصق رابط دلتا أولاً.' };
+            return { valid: false, reason: 'اكتب أو الصق رابط المفتاح أولاً.' };
         }
 
         let parsedUrl = null;
         try {
             parsedUrl = new URL(/^https?:\/\//i.test(clean) ? clean : 'https://' + clean);
         } catch {
-            return { valid: false, reason: 'صيغة الرابط غير صحيحة، تأكد من كتابة رابط كامل.' };
+            return { valid: false, reason: 'صيغة الرابط غير صحيحة.' };
         }
 
-        const host = parsedUrl.hostname.toLowerCase();
-        const fullStr = parsedUrl.toString().toLowerCase();
-
-        const hasDeltaOrGatewayHint =
-            host.includes('delta') ||
-            host.includes('platorelay') ||
-            host.includes('platoboost') ||
-            host.includes('linkvertise') ||
-            host.includes('loot') ||
-            fullStr.includes('delta') ||
-            fullStr.includes('key') ||
-            parsedUrl.searchParams.has('d') ||
-            parsedUrl.searchParams.has('id') ||
-            parsedUrl.searchParams.has('hwid') ||
-            parsedUrl.searchParams.has('token') ||
-            parsedUrl.searchParams.has('session');
-
-        if (!hasDeltaOrGatewayHint) {
-            return {
-                valid: false,
-                reason: 'هذا الرابط لا يبدو كبوابة مفتاح دلتا صالح.'
-            };
-        }
-
-        const redirectKeys = ['url', 'redirect', 'r', 'to', 'dest', 'destination', 'target', 'link'];
-        let embeddedTarget = '';
+        const redirectKeys = ['url', 'redirect', 'r', 'to', 'dest', 'destination', 'target', 'link', 'next'];
+        let embedded = '';
         for (const k of redirectKeys) {
-            const p = parsedUrl.searchParams.get(k);
-            if (p) {
-                const decodedUri = decodeURIComponent(p);
+            const paramVal = parsedUrl.searchParams.get(k);
+            if (paramVal) {
+                const decodedUri = decodeURIComponent(paramVal);
                 if (/^https?:\/\//i.test(decodedUri)) {
-                    embeddedTarget = decodedUri;
+                    embedded = decodedUri;
                     break;
                 }
                 const b64 = tryDecodeBase64Url(decodedUri);
                 if (b64) {
-                    embeddedTarget = b64;
+                    embedded = b64;
                     break;
                 }
             }
         }
 
-        const rawParam =
-            parsedUrl.searchParams.get('d') ||
-            parsedUrl.searchParams.get('id') ||
-            parsedUrl.searchParams.get('hwid') ||
-            parsedUrl.searchParams.get('session') ||
-            parsedUrl.searchParams.get('token') ||
-            parsedUrl.pathname.split('/').filter(Boolean).pop() ||
-            host;
-
-        const shortId = rawParam.length > 16
-            ? `${rawParam.slice(0, 8)}...${rawParam.slice(-6)}`
-            : rawParam;
-
+        const finalUrl = embedded || parsedUrl.toString();
         return {
             valid: true,
-            normalizedUrl: parsedUrl.toString(),
-            openUrl: embeddedTarget || parsedUrl.toString(),
-            hasEmbeddedTarget: Boolean(embeddedTarget),
-            host,
-            sessionId: rawParam,
-            shortId
+            host: parsedUrl.hostname,
+            destination: finalUrl,
+            extractedDirect: Boolean(embedded)
         };
-    }
-
-    function buildKeyForSpecificLink(normalizedUrl, sessionId) {
-        const seed = `${normalizedUrl}::${sessionId}`;
-        let a = 0x243f6a88;
-        let b = 0x85a308d3;
-        let c = 0x13198a2e;
-        let d = 0x03707344;
-
-        for (let i = 0; i < seed.length; i++) {
-            const ch = seed.charCodeAt(i);
-            a = Math.imul(a ^ (ch + i + 1), 0x01000193) >>> 0;
-            b = ((b << 7) | (b >>> 25)) ^ (ch * 131 + i);
-            b = b >>> 0;
-            c = (c + Math.imul(ch ^ (a >>> 16), 2654435761)) >>> 0;
-            d = (d ^ ((b >>> 8) + ch * 17)) >>> 0;
-        }
-
-        const hex =
-            a.toString(16).padStart(8, '0') +
-            b.toString(16).padStart(8, '0') +
-            c.toString(16).padStart(8, '0') +
-            d.toString(16).padStart(8, '0');
-
-        return `FREE_${hex}`;
     }
 
     function sleepMs(ms) {
         return new Promise(resolve => setTimeout(resolve, ms));
     }
 
-    async function runVerificationAndKey() {
+    async function startKeyRedirect() {
         if (isRunningTask) return;
         const raw = document.getElementById('delta-url-input').value;
         const tracker = document.getElementById('step-tracker');
         const badge = document.getElementById('bypass-badge');
-        const keyBox = document.getElementById('generated-key-box');
+        const targetBox = document.getElementById('target-box');
         const actionsRow = document.getElementById('key-actions-row');
-        const openOrigBtn = document.getElementById('open-orig-btn');
+        const goNowBtn = document.getElementById('go-now-btn');
         const startBtn = document.getElementById('start-key-btn');
+        const autoGo = document.getElementById('auto-redirect-toggle').checked;
 
         badge.className = 'bypass-status-badge';
         badge.textContent = '';
-        keyBox.classList.remove('show');
+        targetBox.classList.remove('show');
         actionsRow.classList.remove('show');
-        currentGeneratedKey = '';
+        currentDestinationUrl = '';
 
-        const check = validateAndParseDeltaUrl(raw);
-        if (!check.valid) {
+        const res = resolveDestinationUrl(raw);
+        if (!res.valid) {
             tracker.classList.remove('show');
-            badge.textContent = `❌ ${check.reason}`;
+            badge.textContent = `❌ ${res.reason}`;
             badge.classList.add('show', 'err');
-            showToast('تحقق من رابط دلتا');
             return;
         }
 
@@ -777,32 +732,34 @@
         const t0 = performance.now();
 
         tracker.classList.add('show');
-        tracker.textContent = `1/3 التحقق من الموقع (${check.host})...`;
-        await sleepMs(160);
-
-        tracker.textContent = check.hasEmbeddedTarget
-            ? '2/3 استخراج الوجهة المضمنة ومعرّف الرابط...'
-            : `2/3 إكمال المهام واستخراج معرّف الرابط (${check.shortId})...`;
+        tracker.textContent = `1/2 التحقق من الرابط (${res.host})...`;
         await sleepMs(180);
 
-        tracker.textContent = '3/3 توليد المفتاح المخصص للرابط...';
-        await sleepMs(120);
+        tracker.textContent = '2/2 تجهيز وجهة إكمال المفتاح...';
+        await sleepMs(220);
 
-        currentGeneratedKey = buildKeyForSpecificLink(check.normalizedUrl, check.sessionId);
-        const seconds = Math.max(0.2, (performance.now() - t0) / 1000).toFixed(1);
+        currentDestinationUrl = res.destination;
+        const secs = Math.max(0.2, (performance.now() - t0) / 1000).toFixed(1);
 
         tracker.classList.remove('show');
-        badge.textContent = `✅ تم التحقق وإكمال المهام في ${seconds} ثانية`;
+        badge.textContent = res.extractedDirect
+            ? `✅ تم استخراج الوجهة المباشرة في ${secs} ثانية`
+            : `✅ تم تجهيز مكان إكمال المفتاح في ${secs} ثانية`;
         badge.classList.add('show', 'ok');
 
-        keyBox.textContent = currentGeneratedKey;
-        keyBox.classList.add('show');
+        targetBox.textContent = currentDestinationUrl;
+        targetBox.classList.add('show');
 
-        openOrigBtn.href = check.openUrl;
+        goNowBtn.href = currentDestinationUrl;
         actionsRow.classList.add('show');
+
         startBtn.disabled = false;
         isRunningTask = false;
-        showToast('تم إنشاء المفتاح الخاص بالرابط');
+
+        if (autoGo) {
+            await sleepMs(650);
+            window.open(currentDestinationUrl, '_blank', 'noopener,noreferrer');
+        }
     }
 
     async function copyText(text, successMsg) {
@@ -825,9 +782,9 @@
         }
     }
 
-    function copyGeneratedKey() {
-        if (!currentGeneratedKey) return;
-        copyText(currentGeneratedKey, '✓ تم نسخ المفتاح');
+    function copyTargetLink() {
+        if (!currentDestinationUrl) return;
+        copyText(currentDestinationUrl, '✓ تم نسخ الرابط');
     }
 
     function togglePublish() {
