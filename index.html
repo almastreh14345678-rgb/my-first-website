@@ -118,9 +118,7 @@
             text-align: left;
         }
 
-        .auth-input:focus {
-            border-color: var(--gem-cyan);
-        }
+        .auth-input:focus { border-color: var(--gem-cyan); }
 
         .auth-submit {
             width: 100%;
@@ -646,14 +644,12 @@
 <div class="toast" id="toast"></div>
 
 <script>
-    // إعدادات EmailJS لإرسال الرمز فعلياً إلى تطبيق Gmail:
-    // ضع مفاتيحك من emailjs.com هنا ليعمل الإرسال المباشر لصندوق وارد Gmail
     const EMAILJS_PUBLIC_KEY = '';
     const EMAILJS_SERVICE_ID = '';
     const EMAILJS_TEMPLATE_ID = '';
 
-    const USERS_DB_KEY = 'ai_studio_users_v4';
-    const SESSION_KEY = 'ai_studio_session_v4';
+    const USERS_DB_KEY = 'ai_studio_users_v5';
+    const SESSION_KEY = 'ai_studio_session_v5';
 
     let pendingRegistration = null;
     let currentUserEmail = null;
@@ -664,7 +660,7 @@
         created: false,
         mode: 'general',
         title: 'موقعي الذكي',
-        subtitle: 'موقع تفاعلي مصمم خصيصاً لك بتأثيرات زجاجية وإضاءة عصرية.',
+        subtitle: 'موقع تفاعلي مصمم خصيصاً لك.',
         badge: '✨ إصدار 2026',
         accent: '#38bdf8',
         accent2: '#c084fc',
@@ -672,12 +668,7 @@
         heroImage: '',
         primaryBtnText: 'ابدأ الآن',
         scriptBox: '',
-        features: [
-            { icon: '⚡', title: 'استجابة فورية', desc: 'تصميم خفيف وسريع يعمل بسلاسة على الجوال والكمبيوتر.' },
-            { icon: '🌌', title: 'تصميم بصري متوهج', desc: 'واجهة زجاجية متناسقة مع الخلفية والألوان المختارة.' },
-            { icon: '🛡️', title: 'جاهز للنشر', desc: 'يمكنك فحص الموقع وتجربته بالكامل قبل تحميله ونشره.' }
-        ],
-        socials: [],
+        features: [],
         footerText: 'جميع الحقوق محفوظة © 2026'
     };
 
@@ -758,10 +749,7 @@
                         user_id: EMAILJS_PUBLIC_KEY,
                         service_id: EMAILJS_SERVICE_ID,
                         template_id: EMAILJS_TEMPLATE_ID,
-                        template_params: {
-                            to_email: email,
-                            otp_code: code
-                        }
+                        template_params: { to_email: email, otp_code: code }
                     })
                 });
                 sentViaApi = res.ok;
@@ -772,11 +760,11 @@
 
         const statusBox = document.getElementById('otp-delivery-status');
         if (sentViaApi) {
-            statusBox.innerHTML = `تم إرسال رسالة الرمز فعلياً إلى تطبيق <strong>Gmail</strong> على البريد: <strong dir="ltr">${escapeHtml(email)}</strong>. افتح التطبيق وأدخل الرمز هنا.`;
+            statusBox.innerHTML = `تم إرسال رسالة الرمز إلى تطبيق <strong>Gmail</strong> على البريد: <strong dir="ltr">${escapeHtml(email)}</strong>. افتح التطبيق وأدخل الرمز هنا.`;
         } else {
             statusBox.innerHTML = `
-                لإرسال الرمز مباشرة إلى صندوق وارد تطبيق <strong>Gmail</strong> بدون إعداد خادم، اربط مفاتيح <strong>EmailJS</strong> في أعلى الكود.<br>
-                رمز التحقق المُولّد لهذه الجلسة: <strong style="color:#22d3ee;font-family:monospace;letter-spacing:2px;">${code}</strong>
+                لإرسال الرمز تلقائياً لصندوق وارد تطبيق <strong>Gmail</strong>، اربط مفاتيح <strong>EmailJS</strong> في الكود.<br>
+                رمز التحقق لهذه الجلسة: <strong style="color:#22d3ee;font-family:monospace;letter-spacing:2px;">${code}</strong>
             `;
         }
 
@@ -1046,19 +1034,21 @@
 
         if (isQA) {
             s.mode = 'qa';
-            s.title = 'المساعد الذكي | سؤال وجواب';
-            s.subtitle = 'اكتب أي سؤال في الصندوق بالأسفل وسيقوم الموقع بإعطائك الجواب فوراً.';
-            s.badge = '🤖 نظام الأسئلة والأجوبة';
-            s.primaryBtnText = 'اطرح سؤالك الآن ↓';
-            changes.push('إضافة صندوق سؤال وجواب تفاعلي مباشر داخل الموقع');
+            s.title = 'موقع سؤال وجواب';
+            s.subtitle = 'اكتب سؤالك أو معادلتك الحسابية في الصندوق بالأسفل وسأعطيك الجواب فوراً.';
+            s.badge = '🤖 سؤال وجواب';
+            s.primaryBtnText = 'اكتب سؤالك الآن ↓';
+            s.features = [];
+            changes.push('إنشاء موقع سؤال وجواب مباشر بدون بطاقات زائدة');
         } else if (isScripts && isNewStart) {
             s.mode = 'scripts';
-            s.title = 'مركز سكربتات روبلوكس';
-            s.subtitle = 'أقوى السكربتات المحدثة مع نسخ فوري بضغطة واحدة.';
-            s.badge = '🔥 محدث 2026';
+            s.title = 'مركز السكربتات';
+            s.subtitle = 'انسخ كود السكربت مباشرة.';
+            s.badge = '🔥 سكربتات';
             s.primaryBtnText = 'نسخ السكربت 📋';
             s.scriptBox = 'loadstring(game:HttpGet("https://raw.githubusercontent.com/almastreh14345678-rgb/Vsv/refs/heads/main/Dhh"))()';
-            changes.push('إنشاء موقع سكربتات مع صندوق نسخ السكربت');
+            s.features = [];
+            changes.push('إنشاء موقع سكربتات');
         }
 
         if (imgObj) {
@@ -1068,8 +1058,15 @@
                 changes.push('تعيين الصورة كخلفية كاملة للموقع');
             } else {
                 s.heroImage = imgObj.dataUrl;
-                changes.push('إضافة الصورة داخل واجهة الموقع');
+                changes.push('إضافة الصورة داخل الموقع');
             }
+        }
+
+        if (/أضف بطاقة|اضف بطاقة|أضف قسم|اضف قسم/.test(low)) {
+            const m = p.match(/(?:بطاقة|قسم)\s+["«]?([^"»\n،.]{2,30})["»]?/);
+            const t = m ? m[1].trim() : `قسم #${s.features.length + 1}`;
+            s.features.push({ icon: '✨', title: t, desc: 'قسم مضاف بناءً على طلبك.' });
+            changes.push(`إضافة قسم «${t}»`);
         }
 
         const nameMatch = p.match(/(?:اسمه|بعنوان|عنوانه|اسم الموقع)\s+["«]?([^"»\n،.]{2,35})["»]?/);
@@ -1080,7 +1077,7 @@
 
         if (!changes.length) {
             s.features.push({ icon: '✨', title: p.slice(0, 28), desc: p });
-            changes.push('إضافة المحتوى المطلوب إلى الموقع');
+            changes.push('إضافة المحتوى المطلوب');
         }
 
         return changes;
@@ -1089,7 +1086,7 @@
     function buildSiteHTML() {
         const s = state.site;
         const bgStyle = s.bgImage
-            ? `background-image: linear-gradient(rgba(5, 8, 17, 0.58), rgba(5, 8, 17, 0.72)), url('${s.bgImage}'); background-size: cover; background-position: center; background-attachment: fixed;`
+            ? `background-image: linear-gradient(rgba(5, 8, 17, 0.55), rgba(5, 8, 17, 0.7)), url('${s.bgImage}'); background-size: cover; background-position: center; background-attachment: fixed;`
             : `background: #060811; background-image: radial-gradient(circle at 20% 10%, ${s.accent}33, transparent 45%), radial-gradient(circle at 80% 25%, ${s.accent2}33, transparent 45%);`;
 
         const qaBoxHtml = s.mode === 'qa' ? `
@@ -1099,10 +1096,10 @@
                     <button type="button" onclick="document.getElementById('qa-feed').innerHTML='<div class=\\'msg ai\\'>تم المسح. اكتب سؤالك!</div>'">مسح</button>
                 </div>
                 <div class="qa-feed" id="qa-feed">
-                    <div class="msg ai">أهلاً بك! اكتب سؤالك في الأسفل وسأعطيك الجواب فوراً.</div>
+                    <div class="msg ai">أهلاً بك! اكتب سؤالك أو مسألتك الحسابية في الأسفل وسأجيبك فوراً.</div>
                 </div>
                 <form class="qa-form" onsubmit="askSiteQuestion(event)">
-                    <input type="text" id="qa-input" placeholder="اكتب سؤالك هنا..." required>
+                    <input type="text" id="qa-input" placeholder="مثال: 100+100 كم؟ أو ما فائدة HTML؟" required>
                     <button type="submit">إرسال ✦</button>
                 </form>
             </section>
@@ -1120,13 +1117,15 @@
             </section>
         ` : '';
 
-        const featuresHtml = s.features.map(f => `
-            <div class="card">
-                <div class="icon">${escapeHtml(f.icon)}</div>
-                <h3>${escapeHtml(f.title)}</h3>
-                <p>${escapeHtml(f.desc)}</p>
-            </div>
-        `).join('');
+        const featuresHtml = s.features.length ? `
+            <section class="grid">${s.features.map(f => `
+                <div class="card">
+                    <div class="icon">${escapeHtml(f.icon)}</div>
+                    <h3>${escapeHtml(f.title)}</h3>
+                    <p>${escapeHtml(f.desc)}</p>
+                </div>
+            `).join('')}</section>
+        ` : '';
 
         return `<!DOCTYPE html>
 <html lang="ar" dir="rtl">
@@ -1142,19 +1141,19 @@ body{${bgStyle}color:#f8fafc;min-height:100vh;padding:20px 15px 44px}
 header{display:flex;align-items:center;justify-content:space-between;padding:12px 18px;border-radius:18px;background:rgba(12,17,30,.68);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.14)}
 .logo{font-weight:900;font-size:1.05rem;background:linear-gradient(90deg,#fff,${s.accent},${s.accent2});-webkit-background-clip:text;-webkit-text-fill-color:transparent}
 .badge{font-size:.75rem;font-weight:800;padding:4px 12px;border-radius:999px;background:${s.accent}28;color:${s.accent};border:1px solid ${s.accent}55}
-.hero{text-align:center;padding:32px 18px;border-radius:24px;background:rgba(12,17,30,.62);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.15)}
-.hero h1{font-size:clamp(1.65rem,4.2vw,2.45rem);font-weight:900;margin-bottom:10px;background:linear-gradient(90deg,#fff,${s.accent},${s.accent2});-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-.hero p{color:#e2e8f0;max-width:600px;margin:0 auto 18px;line-height:1.7;font-size:.95rem}
-.hero-media{max-width:480px;margin:0 auto 18px;border-radius:16px;overflow:hidden;border:1px solid ${s.accent}66}
+.hero{text-align:center;padding:28px 18px;border-radius:24px;background:rgba(12,17,30,.62);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.15)}
+.hero h1{font-size:clamp(1.6rem,4vw,2.35rem);font-weight:900;margin-bottom:8px;background:linear-gradient(90deg,#fff,${s.accent},${s.accent2});-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero p{color:#e2e8f0;max-width:600px;margin:0 auto 16px;line-height:1.7;font-size:.93rem}
+.hero-media{max-width:480px;margin:0 auto 16px;border-radius:16px;overflow:hidden;border:1px solid ${s.accent}66}
 .hero-media img{width:100%;max-height:240px;object-fit:cover;display:block}
-.cta{border:none;border-radius:14px;padding:11px 24px;font-size:.92rem;font-weight:900;cursor:pointer;background:linear-gradient(135deg,${s.accent},${s.accent2});color:#040812}
+.cta{border:none;border-radius:14px;padding:10px 22px;font-size:.9rem;font-weight:900;cursor:pointer;background:linear-gradient(135deg,${s.accent},${s.accent2});color:#040812}
 .qa-studio{background:rgba(10,14,26,.78);backdrop-filter:blur(16px);border:1px solid ${s.accent}55;border-radius:22px;padding:16px;display:flex;flex-direction:column;gap:12px}
 .qa-head{display:flex;justify-content:space-between;align-items:center;font-weight:900;font-size:.9rem;color:${s.accent}}
 .qa-head button{border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);color:#cbd5e1;border-radius:9px;padding:4px 10px;font-size:.74rem;cursor:pointer}
-.qa-feed{display:flex;flex-direction:column;gap:9px;max-height:290px;overflow-y:auto;padding:4px}
-.msg{padding:11px 14px;border-radius:15px;font-size:.88rem;line-height:1.65;max-width:88%;white-space:pre-wrap}
+.qa-feed{display:flex;flex-direction:column;gap:9px;max-height:310px;overflow-y:auto;padding:4px}
+.msg{padding:11px 14px;border-radius:15px;font-size:.9rem;line-height:1.65;max-width:88%;white-space:pre-wrap}
 .msg.user{align-self:flex-start;background:rgba(192,132,252,.22);border:1px solid rgba(192,132,252,.4);color:#fff}
-.msg.ai{align-self:flex-end;background:rgba(30,41,59,.85);border:1px solid rgba(56,189,248,.35);color:#f1f5f9}
+.msg.ai{align-self:flex-end;background:rgba(30,41,59,.88);border:1px solid rgba(56,189,248,.35);color:#f1f5f9}
 .qa-form{display:flex;gap:8px}
 .qa-form input{flex:1;background:rgba(6,9,19,.9);border:1px solid rgba(255,255,255,.16);border-radius:13px;padding:11px 14px;color:#fff;font-size:.88rem;outline:none}
 .qa-form button{border:none;border-radius:13px;padding:0 18px;background:linear-gradient(135deg,${s.accent},${s.accent2});color:#040812;font-weight:900;cursor:pointer;font-size:.86rem}
@@ -1183,7 +1182,7 @@ footer{text-align:center;color:#cbd5e1;font-size:.8rem;padding-top:6px}
         <button class="cta" type="button" onclick="${s.mode === 'qa' ? "document.getElementById('qa-input').focus()" : "alert('أهلاً بك!')"}">${escapeHtml(s.primaryBtnText)}</button>
     </section>
     ${qaBoxHtml}
-    <section class="grid">${featuresHtml}</section>
+    ${featuresHtml}
     ${scriptHtml}
     <footer>${escapeHtml(s.footerText)}</footer>
 </div>
@@ -1194,16 +1193,47 @@ function askSiteQuestion(e){
     var feed = document.getElementById('qa-feed');
     var q = inp.value.trim();
     if(!q) return;
+
     var uDiv = document.createElement('div');
     uDiv.className = 'msg user';
     uDiv.textContent = q;
     feed.appendChild(uDiv);
     inp.value = '';
+
     var aDiv = document.createElement('div');
     aDiv.className = 'msg ai';
-    aDiv.textContent = 'جواب سؤالك («' + q + '»): تم تحليل سؤالك بنجاح، ويمكنك توضيح أي تفصيل إضافي.';
+    aDiv.textContent = solveQuestion(q);
     feed.appendChild(aDiv);
     feed.scrollTop = feed.scrollHeight;
+}
+
+function solveQuestion(rawQ){
+    // تحويل الأرقام العربية إلى إنجليزية واستخراج العملية الحسابية
+    var expr = rawQ
+        .replace(/[٠-٩]/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'.indexOf(d); })
+        .replace(/×/g, '*')
+        .replace(/÷/g, '/')
+        .replace(/كم|يساوي|\?|؟/g, '')
+        .trim();
+
+    if (/^[0-9+\-*/().\s^]+$/.test(expr) && /[0-9]/.test(expr) && /[+\-*/^]/.test(expr)) {
+        try {
+            var jsExpr = expr.replace(/\^/g, '**');
+            var result = Function('"use strict"; return (' + jsExpr + ')')();
+            if (typeof result === 'number' && !isNaN(result) && isFinite(result)) {
+                return 'الجواب هو: ' + result;
+            }
+        } catch(err) {}
+    }
+
+    var low = rawQ.toLowerCase();
+    if (/وقت|ساعة|تاريخ|اليوم/.test(low)) {
+        return 'الوقت والتاريخ الحالي: ' + new Date().toLocaleString('ar-SA');
+    }
+    if (/اسمك|من انت|من أنت/.test(low)) {
+        return 'أنا مساعد الأسئلة والأجوبة المدمج في هذا الموقع.';
+    }
+    return 'الجواب عن («' + rawQ + '»):\\nأعطني تفاصيل أو صياغة أوضح للسؤال وسأجيبك بدقة.';
 }
 <\/script>
 </body>
