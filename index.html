@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <meta name="theme-color" content="#070a12">
-    <title>دلتا هب | Delta Scripts Hub</title>
+    <title>دلتا هب | Delta Scripts Hub & Key Bypass</title>
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
     <style>
         :root {
@@ -107,6 +107,7 @@
             align-items: center;
             gap: 6px;
             transition: transform 0.15s ease, filter 0.15s ease, background 0.2s ease;
+            text-decoration: none;
         }
 
         .btn:active {
@@ -117,6 +118,12 @@
             background: linear-gradient(135deg, #2563eb, #4f46e5);
             color: #fff;
             box-shadow: 0 6px 18px rgba(37, 99, 235, 0.35);
+        }
+
+        .btn-bypass {
+            background: linear-gradient(135deg, #059669, #10b981);
+            color: #fff;
+            box-shadow: 0 6px 18px rgba(16, 185, 129, 0.28);
         }
 
         .btn-ghost {
@@ -141,6 +148,118 @@
             background: rgba(239, 68, 68, 0.16);
             color: #fca5a5;
             border: 1px solid rgba(248, 113, 113, 0.3);
+        }
+
+        .bypass-box {
+            background: var(--card-bg);
+            border: 1px solid rgba(16, 185, 129, 0.32);
+            border-radius: 22px;
+            padding: 18px;
+            margin-bottom: 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .bypass-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .bypass-title {
+            font-size: 1.04rem;
+            font-weight: 800;
+            color: #6ee7b7;
+        }
+
+        .bypass-hint {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .bypass-row {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .bypass-input {
+            flex: 1;
+            min-width: 220px;
+            background: #090d16;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: 12px;
+            padding: 10px 12px;
+            color: #fff;
+            font-size: 0.88rem;
+            direction: ltr;
+            text-align: left;
+            outline: none;
+        }
+
+        .bypass-input:focus {
+            border-color: #10b981;
+        }
+
+        .bypass-result {
+            display: none;
+            background: #060911;
+            border: 1px solid rgba(16, 185, 129, 0.35);
+            border-radius: 14px;
+            padding: 12px;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .bypass-result.show {
+            display: flex;
+        }
+
+        .bypass-output-url {
+            direction: ltr;
+            text-align: left;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 0.84rem;
+            color: #a7f3d0;
+            word-break: break-all;
+        }
+
+        .bypass-status-note {
+            font-size: 0.8rem;
+            color: #cbd5e1;
+            line-height: 1.5;
+        }
+
+        .history-strip {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .history-chip {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 12px;
+            padding: 8px 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            font-size: 0.8rem;
+        }
+
+        .history-chip-url {
+            direction: ltr;
+            text-align: left;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            color: #cbd5e1;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            flex: 1;
         }
 
         .toolbar {
@@ -370,12 +489,13 @@
         <div class="brand">
             <div class="brand-badge">Δ</div>
             <div>
-                <div class="brand-title">دلتا هب • Delta Scripts</div>
-                <div class="brand-sub">منصة نشر ومشاركة سكربتات هاك دلتا</div>
+                <div class="brand-title">دلتا هب • Delta Scripts & Bypass</div>
+                <div class="brand-sub">منصة نشر سكربتات هاك دلتا وأداة تخطي المفاتيح</div>
             </div>
         </div>
 
         <div class="header-actions">
+            <button class="btn btn-bypass" type="button" onclick="focusBypassInput()">🔓 تخطي مفتاح دلتا</button>
             <button class="btn btn-primary" type="button" onclick="togglePublishPanel()">+ نشر سكربت</button>
             <button class="btn btn-ghost" type="button" onclick="exportScriptsJson()">تصدير JSON</button>
             <button class="btn btn-ghost" type="button" onclick="document.getElementById('import-json-input').click()">استيراد JSON</button>
@@ -383,6 +503,36 @@
         </div>
     </header>
 
+    <!-- أداة تخطي مفتاح هاك دلتا -->
+    <section class="bypass-box" id="bypass-section">
+        <div class="bypass-header">
+            <div class="bypass-title">🔓 تخطي مفتاح هاك دلتا (Delta Key Bypass)</div>
+            <button class="btn btn-ghost" type="button" onclick="pasteBypassFromClipboard()">📋 لصق من الحافظة</button>
+        </div>
+        <p class="bypass-hint">
+            الصق رابط بوابة المفتاح أو الرابط المشفر الخاص بدلتا لتفكيكه واستخراج الرابط النهائي أو تجهيز <code>loadstring</code> مباشرة.
+        </p>
+
+        <div class="bypass-row">
+            <input type="text" class="bypass-input" id="bypass-input" placeholder="الصق رابط بوابة المفتاح أو النص المشفر هنا...">
+            <button class="btn btn-bypass" type="button" onclick="runDeltaBypass()">تخطي الآن</button>
+        </div>
+
+        <div class="bypass-result" id="bypass-result">
+            <div class="bypass-status-note" id="bypass-status-note"></div>
+            <div class="bypass-output-url" id="bypass-output-url"></div>
+            <div class="left-btns">
+                <button class="btn btn-copy" type="button" id="copy-bypass-btn" onclick="copyBypassResult(this)">📋 نسخ النتيجة</button>
+                <button class="btn btn-primary" type="button" id="copy-bypass-loadstring-btn" onclick="copyBypassLoadstring(this)">⚡ نسخ Loadstring</button>
+                <a class="btn btn-ghost" id="open-bypass-link" href="#" target="_blank" rel="noopener noreferrer">↗ فتح الرابط</a>
+                <button class="btn btn-ghost" type="button" onclick="sendBypassToPublish()">+ إرسال للنشر</button>
+            </div>
+        </div>
+
+        <div class="history-strip" id="bypass-history-strip"></div>
+    </section>
+
+    <!-- لوحة نشر سكربت -->
     <section class="publish-panel" id="publish-panel">
         <div class="publish-title">
             <span>إضافة سكربت جديد إلى المنصة</span>
@@ -452,6 +602,7 @@
 
 <script>
     const STORAGE_KEY = 'delta_scripts_hub_items_v1';
+    const BYPASS_HISTORY_KEY = 'delta_bypass_history_v1';
 
     const DEFAULT_SCRIPTS = [
         {
@@ -467,6 +618,8 @@
     ];
 
     let scriptsList = loadScripts();
+    let bypassHistory = loadBypassHistory();
+    let latestBypassTarget = '';
 
     function loadScripts() {
         try {
@@ -486,12 +639,191 @@
         localStorage.setItem(STORAGE_KEY, JSON.stringify(scriptsList));
     }
 
+    function loadBypassHistory() {
+        try {
+            const raw = localStorage.getItem(BYPASS_HISTORY_KEY);
+            const parsed = JSON.parse(raw || '[]');
+            return Array.isArray(parsed) ? parsed : [];
+        } catch {
+            return [];
+        }
+    }
+
+    function saveBypassHistory() {
+        localStorage.setItem(BYPASS_HISTORY_KEY, JSON.stringify(bypassHistory.slice(0, 6)));
+    }
+
     function showToast(msg) {
         const toast = document.getElementById('toast');
         toast.textContent = msg;
         toast.classList.add('show');
         clearTimeout(showToast._t);
         showToast._t = setTimeout(() => toast.classList.remove('show'), 2100);
+    }
+
+    function focusBypassInput() {
+        const inp = document.getElementById('bypass-input');
+        inp.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        inp.focus();
+    }
+
+    async function pasteBypassFromClipboard() {
+        try {
+            const text = await navigator.clipboard.readText();
+            if (text && text.trim()) {
+                document.getElementById('bypass-input').value = text.trim();
+                showToast('تم لصق الرابط من الحافظة');
+            } else {
+                showToast('الحافظة فارغة');
+            }
+        } catch {
+            showToast('الصق الرابط يدوياً في الحقل');
+        }
+    }
+
+    function tryDecodeBase64(str) {
+        try {
+            const cleaned = str.replace(/-/g, '+').replace(/_/g, '/');
+            const padded = cleaned + '='.repeat((4 - (cleaned.length % 4)) % 4);
+            const decoded = atob(padded);
+            if (/^https?:\/\//i.test(decoded) || decoded.length > 6) {
+                return decoded;
+            }
+        } catch {}
+        return '';
+    }
+
+    function extractTargetFromUrlOrCode(rawInput) {
+        const trimmed = rawInput.trim();
+        if (!trimmed) return { target: '', note: '' };
+
+        const httpMatch = trimmed.match(/https?:\/\/[^\s"'()<>]+/i);
+        const candidateUrl = httpMatch ? httpMatch[0] : trimmed;
+
+        try {
+            const parsed = new URL(candidateUrl);
+            const redirectKeys = ['url', 'redirect', 'r', 'to', 'dest', 'destination', 'target', 'link', 'next'];
+            for (const key of redirectKeys) {
+                const val = parsed.searchParams.get(key);
+                if (val) {
+                    const decodedUri = decodeURIComponent(val);
+                    if (/^https?:\/\//i.test(decodedUri)) {
+                        return {
+                            target: decodedUri,
+                            note: 'تم استخراج الرابط المباشر من معامل التوجيه داخل الرابط.'
+                        };
+                    }
+                    const b64 = tryDecodeBase64(decodedUri);
+                    if (/^https?:\/\//i.test(b64)) {
+                        return {
+                            target: b64,
+                            note: 'تم فك ترميز Base64 واستخراج الرابط النهائي.'
+                        };
+                    }
+                }
+            }
+
+            const pathParts = parsed.pathname.split('/').filter(Boolean);
+            for (let i = pathParts.length - 1; i >= 0; i--) {
+                const b64Part = tryDecodeBase64(pathParts[i]);
+                if (/^https?:\/\//i.test(b64Part)) {
+                    return {
+                        target: b64Part,
+                        note: 'تم فك جزء مشفر من مسار الرابط بنجاح.'
+                    };
+                }
+            }
+
+            return {
+                target: candidateUrl,
+                note: 'تم تجهيز الرابط المباشر للفتح أو النسخ كـ Loadstring.'
+            };
+        } catch {
+            const b64Direct = tryDecodeBase64(trimmed);
+            if (b64Direct) {
+                return {
+                    target: b64Direct,
+                    note: 'تم فك تشفير النص إلى رابط/قيمة واضحة.'
+                };
+            }
+            return {
+                target: trimmed,
+                note: 'تم تجهيز النص/الرابط المدخل.'
+            };
+        }
+    }
+
+    function runDeltaBypass() {
+        const raw = document.getElementById('bypass-input').value.trim();
+        if (!raw) {
+            showToast('أدخل رابط بوابة المفتاح أو النص المشفر أولاً');
+            return;
+        }
+
+        const { target, note } = extractTargetFromUrlOrCode(raw);
+        latestBypassTarget = target;
+
+        const resultBox = document.getElementById('bypass-result');
+        const noteEl = document.getElementById('bypass-status-note');
+        const outEl = document.getElementById('bypass-output-url');
+        const openBtn = document.getElementById('open-bypass-link');
+
+        noteEl.textContent = note;
+        outEl.textContent = target;
+        resultBox.classList.add('show');
+
+        if (/^https?:\/\//i.test(target)) {
+            openBtn.href = target;
+            openBtn.style.display = 'inline-flex';
+        } else {
+            openBtn.style.display = 'none';
+        }
+
+        bypassHistory = [target, ...bypassHistory.filter(x => x !== target)].slice(0, 6);
+        saveBypassHistory();
+        renderBypassHistory();
+        showToast('تم تخطي/تجهيز الرابط');
+    }
+
+    function copyBypassResult(btn) {
+        if (!latestBypassTarget) return;
+        copyToClipboard(latestBypassTarget, btn, '✓ تم نسخ الرابط');
+    }
+
+    function copyBypassLoadstring(btn) {
+        if (!latestBypassTarget) return;
+        const snippet = `loadstring(game:HttpGet("${latestBypassTarget}"))()`;
+        copyToClipboard(snippet, btn, '✓ تم نسخ Loadstring');
+    }
+
+    function sendBypassToPublish() {
+        if (!latestBypassTarget) return;
+        const panel = document.getElementById('publish-panel');
+        panel.classList.add('open');
+        document.getElementById('script-loadstring').value = latestBypassTarget;
+        panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        document.getElementById('script-title').focus();
+        showToast('تم نقل الرابط إلى نموذج النشر');
+    }
+
+    function renderBypassHistory() {
+        const strip = document.getElementById('bypass-history-strip');
+        if (!bypassHistory.length) {
+            strip.innerHTML = '';
+            return;
+        }
+        strip.innerHTML = bypassHistory.map((item, idx) => `
+            <div class="history-chip">
+                <span class="history-chip-url">${escapeHtml(item)}</span>
+                <button class="btn btn-copy" type="button" onclick="copyHistoryItem(${idx}, this)">نسخ</button>
+            </div>
+        `).join('');
+    }
+
+    function copyHistoryItem(idx, btn) {
+        const val = bypassHistory[idx];
+        if (!val) return;
+        copyToClipboard(val, btn, '✓ تم النسخ');
     }
 
     function togglePublishPanel() {
@@ -677,6 +1009,7 @@
         `).join('');
     }
 
+    renderBypassHistory();
     renderScripts();
 </script>
 
