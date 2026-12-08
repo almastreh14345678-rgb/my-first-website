@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <meta name="theme-color" content="#0b0d14">
-    <title>Gemini Delta Studio | واجهة مدمجة + استخراج مميزات السكربتات</title>
+    <title>Gemini Delta Studio | سحب وجه السكربت وجميع أكواده بذكاء</title>
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
     <style>
         :root {
@@ -184,7 +184,6 @@
             gap: 12px;
             overflow-y: auto;
             padding: 4px 2px 8px;
-            position: relative;
         }
 
         .turn {
@@ -249,7 +248,6 @@
             cursor: pointer;
         }
 
-        /* صندوق نص مضغوط افتراضياً لتجنب النزول الطويل */
         .turn-text {
             font-size: 0.86rem;
             line-height: 1.62;
@@ -272,7 +270,6 @@
             object-fit: cover;
         }
 
-        /* صندوق كود مدمج صغير افتراضياً */
         .lua-box {
             margin-top: 4px;
             border-radius: 14px;
@@ -334,7 +331,7 @@
         }
 
         .lua-pre.expanded {
-            max-height: 380px;
+            max-height: 400px;
         }
 
         .prompt-dock {
@@ -406,7 +403,6 @@
             place-items: center;
         }
 
-        /* صندوق إدخال مضغوط مع تمرير داخلي للنصوص والسكربتات الطويلة */
         .gem-textarea {
             flex: 1;
             min-height: 40px;
@@ -525,7 +521,7 @@
             <div class="gem-spark">✦</div>
             <div>
                 <div class="brand-name">Gemini Delta Studio</div>
-                <div class="brand-tag">عرض مدمج صغير + استخراج مميزات السكربتات</div>
+                <div class="brand-tag">سحب وجه السكربت + جميع أكواده بذكاء + عرض مدمج</div>
             </div>
         </div>
         <div class="nav-actions">
@@ -537,16 +533,16 @@
 
     <div class="active-state-bar" id="active-state-bar">
         <div>
-            <span class="state-label">المميزات المدمجة:</span>
+            <span class="state-label">السكربت المدمج:</span>
             <span class="state-mods" id="state-mods-text"></span>
         </div>
         <button class="new-script-chip" type="button" onclick="startFreshScript()">+ سكربت جديد</button>
     </div>
 
     <div class="suggestions-row">
-        <button class="suggest-pill" type="button" onclick="quickSend('خذ مميزات من السكربت وأضفها للواجهة')">📥 خذ مميزات من السكربت</button>
+        <button class="suggest-pill" type="button" onclick="quickSend('خذ وجه السكربت وجميع أكواده وحطه على سكربتي')">📥 خذ الوجه وجميع الأكواد</button>
         <button class="suggest-pill" type="button" onclick="quickSend('صلح الطيران وخلي التحكم بالسرعة عن طريق اللمس')">✈ طيران + لمس السرعة</button>
-        <button class="suggest-pill" type="button" onclick="quickSend('هل تعرف سكربت sena؟')">❓ سؤال عن SENA</button>
+        <button class="suggest-pill" type="button" onclick="quickSend('هل تعرف سكربت sena؟')">❓ سؤال ذكي</button>
     </div>
 
     <main class="chat-feed" id="chat-feed"></main>
@@ -565,7 +561,7 @@
                 class="gem-textarea"
                 id="prompt-box"
                 rows="1"
-                placeholder="الصق سكربتاً أو اكتب رسالة طويلة وقل (خذ مميزات من السكربت)..."
+                placeholder="الصق أي سكربت وقل (خذ وجه السكربت وجميع أكواده) أو اسأل سؤالاً..."
                 oninput="resizeBox(this)"
                 onkeydown="onPromptKey(event)"
             ></textarea>
@@ -581,7 +577,7 @@
             <button class="ghost-btn" type="button" onclick="closeSettings()">✕</button>
         </div>
         <p class="modal-desc">
-            يستخرج المحرك المدمج المميزات من أي سكربت Lua تلصقه ويعرض الردود والكود داخل صناديق صغيرة مدمجة بدون إطالة الصفحة. ويمكنك إضافة مفتاح Gemini API اختيارياً:
+            يحلّل المحرك الذكي وجه السكربت (الواجهة/الألوان/الأزرار) وجميع أكواده ويضمّنها في سكربتك، ويمكنك أيضاً ربط مفتاح Gemini API اختيارياً:
         </p>
         <input type="password" class="modal-key-input" id="api-key-input" placeholder="AIzaSy... (اختياري)">
         <div style="display:flex;gap:8px;justify-content:flex-end;">
@@ -594,13 +590,16 @@
 <div class="toast" id="toast"></div>
 
 <script>
-    const STORAGE_CHAT = 'gem_delta_chat_v7';
-    const STORAGE_STATE = 'gem_delta_script_state_v7';
+    const STORAGE_CHAT = 'gem_delta_chat_v8';
+    const STORAGE_STATE = 'gem_delta_script_state_v8';
     const STORAGE_API = 'gem_delta_api_key_v1';
 
     const DEFAULT_STATE = {
         active: false,
         hubTitle: 'SENA MM2',
+        uiAccentRGB: [138, 180, 248],
+        uiBgRGB: [22, 23, 27],
+        uiSize: [580, 320],
         speed: 28,
         touchSpeedSlider: true,
         autoGun: false,
@@ -609,8 +608,8 @@
         espRoles: false,
         noclip: false,
         fly: false,
-        importedFeatures: [],
-        lastSourceSnippet: ''
+        extractedButtons: [],
+        importedRawScripts: []
     };
 
     let scriptState = loadScriptState();
@@ -627,7 +626,12 @@
     }
 
     function saveScriptState() {
-        localStorage.setItem(STORAGE_STATE, JSON.stringify(scriptState));
+        try {
+            localStorage.setItem(STORAGE_STATE, JSON.stringify(scriptState));
+        } catch {
+            const slim = { ...scriptState, importedRawScripts: scriptState.importedRawScripts.slice(-2).map(s => s.slice(0, 4000)) };
+            localStorage.setItem(STORAGE_STATE, JSON.stringify(slim));
+        }
         renderStateBar();
     }
 
@@ -642,7 +646,7 @@
         return [
             {
                 role: 'ai',
-                text: 'أهلاً بك ✦\n• أي رسالة أو كود طويل يظهر بحجم صغير مدمج مع زر "توسيع" لكي لا تضطر للنزول لآخر الدنيا.\n• الصق أي سكربت وقل (خذ مميزات من السكربت) وسأستخرج مميزاته وأضمّها لسكربتك.',
+                text: 'أهلاً بك ✦\nأرسلتُ لك نسخة أذكى وأدق:\n• تسحب **وجه السكربت** (الألوان، الحجم، العنوان، والأزرار) و**جميع أكواده** وتضمّنها على سكربتك.\n• تفرّق بذكاء بين طلب التعديل/السحب وبين الأسئلة.\n• تبقي النصوص والأكواد داخل صناديق صغيرة قابلة للتوسيع.',
                 code: null
             }
         ];
@@ -665,17 +669,20 @@
             return;
         }
         const items = [];
-        if (scriptState.espRoles) items.push('كشف القاتل والشريف');
-        if (scriptState.espInnocent) items.push('كشف الأبرياء');
+        items.push(`الوجه: ${scriptState.hubTitle} (${scriptState.uiSize[0]}×${scriptState.uiSize[1]})`);
+        if (scriptState.importedRawScripts.length) {
+            items.push(`أكواد مأخوذة (${scriptState.importedRawScripts.length})`);
+        }
+        if (scriptState.espRoles) items.push('ESP قاتل/شريف');
         if (scriptState.autoGun) items.push('التقاط السلاح');
         if (scriptState.safeCoins) items.push('تجميع العملات');
         if (scriptState.noclip) items.push('Noclip');
-        if (scriptState.fly) items.push('طيران حقيقي Fly');
-        if (scriptState.touchSpeedSlider) items.push(`تحكم السرعة باللمس (${scriptState.speed})`);
-        if (scriptState.importedFeatures.length) {
-            items.push(...scriptState.importedFeatures.slice(-4));
+        if (scriptState.fly) items.push('طيران Fly');
+        if (scriptState.touchSpeedSlider) items.push(`لمس السرعة (${scriptState.speed})`);
+        if (scriptState.extractedButtons.length) {
+            items.push(...scriptState.extractedButtons.slice(-4));
         }
-        modsEl.textContent = items.length ? items.join(' • ') : 'واجهة جاهزة';
+        modsEl.textContent = items.join(' • ');
         bar.classList.add('show');
     }
 
@@ -710,18 +717,18 @@
     }
 
     function startFreshScript() {
-        scriptState = { ...DEFAULT_STATE, active: true, importedFeatures: [] };
+        scriptState = { ...DEFAULT_STATE, active: true, extractedButtons: [], importedRawScripts: [] };
         saveScriptState();
         showToast('تم بدء سكربت جديد');
     }
 
     function resetAll() {
-        scriptState = { ...DEFAULT_STATE, importedFeatures: [] };
+        scriptState = { ...DEFAULT_STATE, extractedButtons: [], importedRawScripts: [] };
         saveScriptState();
         chatHistory = [
             {
                 role: 'ai',
-                text: 'تمت إعادة التعيين ✦ الصق سكربتاً أو اكتب طلبك.',
+                text: 'تمت إعادة التعيين ✦ الصق أي سكربت أو اكتب طلبك.',
                 code: null
             }
         ];
@@ -812,7 +819,7 @@
             const codeBlock = m.code ? `
                 <div class="lua-box">
                     <div class="lua-topbar">
-                        <span class="lua-badge">Delta Luau • Compact</span>
+                        <span class="lua-badge">Delta Luau • Merged UI &amp; Code</span>
                         <div class="lua-actions">
                             <button class="lua-btn" type="button" onclick="toggleExpand('${codeId}', this)">توسيع</button>
                             <button class="lua-btn" type="button" onclick="copyCode(${i})">📋 نسخ</button>
@@ -867,7 +874,7 @@
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
-        a.download = `sena_mm2_hub_${Date.now()}.lua`;
+        a.download = `sena_merged_hub_${Date.now()}.lua`;
         document.body.appendChild(a);
         a.click();
         document.body.removeChild(a);
@@ -875,127 +882,142 @@
         showToast('تم تحميل ملف .lua');
     }
 
-    // استخراج السكربت المرفق في المحادثة أو في الرسالة الحالية
-    function findSourceScript(currentText) {
-        if (/local\s+\w+|game:GetService|Instance\.new|loadstring|HumanoidRootPart|GunDrop|Highlight/i.test(currentText)) {
-            return currentText;
-        }
+    function looksLikeLuaCode(text) {
+        if (!text) return false;
+        const hits = (text.match(/\b(local|function|end|game|workspace|Instance|UDim2|Color3|task\.spawn|RunService|Players|loadstring|pcall)\b/g) || []).length;
+        return hits >= 2 || text.length > 260;
+    }
+
+    function locateTargetScript(currentText) {
+        if (looksLikeLuaCode(currentText)) return currentText;
         for (let i = chatHistory.length - 1; i >= 0; i--) {
             const m = chatHistory[i];
-            if (m.code && m.role === 'user') return m.code;
-            if (/local\s+\w+|game:GetService|Instance\.new|loadstring|HumanoidRootPart|GunDrop/i.test(m.text || '')) {
-                return m.text;
-            }
-        }
-        for (let i = chatHistory.length - 1; i >= 0; i--) {
-            if (chatHistory[i].code) return chatHistory[i].code;
+            if (m.role === 'user' && looksLikeLuaCode(m.text)) return m.text;
         }
         return '';
     }
 
-    // تحليل واستخراج المميزات من كود السكربت
-    function extractFeaturesFromScript(srcCode) {
+    // سحب وجه السكربت (الألوان، الحجم، العنوان، الأزرار) وجميع أكواده
+    function ingestScriptFaceAndCode(rawScript) {
         const s = scriptState;
-        const extracted = [];
-        const lower = (srcCode || '').toLowerCase();
+        const summary = [];
+        if (!rawScript || !rawScript.trim()) return summary;
 
-        if (!lower.trim()) return extracted;
-
-        if (/gundrop|gun|سلاح|weapon|pickup|firetouchinterest/.test(lower)) {
-            s.autoGun = true;
-            extracted.push('التقاط السلاح');
-        }
-        if (/coin|عمل|collect|autofarm|farm/.test(lower)) {
-            s.safeCoins = true;
-            extracted.push('تجميع العملات');
-        }
-        if (/knife|murder|sheriff|قاتل|شريف|role/.test(lower)) {
-            s.espRoles = true;
-            extracted.push('كشف القاتل والشريف');
-        }
-        if (/highlight|esp|كشف|innocent|أبرياء|ابرياء/.test(lower)) {
-            s.espInnocent = true;
-            extracted.push('ESP اللاعبين');
-        }
-        if (/noclip|cancollide\s*=\s*false|اختراق|جدران/.test(lower)) {
-            s.noclip = true;
-            extracted.push('اختراق الجدران Noclip');
-        }
-        if (/fly|bodyvelocity|bodygyro|platformstand|طيران|طير/.test(lower)) {
-            s.fly = true;
-            extracted.push('الطيران Fly');
-        }
-        if (/walkspeed|سرع|speed/.test(lower)) {
-            s.touchSpeedSlider = true;
-            const m = lower.match(/walkspeed\s*=\s*(\d{2,3})/);
-            if (m) s.speed = Math.min(250, Math.max(16, parseInt(m[1], 10)));
-            extracted.push(`السرعة (${s.speed})`);
+        // حفظ السكربت كاملاً ليتم تضمين أكواده
+        const cleanCode = rawScript.replace(/^```(?:lua|luau)?\s*/i, '').replace(/```\s*$/i, '').trim();
+        if (cleanCode && !s.importedRawScripts.includes(cleanCode)) {
+            s.importedRawScripts.push(cleanCode);
+            if (s.importedRawScripts.length > 4) s.importedRawScripts.shift();
+            summary.push('تم سحب جميع أكواد السكربت المرسل');
         }
 
-        // استخراج نصوص أزرار أو أسماء دوال مفيدة من السكربت
-        const labelMatches = [...srcCode.matchAll(/\.Text\s*=\s*["']([^"']{2,28})["']/g)];
-        for (const match of labelMatches) {
-            const lbl = match[1].trim();
-            if (!/^(x|-|فتح|إغلاق|اغلاق)$/i.test(lbl) && !extracted.includes(lbl)) {
-                extracted.push(lbl);
-                if (extracted.length >= 8) break;
+        // سحب عنوان الواجهة
+        const titleMatch = cleanCode.match(/\.Text\s*=\s*["']([^"'\n]{2,32})["']/);
+        if (titleMatch) {
+            s.hubTitle = titleMatch[1].trim();
+            summary.push(`سحب عنوان الوجه (${s.hubTitle})`);
+        }
+
+        // سحب حجم النافذة UDim2.new(0, W, 0, H)
+        const sizeMatch = cleanCode.match(/UDim2\.new\(\s*0\s*,\s*(\d{2,4})\s*,\s*0\s*,\s*(\d{2,4})\s*\)/);
+        if (sizeMatch) {
+            const w = Math.min(850, Math.max(360, parseInt(sizeMatch[1], 10)));
+            const h = Math.min(600, Math.max(240, parseInt(sizeMatch[2], 10)));
+            s.uiSize = [w, h];
+            summary.push(`سحب مقاس الوجه (${w}×${h})`);
+        }
+
+        // سحب لون الخلفية Color3.fromRGB(r, g, b)
+        const rgbMatches = [...cleanCode.matchAll(/Color3\.fromRGB\(\s*(\d{1,3})\s*,\s*(\d{1,3})\s*,\s*(\d{1,3})\s*\)/g)];
+        if (rgbMatches.length > 0) {
+            const first = rgbMatches[0];
+            s.uiBgRGB = [
+                Math.min(255, parseInt(first[1], 10)),
+                Math.min(255, parseInt(first[2], 10)),
+                Math.min(255, parseInt(first[3], 10))
+            ];
+            if (rgbMatches.length > 1) {
+                const second = rgbMatches[1];
+                s.uiAccentRGB = [
+                    Math.min(255, parseInt(second[1], 10)),
+                    Math.min(255, parseInt(second[2], 10)),
+                    Math.min(255, parseInt(second[3], 10))
+                ];
+            }
+            summary.push('سحب ألوان الوجه (Background & Accent)');
+        }
+
+        // سحب أسماء الأزرار والميزات من السكربت
+        const btnMatches = [...cleanCode.matchAll(/\.Text\s*=\s*["']([^"'\n]{2,30})["']/g)];
+        for (const m of btnMatches) {
+            const label = m[1].trim();
+            if (!/^(x|-|فتح|إغلاق|اغلاق)$/i.test(label) && !s.extractedButtons.includes(label)) {
+                s.extractedButtons.push(label);
+                if (s.extractedButtons.length >= 10) break;
             }
         }
-
-        for (const item of extracted) {
-            if (!s.importedFeatures.includes(item)) {
-                s.importedFeatures.push(item);
-            }
+        if (btnMatches.length > 0) {
+            summary.push(`سحب ${Math.min(btnMatches.length, 10)} عناصر/أزرار من الواجهة`);
         }
-        s.lastSourceSnippet = srcCode.slice(0, 600);
-        return extracted;
+
+        const low = cleanCode.toLowerCase();
+        if (/knife|murder|sheriff|قاتل|شريف|highlight|esp/.test(low)) s.espRoles = true;
+        if (/gundrop|gun|سلاح|firetouchinterest/.test(low)) s.autoGun = true;
+        if (/coin|عمل|collect/.test(low)) s.safeCoins = true;
+        if (/noclip|cancollide\s*=\s*false/.test(low)) s.noclip = true;
+        if (/fly|bodyvelocity|bodygyro|platformstand/.test(low)) s.fly = true;
+        if (/walkspeed|speed/.test(low)) s.touchSpeedSlider = true;
+
+        return summary;
     }
 
-    function isPureQuestion(text, img) {
+    function isSmartQuestion(text, img) {
         if (img) return false;
+        if (looksLikeLuaCode(text)) return false;
         const t = text.trim().toLowerCase();
-        const hasAction = /(أضف|اضف|زيد|حط|ضيف|عدل|غير|صلح|خلي|خذ|يخذ|ياخذ|استخرج|اسحب|من السكربت|السكربت|طيران|سرعة|لمس|كشف|نوكليب|noclip|fly)/.test(t);
+        const hasAction = /(أضف|اضف|زيد|حط|ضيف|عدل|غير|صلح|خلي|خذ|يخذ|ياخذ|استخرج|اسحب|وجه|اكواد|أكواد|كود|سكربت|طيران|سرعة|لمس|كشف|نوكليب|noclip|fly)/.test(t);
         if (hasAction) return false;
-        return /(هل تعرف|تعرف|وش هو|ما هو|كيف يشتغل|ليش|لماذا|اشرح|فهمني|\?|؟)/.test(t);
+        return /(هل تعرف|تعرف|وش هو|ما هو|كيف يشتغل|ليش|لماذا|اشرح|فهمني|ليه|\?|؟)/.test(t);
     }
 
-    function answerQuestionSmartly(text) {
+    function smartAnswer(text) {
         const t = text.toLowerCase();
         if (/sena|سينا/.test(t)) {
-            return 'نعم، سكربتات SENA MM2 تعتمد على واجهة تحكم منظمة تضم أدوات MM2 مثل كشف القاتل والشريف، التقاط السلاح، تجميع العملات، والحركة.\nإذا أردت أن آخذ مميزات من سكربت معين، الصق السكربت واكتب: خذ مميزات من السكربت.';
+            return 'سكربتات SENA MM2 تعتمد على واجهة تحكم منظمة ببطاقات ومفاتيح تبديل وميزات MM2 مثل كشف القاتل والشريف، التقاط السلاح، وتجميع العملات.\nلو أردت أخذ وجه أي سكربت وجميع أكواده ووضعها على سكربتك، الصق الكود واكتب: خذ وجه السكربت وجميع أكواده.';
         }
-        return 'فهمت سؤالك: "' + text + '".\nإذا أردت تعديل السكربت أو سحب مميزات من سكربت آخر، اكتب طلبك أو الصق الكود وسأنفذه فوراً.';
+        return 'فهمت سؤالك: "' + text + '".\nإذا رغبت بتطبيق تعديل أو سحب وجه سكربت وأكواده، اكتب المطلوب أو الصق الكود وسأدمجه لك فوراً.';
     }
 
-    function mutateScriptState(userText) {
+    function applySmartChanges(userText) {
         const t = userText.toLowerCase();
         const explicitNew = /(سكربت جديد|ابدأ من جديد|امسح السابق|من الصفر|new script)/.test(t);
-        const isAdditiveEdit = scriptState.active && !explicitNew;
+        const isAdditive = scriptState.active && !explicitNew;
 
-        if (!isAdditiveEdit) {
-            scriptState = { ...DEFAULT_STATE, active: true, importedFeatures: [] };
+        if (!isAdditive) {
+            scriptState = {
+                ...DEFAULT_STATE,
+                active: true,
+                extractedButtons: [],
+                importedRawScripts: []
+            };
         } else {
             scriptState.active = true;
         }
 
         const changes = [];
-        const wantsExtractFromScript = /(خذ|يخذ|ياخذ|استخرج|اسحب|من السكربت|من اسكربت|مميزات)/.test(t);
-        if (wantsExtractFromScript) {
-            const src = findSourceScript(userText);
-            const extracted = extractFeaturesFromScript(src);
-            if (extracted.length) {
-                changes.push('تم أخذ المميزات من السكربت: ' + extracted.join('، '));
-            } else {
-                changes.push('لم أجد كود سكربت ملصق بعد؛ الصق كود السكربت ثم قل: خذ مميزات من السكربت');
-            }
+        const srcScript = locateTargetScript(userText);
+        if (srcScript) {
+            const pulled = ingestScriptFaceAndCode(srcScript);
+            changes.push(...pulled);
+        } else if (/(خذ|يخذ|ياخذ|وجه|اكواد|أكواد|اسحب|استخرج)/.test(t) && scriptState.importedRawScripts.length) {
+            changes.push('تم إبقاء وتضمين الوجه وجميع الأكواد المسحوبة مسبقاً على السكربت');
         }
 
         const numMatch = userText.match(/(\d{2,3})/);
         if (numMatch) {
-            const val = Math.min(250, Math.max(16, parseInt(numMatch[1], 10)));
-            scriptState.speed = val;
+            scriptState.speed = Math.min(250, Math.max(16, parseInt(numMatch[1], 10)));
             scriptState.touchSpeedSlider = true;
-            changes.push(`ضبط السرعة إلى ${val} مع تحكم باللمس`);
+            changes.push(`ضبط السرعة إلى ${scriptState.speed} مع تحكم باللمس`);
         }
 
         if (/طير|طيران|fly/.test(t)) {
@@ -1028,53 +1050,59 @@
         }
 
         saveScriptState();
-        return { isAdditiveEdit, changes };
+        return { isAdditive, changes };
     }
 
-    function compileHubLuau() {
+    function compileMergedLuau() {
         const s = scriptState;
+        const [bgR, bgG, bgB] = s.uiBgRGB;
+        const [acR, acG, acB] = s.uiAccentRGB;
+        const [winW, winH] = s.uiSize;
+
         const lines = [
-            `-- SENA MM2 Hub | جميع المميزات تبدأ مطفأة (OFF) حتى تضغط زرها`,
+            `-- Merged SENA Hub | سحب الوجه وجميع الأكواد + إيقاف تلقائي (OFF عند البدء)`,
             `local Players = game:GetService("Players")`,
             `local RunService = game:GetService("RunService")`,
             `local UserInputService = game:GetService("UserInputService")`,
             `local lp = Players.LocalPlayer`,
             ``,
             `pcall(function()`,
-            `    local old = (gethui and gethui():FindFirstChild("SenaCompactHub")) or game:GetService("CoreGui"):FindFirstChild("SenaCompactHub")`,
+            `    local old = (gethui and gethui():FindFirstChild("MergedSenaHub")) or game:GetService("CoreGui"):FindFirstChild("MergedSenaHub")`,
             `    if old then old:Destroy() end`,
             `end)`,
             ``,
             `local gui = Instance.new("ScreenGui")`,
-            `gui.Name = "SenaCompactHub"`,
+            `gui.Name = "MergedSenaHub"`,
             `gui.ResetOnSpawn = false`,
             `gui.Parent = (gethui and gethui()) or game:GetService("CoreGui")`,
             ``,
             `local openBtn = Instance.new("TextButton", gui)`,
-            `openBtn.Size = UDim2.new(0, 72, 0, 34)`,
+            `openBtn.Size = UDim2.new(0, 74, 0, 34)`,
             `openBtn.Position = UDim2.new(0, 14, 0.5, -17)`,
-            `openBtn.BackgroundColor3 = Color3.fromRGB(30, 34, 46)`,
+            `openBtn.BackgroundColor3 = Color3.fromRGB(${bgR}, ${bgG}, ${bgB})`,
             `openBtn.TextColor3 = Color3.fromRGB(245, 246, 250)`,
-            `openBtn.Font = Enum.Font.GothamBold`,
-            `openBtn.TextSize = 13`,
-            `openBtn.Text = "فتح"`,
-            `openBtn.Visible = false`,
-            `openBtn.Active = true; openBtn.Draggable = true`,
+            `openBtn.Font = Enum.Font.GothamBold; openBtn.TextSize = 13; openBtn.Text = "فتح"`,
+            `openBtn.Visible = false; openBtn.Active = true; openBtn.Draggable = true`,
             `Instance.new("UICorner", openBtn).CornerRadius = UDim.new(0, 10)`,
             ``,
             `local win = Instance.new("Frame", gui)`,
-            `win.Size = UDim2.new(0, 560, 0, 310)`,
-            `win.Position = UDim2.new(0.5, -280, 0.5, -155)`,
-            `win.BackgroundColor3 = Color3.fromRGB(22, 23, 27)`,
-            `win.BorderSizePixel = 0`,
-            `win.Active = true; win.Draggable = true`,
+            `win.Size = UDim2.new(0, ${winW}, 0, ${winH})`,
+            `win.Position = UDim2.new(0.5, -${Math.floor(winW / 2)}, 0.5, -${Math.floor(winH / 2)})`,
+            `win.BackgroundColor3 = Color3.fromRGB(${bgR}, ${bgG}, ${bgB})`,
+            `win.BorderSizePixel = 0; win.Active = true; win.Draggable = true`,
             `Instance.new("UICorner", win).CornerRadius = UDim.new(0, 12)`,
             ``,
             `local topBar = Instance.new("Frame", win)`,
             `topBar.Size = UDim2.new(1, 0, 0, 40)`,
-            `topBar.BackgroundColor3 = Color3.fromRGB(16, 17, 21)`,
+            `topBar.BackgroundColor3 = Color3.fromRGB(${Math.max(10, bgR - 6)}, ${Math.max(10, bgG - 6)}, ${Math.max(12, bgB - 5)})`,
             `topBar.BorderSizePixel = 0`,
             `Instance.new("UICorner", topBar).CornerRadius = UDim.new(0, 12)`,
+            ``,
+            `local titleLbl = Instance.new("TextLabel", topBar)`,
+            `titleLbl.Size = UDim2.new(1, -90, 1, 0); titleLbl.Position = UDim2.new(0, 12, 0, 0)`,
+            `titleLbl.BackgroundTransparency = 1; titleLbl.Text = "${s.hubTitle.replace(/"/g, '')}"`,
+            `titleLbl.TextColor3 = Color3.fromRGB(${acR}, ${acG}, ${acB})`,
+            `titleLbl.Font = Enum.Font.GothamBlack; titleLbl.TextSize = 14; titleLbl.TextXAlignment = Enum.TextXAlignment.Left`,
             ``,
             `local minBtn = Instance.new("TextButton", topBar)`,
             `minBtn.Size = UDim2.new(0, 26, 0, 26); minBtn.Position = UDim2.new(1, -64, 0.5, -13)`,
@@ -1095,7 +1123,7 @@
             `local listFrame = Instance.new("ScrollingFrame", win)`,
             `listFrame.Size = UDim2.new(1, -16, 1, -50); listFrame.Position = UDim2.new(0, 8, 0, 46)`,
             `listFrame.BackgroundTransparency = 1; listFrame.ScrollBarThickness = 3`,
-            `listFrame.CanvasSize = UDim2.new(0, 0, 0, 560)`,
+            `listFrame.CanvasSize = UDim2.new(0, 0, 0, 620)`,
             `local layout = Instance.new("UIListLayout", listFrame); layout.Padding = UDim.new(0, 7)`,
             ``,
             `local function addToggle(titleText, onToggle)`,
@@ -1117,9 +1145,8 @@
             `    Instance.new("UICorner", knob).CornerRadius = UDim.new(1, 0)`,
             `    track.MouseButton1Click:Connect(function()`,
             `        state = not state`,
-            `        track.BackgroundColor3 = state and Color3.fromRGB(240, 242, 248) or Color3.fromRGB(16, 17, 21)`,
+            `        track.BackgroundColor3 = state and Color3.fromRGB(${acR}, ${acG}, ${acB}) or Color3.fromRGB(16, 17, 21)`,
             `        knob.Position = state and UDim2.new(1, -21, 0.5, -9) or UDim2.new(0, 3, 0.5, -9)`,
-            `        knob.BackgroundColor3 = state and Color3.fromRGB(20, 22, 28) or Color3.fromRGB(230, 232, 240)`,
             `        task.spawn(function() pcall(onToggle, state) end)`,
             `    end)`,
             `end`,
@@ -1128,7 +1155,7 @@
 
         if (s.touchSpeedSlider) {
             lines.push(
-                `local touchSpeed = ${s.speed}; local touchSpeedOn = false; local draggingSpd = false`,
+                `local touchSpeed = ${s.speed}; local draggingSpd = false`,
                 `local sCard = Instance.new("Frame", listFrame)`,
                 `sCard.Size = UDim2.new(1, -4, 0, 52); sCard.BackgroundColor3 = Color3.fromRGB(30, 32, 38)`,
                 `Instance.new("UICorner", sCard).CornerRadius = UDim.new(0, 10)`,
@@ -1140,7 +1167,7 @@
                 `barBg.Size = UDim2.new(1, -20, 0, 12); barBg.Position = UDim2.new(0, 10, 0, 30); barBg.BackgroundColor3 = Color3.fromRGB(16, 17, 21)`,
                 `Instance.new("UICorner", barBg).CornerRadius = UDim.new(1, 0)`,
                 `local barFill = Instance.new("Frame", barBg)`,
-                `barFill.Size = UDim2.new(math.clamp((touchSpeed - 16) / 234, 0, 1), 0, 1, 0); barFill.BackgroundColor3 = Color3.fromRGB(138, 180, 248)`,
+                `barFill.Size = UDim2.new(math.clamp((touchSpeed - 16) / 234, 0, 1), 0, 1, 0); barFill.BackgroundColor3 = Color3.fromRGB(${acR}, ${acG}, ${acB})`,
                 `Instance.new("UICorner", barFill).CornerRadius = UDim.new(1, 0)`,
                 `local function setSpdFromX(x)`,
                 `    local pct = math.clamp((x - barBg.AbsolutePosition.X) / math.max(1, barBg.AbsoluteSize.X), 0, 1)`,
@@ -1151,9 +1178,7 @@
                 `    if hum then hum.WalkSpeed = touchSpeed end`,
                 `end`,
                 `barBg.InputBegan:Connect(function(inp)`,
-                `    if inp.UserInputType == Enum.UserInputType.Touch or inp.UserInputType == Enum.UserInputType.MouseButton1 then`,
-                `        draggingSpd = true; touchSpeedOn = true; setSpdFromX(inp.Position.X)`,
-                `    end`,
+                `    if inp.UserInputType == Enum.UserInputType.Touch or inp.UserInputType == Enum.UserInputType.MouseButton1 then draggingSpd = true; setSpdFromX(inp.Position.X) end`,
                 `end)`,
                 `UserInputService.InputChanged:Connect(function(inp)`,
                 `    if draggingSpd and (inp.UserInputType == Enum.UserInputType.Touch or inp.UserInputType == Enum.UserInputType.MouseMovement) then setSpdFromX(inp.Position.X) end`,
@@ -1183,8 +1208,7 @@
                 `    task.spawn(function()`,
                 `        while flyOn and r.Parent and h.Parent do`,
                 `            local cam = workspace.CurrentCamera`,
-                `            local md = h.MoveDirection`,
-                `            bv.Velocity = (md.Magnitude > 0.05) and (cam.CFrame.LookVector * 52) or Vector3.zero`,
+                `            bv.Velocity = (h.MoveDirection.Magnitude > 0.05) and (cam.CFrame.LookVector * 52) or Vector3.zero`,
                 `            bg.CFrame = cam.CFrame; task.wait()`,
                 `        end; stopFly()`,
                 `    end)`,
@@ -1197,7 +1221,7 @@
             lines.push(
                 `local espOn = false`,
                 `local function clearEsp()`,
-                `    for _, p in ipairs(Players:GetPlayers()) do if p.Character and p.Character:FindFirstChild("SenaHL") then p.Character.SenaHL:Destroy() end end`,
+                `    for _, p in ipairs(Players:GetPlayers()) do if p.Character and p.Character:FindFirstChild("MergedHL") then p.Character.MergedHL:Destroy() end end`,
                 `end`,
                 `addToggle("كشف القاتل والشريف (ESP)", function(v)`,
                 `    espOn = v; if not v then clearEsp(); return end`,
@@ -1209,8 +1233,8 @@
                 `                    local k = (bp and bp:FindFirstChild("Knife")) or p.Character:FindFirstChild("Knife")`,
                 `                    local g = (bp and bp:FindFirstChild("Gun")) or p.Character:FindFirstChild("Gun")`,
                 `                    local col = k and Color3.fromRGB(239, 68, 68) or (g and Color3.fromRGB(59, 130, 246) or Color3.fromRGB(34, 197, 94))`,
-                `                    local hl = p.Character:FindFirstChild("SenaHL") or Instance.new("Highlight", p.Character)`,
-                `                    hl.Name = "SenaHL"; hl.DepthMode = Enum.HighlightDepthMode.AlwaysOnTop; hl.FillColor = col; hl.OutlineColor = col`,
+                `                    local hl = p.Character:FindFirstChild("MergedHL") or Instance.new("Highlight", p.Character)`,
+                `                    hl.Name = "MergedHL"; hl.DepthMode = Enum.HighlightDepthMode.AlwaysOnTop; hl.FillColor = col; hl.OutlineColor = col`,
                 `                end`,
                 `            end; task.wait(0.5)`,
                 `        end; clearEsp()`,
@@ -1270,16 +1294,34 @@
             );
         }
 
-        for (const feat of s.importedFeatures) {
-            if (!["التقاط السلاح", "تجميع العملات", "كشف القاتل والشريف", "اختراق الجدران Noclip", "الطيران Fly"].some(k => feat.includes(k))) {
-                lines.push(
-                    `addToggle("ميزة مأخوذة: ${feat.replace(/"/g, '')}", function(v) print("${feat.replace(/"/g, '')}:", v) end)`,
-                    ``
-                );
-            }
+        for (const btnLbl of s.extractedButtons) {
+            lines.push(
+                `addToggle("ميزة مأخوذة: ${btnLbl.replace(/"/g, '')}", function(v) print("Triggered:", "${btnLbl.replace(/"/g, '')}", v) end)`,
+                ``
+            );
         }
 
-        lines.push(`print("SENA Compact Hub Ready")`);
+        // تضمين جميع الأكواد المأخوذة من السكربتات المرسلة داخل دالة آمنة
+        if (s.importedRawScripts.length) {
+            lines.push(`-- جميع الأكواد المسحوبة من السكربت المرسل ومضمّنة داخل دوال آمنة`);
+            s.importedRawScripts.forEach((raw, idx) => {
+                const safeBody = raw.replace(/\]\]/g, '] ]');
+                lines.push(
+                    `local function runImportedScript_${idx + 1}()`,
+                    `    pcall(function()`,
+                    `        local fn = loadstring([=[`,
+                    safeBody,
+                    `]=])`,
+                    `        if fn then fn() end`,
+                    `    end)`,
+                    `end`,
+                    `addToggle("تشغيل كود السكربت المأخوذ #${idx + 1}", function(v) if v then runImportedScript_${idx + 1}() end end)`,
+                    ``
+                );
+            });
+        }
+
+        lines.push(`print("Merged SENA Hub Ready")`);
         return lines.join('\n');
     }
 
@@ -1289,10 +1331,16 @@
 
         try {
             const sys = questionMode
-                ? 'أجب بوضوح ومباشرة بالعربية عن سؤال المستخدم.'
-                : 'أنت مبرمج Roblox Luau. استخرج المميزات من أي سكربت يرفقه المستخدم وادمجها في السكربت مع إبقاء المميزات مطفأة (OFF) عند فتحه. الحالة: ' + JSON.stringify(scriptState);
+                ? 'أجب بوضوح وذكاء ومباشرة بالعربية عن سؤال المستخدم.'
+                : 'أنت مبرمج Roblox Luau ذكي. خذ وجه السكربت وجميع أكواده التي يرسلها المستخدم وادمجها على سكربته مع إبقاء المميزات مطفأة (OFF) عند فتحه. الحالة: ' + JSON.stringify({
+                    hubTitle: scriptState.hubTitle,
+                    uiSize: scriptState.uiSize,
+                    speed: scriptState.speed,
+                    extractedButtons: scriptState.extractedButtons,
+                    importedCount: scriptState.importedRawScripts.length
+                });
 
-            const parts = [{ text: sys + '\n\nالرسالة: ' + userText }];
+            const parts = [{ text: sys + '\n\nالرسالة:\n' + userText }];
             if (img && img.base64) {
                 parts.push({ inlineData: { mimeType: img.mimeType, data: img.base64 } });
             }
@@ -1326,11 +1374,11 @@
         const imgSnap = attachedImg ? { ...attachedImg } : null;
 
         if (!text && !imgSnap) {
-            showToast('اكتب رسالتك أو الصق سكربتاً');
+            showToast('الصق سكربتاً أو اكتب رسالتك');
             return;
         }
 
-        const effectiveText = text || 'خذ مميزات من السكربت المرفق';
+        const effectiveText = text || 'خذ وجه السكربت وجميع أكواده وحطه على سكربتي';
         chatHistory.push({
             role: 'user',
             text: effectiveText,
@@ -1350,19 +1398,19 @@
         btn.textContent = '...';
 
         try {
-            const qMode = isPureQuestion(effectiveText, imgSnap);
+            const qMode = isSmartQuestion(effectiveText, imgSnap);
             const cloudReply = await callGeminiIfConfigured(effectiveText, imgSnap, qMode);
 
             if (cloudReply) {
                 chatHistory.push({ role: 'ai', text: cloudReply.text, code: cloudReply.code });
             } else if (qMode) {
-                chatHistory.push({ role: 'ai', text: answerQuestionSmartly(effectiveText), code: null });
+                chatHistory.push({ role: 'ai', text: smartAnswer(effectiveText), code: null });
             } else {
-                const { isAdditiveEdit, changes } = mutateScriptState(effectiveText);
-                const code = compileHubLuau();
-                const intro = (isAdditiveEdit ? 'تم التحديث على السكربت الحالي:\n• ' : 'تم تجهيز السكربت:\n• ') +
+                const { isAdditive, changes } = applySmartChanges(effectiveText);
+                const code = compileMergedLuau();
+                const intro = (isAdditive ? 'تم الدمج على سكربتك الحالي:\n• ' : 'تم سحب الوجه والأكواد وبناء السكربت:\n• ') +
                     changes.join('\n• ') +
-                    '\n• اضغط "توسيع" على أي صندوق إذا أردت قراءته كاملاً دون نزول طويل.';
+                    '\n• اضغط "توسيع" على أي صندوق إذا أردت استعراضه كاملاً.';
                 chatHistory.push({ role: 'ai', text: intro, code });
             }
 
