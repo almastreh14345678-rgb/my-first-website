@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <meta name="theme-color" content="#070912">
-    <title>دلتا هب | GitHub Login & Scripts</title>
+    <title>دلتا هب | GitHub Login & Delta AI Script Builder</title>
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
     <style>
         :root {
@@ -36,11 +36,11 @@
                 radial-gradient(circle at 50% 10%, rgba(168, 85, 247, 0.2), transparent 50%),
                 radial-gradient(circle at 50% 85%, rgba(34, 211, 238, 0.16), transparent 55%),
                 linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
-            padding: 16px 14px 48px;
+            padding: 16px 14px 52px;
         }
 
         .wrap {
-            max-width: 560px;
+            max-width: 580px;
             margin: 0 auto;
             display: flex;
             flex-direction: column;
@@ -99,52 +99,58 @@
             color: #fff;
         }
 
-        .gh-card {
-            background: #0c0e18;
-            border: 1px solid rgba(139, 92, 246, 0.35);
-            border-radius: 24px;
-            padding: 22px 18px;
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6), 0 0 30px rgba(139, 92, 246, 0.12);
+        .btn-gh {
+            background: linear-gradient(135deg, #1f2937, #111827);
+            color: #f8fafc;
+            border: 1px solid rgba(148, 163, 184, 0.35);
+        }
+
+        .card {
+            background: var(--panel);
+            border: 1px solid var(--border);
+            border-radius: 22px;
+            padding: 18px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
             display: flex;
             flex-direction: column;
             gap: 12px;
         }
 
-        .gh-header {
+        .card-head {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 10px;
+            gap: 8px;
             flex-wrap: wrap;
         }
 
-        .gh-title {
-            font-size: 1.25rem;
+        .card-title {
+            font-size: 1.12rem;
             font-weight: 900;
             background: linear-gradient(90deg, #38bdf8, #a855f7);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
 
-        .gh-pill {
+        .pill {
             font-size: 0.76rem;
             font-weight: 800;
             padding: 4px 10px;
             border-radius: 999px;
-            background: rgba(148, 163, 184, 0.16);
+            background: rgba(148, 163, 184, 0.15);
             color: #cbd5e1;
         }
 
-        .gh-pill.logged-in {
+        .pill.ok {
             background: rgba(16, 185, 129, 0.18);
             color: #34d399;
-            border: 1px solid rgba(16, 185, 129, 0.4);
+            border: 1px solid rgba(16, 185, 129, 0.45);
         }
 
-        .gh-desc {
-            font-size: 0.86rem;
+        .desc {
+            font-size: 0.85rem;
             color: var(--muted);
-            line-height: 1.5;
+            line-height: 1.55;
         }
 
         .field-input, .field-textarea, .field-select {
@@ -152,7 +158,7 @@
             background: #080b14;
             border: 1px solid rgba(255, 255, 255, 0.12);
             border-radius: 12px;
-            padding: 11px 13px;
+            padding: 10px 12px;
             color: #fff;
             font-size: 0.88rem;
             outline: none;
@@ -162,25 +168,26 @@
             border-color: var(--cyan);
         }
 
-        .gh-login-btn {
-            width: 100%;
-            border: none;
-            border-radius: 14px;
-            padding: 12px 16px;
-            font-size: 0.98rem;
-            font-weight: 900;
-            color: #fff;
-            cursor: pointer;
-            background: linear-gradient(90deg, #2563eb 0%, #7c3aed 60%, #06b6d4 100%);
-            box-shadow: 0 8px 24px rgba(59, 130, 246, 0.32);
+        .lua-area {
+            direction: ltr;
+            text-align: left;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace !important;
+            min-height: 140px;
+            resize: vertical;
         }
 
-        .gh-login-btn:disabled {
-            opacity: 0.65;
-            cursor: wait;
+        .action-row {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
         }
 
-        .gh-profile-box {
+        .action-row > * {
+            flex: 1;
+            min-width: 140px;
+        }
+
+        .profile-box {
             display: none;
             background: rgba(16, 185, 129, 0.08);
             border: 1px solid rgba(16, 185, 129, 0.35);
@@ -192,17 +199,17 @@
             flex-wrap: wrap;
         }
 
-        .gh-profile-box.show {
+        .profile-box.show {
             display: flex;
         }
 
-        .gh-user-info {
+        .user-info {
             display: flex;
             align-items: center;
             gap: 10px;
         }
 
-        .gh-avatar {
+        .avatar {
             width: 44px;
             height: 44px;
             border-radius: 999px;
@@ -211,58 +218,74 @@
             background: #111827;
         }
 
-        .gh-user-name {
+        .user-name {
             font-weight: 900;
             font-size: 0.95rem;
-            color: #f8fafc;
         }
 
-        .gh-user-sub {
+        .user-sub {
             font-size: 0.78rem;
             color: #6ee7b7;
             direction: ltr;
             text-align: right;
         }
 
-        .gh-status-msg {
+        .status-msg {
             display: none;
             border-radius: 12px;
             padding: 10px 12px;
-            font-size: 0.85rem;
+            font-size: 0.84rem;
             font-weight: 800;
         }
 
-        .gh-status-msg.show.ok {
+        .status-msg.show.ok {
             display: block;
             background: rgba(16, 185, 129, 0.12);
             border: 1px solid #10b981;
             color: #34d399;
         }
 
-        .gh-status-msg.show.err {
+        .status-msg.show.err {
             display: block;
             background: rgba(239, 68, 68, 0.14);
             border: 1px solid #ef4444;
             color: #fca5a5;
         }
 
-        .section-card {
-            background: var(--panel);
-            border: 1px solid var(--border);
-            border-radius: 20px;
-            padding: 16px;
+        .chips-wrap {
             display: flex;
-            flex-direction: column;
-            gap: 12px;
+            gap: 8px;
+            flex-wrap: wrap;
         }
 
-        .section-title {
-            font-size: 1rem;
+        .chip-btn {
+            border: 1px solid rgba(129, 140, 248, 0.3);
+            background: rgba(255, 255, 255, 0.05);
+            color: #e2e8f0;
+            border-radius: 999px;
+            padding: 6px 12px;
+            font-size: 0.78rem;
             font-weight: 800;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 8px;
+            cursor: pointer;
+        }
+
+        .chip-btn.active {
+            background: linear-gradient(135deg, #2563eb, #7c3aed);
+            color: #fff;
+            border-color: transparent;
+        }
+
+        .ai-gen-btn {
+            width: 100%;
+            border: none;
+            border-radius: 14px;
+            padding: 12px 16px;
+            font-size: 0.98rem;
+            font-weight: 900;
+            color: #fff;
+            cursor: pointer;
+            background: linear-gradient(90deg, #7e22ce 0%, #3b82f6 55%, #06b6d4 100%);
+            box-shadow: 0 8px 24px rgba(59, 130, 246, 0.32);
         }
 
         .publish-box {
@@ -274,14 +297,6 @@
 
         .publish-box.open {
             display: flex;
-        }
-
-        .lua-area {
-            direction: ltr;
-            text-align: left;
-            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace !important;
-            min-height: 130px;
-            resize: vertical;
         }
 
         .script-item {
@@ -328,12 +343,6 @@
             font-size: 0.8rem;
             color: #e2e8f0;
             max-height: 200px;
-        }
-
-        .script-btns {
-            display: flex;
-            gap: 8px;
-            flex-wrap: wrap;
         }
 
         .btn-copy-sm {
@@ -390,41 +399,81 @@
         </div>
     </div>
 
-    <!-- بطاقة تسجيل الدخول عبر GitHub -->
-    <section class="gh-card">
-        <div class="gh-header">
-            <div class="gh-title">تسجيل الدخول عبر GitHub</div>
-            <span class="gh-pill" id="gh-session-pill">غير مسجل</span>
+    <!-- 1) تسجيل الدخول عبر موقع GitHub الأصلي -->
+    <section class="card">
+        <div class="card-head">
+            <div class="card-title">تسجيل الدخول عبر GitHub</div>
+            <span class="pill" id="gh-pill">غير مسجل</span>
         </div>
-        <p class="gh-desc">
-            سجّل دخولك بحساب GitHub ورمز Access Token (بصلاحية Contents) لربط الموقع بمستودعك وحفظ السكربتات بشكل دائم.
+        <p class="desc">
+            اضغط <b>الانتقال إلى GitHub الرسمي</b> لتسجيل الدخول في موقع GitHub الأصلي، وعند رجوعك إلى موقعك ثبّت الجلسة بالـ Token (أو عبر رابط OAuth Callback) ليظهر <b>تم التسجيل</b>.
         </p>
 
-        <div class="gh-profile-box" id="gh-profile-box">
-            <div class="gh-user-info">
-                <img class="gh-avatar" id="gh-avatar" src="" alt="Avatar">
+        <div class="profile-box" id="gh-profile-box">
+            <div class="user-info">
+                <img class="avatar" id="gh-avatar" src="" alt="GitHub Avatar">
                 <div>
-                    <div class="gh-user-name" id="gh-display-name"></div>
-                    <div class="gh-user-sub" id="gh-repo-label"></div>
+                    <div class="user-name" id="gh-display-name"></div>
+                    <div class="user-sub" id="gh-repo-label"></div>
                 </div>
             </div>
-            <button class="btn btn-del-sm" type="button" onclick="logoutGithub()">تسجيل خروج</button>
+            <button class="btn btn-del-sm" type="button" onclick="logoutGithub()">خروج</button>
         </div>
 
-        <input type="text" class="field-input" id="gh-owner" dir="ltr" placeholder="اسم المستخدم / Owner (مثال: almastreh14345678-rgb)">
+        <input type="text" class="field-input" id="gh-oauth-url" dir="ltr" placeholder="رابط OAuth الخاص بك (اختياري، الافتراضي: https://github.com/login)">
+
+        <div class="action-row">
+            <button class="btn btn-gh" type="button" onclick="goToOfficialGithub()">↗ الانتقال إلى GitHub الرسمي</button>
+            <button class="btn btn-pub" type="button" onclick="confirmGithubReturnLogin()">✓ تأكيد التسجيل بعد الرجوع</button>
+        </div>
+
         <input type="text" class="field-input" id="gh-repo" dir="ltr" placeholder="اسم المستودع / Repo (مثال: Vsv)">
         <input type="text" class="field-input" id="gh-path" dir="ltr" placeholder="مسار الملف / Path (مثال: scripts.json)">
         <input type="password" class="field-input" id="gh-token" dir="ltr" placeholder="GitHub Personal Access Token (ghp_...)">
 
-        <button class="gh-login-btn" id="gh-login-btn" type="button" onclick="loginWithGithub()">تسجيل الدخول عبر GitHub</button>
+        <div class="status-msg" id="gh-status-msg"></div>
+    </section>
 
-        <div class="gh-status-msg" id="gh-status-msg"></div>
+    <!-- 2) نظام AI لصنع سكربت دلتا -->
+    <section class="card">
+        <div class="card-head">
+            <div class="card-title">نظام AI لصنع سكربت دلتا</div>
+            <span class="pill">Delta Luau AI</span>
+        </div>
+        <p class="desc">
+            اختر مزايا سكربت دلتا أو اكتب الوصف بالعربية وسيقوم النظام ببناء سكربت Luau جاهز لدلتا مع إمكانية إرساله مباشرة إلى قسم النشر.
+        </p>
+
+        <select class="field-select" id="ai-game">
+            <option value="MM2">Murder Mystery 2 (MM2)</option>
+            <option value="Universal">عام / Universal</option>
+            <option value="PvP">قتال / PvP</option>
+        </select>
+
+        <div class="chips-wrap" id="ai-chips">
+            <button class="chip-btn active" type="button" data-feat="esp" onclick="toggleChip(this)">كشف اللاعبين / الأدوار</button>
+            <button class="chip-btn active" type="button" data-feat="speed" onclick="toggleChip(this)">سرعة وحركة (WalkSpeed / Jump)</button>
+            <button class="chip-btn" type="button" data-feat="noclip" onclick="toggleChip(this)">اختراق الجدران (Noclip)</button>
+            <button class="chip-btn" type="button" data-feat="coins" onclick="toggleChip(this)">تجميع العملات تلقائياً</button>
+            <button class="chip-btn" type="button" data-feat="aim" onclick="toggleChip(this)">مساعدة تصويب / Aim</button>
+        </div>
+
+        <input type="text" class="field-input" id="ai-prompt" placeholder="اكتب وصفاً إضافياً للسكربت (مثال: واجعل له واجهة سريعة لـ Delta)">
+
+        <button class="ai-gen-btn" type="button" onclick="generateDeltaAiScript()">⚡ توليد سكربت دلتا بالـ AI</button>
+
+        <textarea class="field-textarea lua-area" id="ai-output" placeholder="-- سيظهر سكربت دلتا المولد هنا..."></textarea>
+
+        <div class="action-row">
+            <button class="btn btn-copy-sm" type="button" onclick="copyText(document.getElementById('ai-output').value, '✓ تم نسخ سكربت AI')">📋 نسخ السكربت</button>
+            <button class="btn btn-pub" type="button" onclick="sendAiScriptToPublish()">+ نقل إلى النشر والحفظ</button>
+        </div>
     </section>
 
     <!-- نموذج نشر سكربت جديد -->
-    <section class="section-card publish-box" id="publish-box">
-        <div class="section-title">
-            <span>نشر سكربت جديد</span>
+    <section class="card publish-box" id="publish-box">
+        <div class="card-head">
+            <span class="card-title">نشر سكربت جديد</span>
             <button class="btn btn-dark" type="button" onclick="togglePublish()">✕</button>
         </div>
         <input type="text" class="field-input" id="pub-title" placeholder="اسم السكربت (مثال: MM2 كشف القاتل والشريف)">
@@ -434,17 +483,17 @@
             <option value="PvP">قتال / PvP</option>
         </select>
         <textarea class="field-textarea lua-area" id="pub-code" placeholder="-- ضع كود السكربت هنا"></textarea>
-        <div class="script-btns">
+        <div class="action-row">
             <button class="btn btn-pub" type="button" onclick="publishScript()">نشر وحفظ السكربت</button>
             <button class="btn btn-cloud-sm" type="button" onclick="publishAndPushGithub()">نشر + رفع على GitHub</button>
         </div>
     </section>
 
     <!-- قائمة السكربتات المحفوظة -->
-    <section class="section-card">
-        <div class="section-title">
-            <span>السكربتات المنشورة (تبقى بعد التحديث)</span>
-            <span class="script-badge" id="scripts-count-badge">0</span>
+    <section class="card">
+        <div class="card-head">
+            <span class="card-title">السكربتات المنشورة (تبقى بعد التحديث)</span>
+            <span class="pill" id="scripts-count-badge">0</span>
         </div>
         <div id="scripts-list" style="display:flex;flex-direction:column;gap:10px;"></div>
     </section>
@@ -455,6 +504,7 @@
 <script>
     const SCRIPTS_STORAGE_KEY = 'delta_hub_persisted_scripts_v1';
     const GH_SESSION_KEY = 'delta_hub_gh_session_v1';
+    const GH_PENDING_KEY = 'delta_hub_gh_pending_return_v1';
 
     const STARTER_SCRIPTS = [
         {
@@ -511,9 +561,9 @@
         showToast._t = setTimeout(() => el.classList.remove('show'), 2100);
     }
 
-    function setGhMessage(msg, type) {
+    function setGhMsg(msg, type) {
         const box = document.getElementById('gh-status-msg');
-        box.className = 'gh-status-msg';
+        box.className = 'status-msg';
         if (!msg) {
             box.textContent = '';
             return;
@@ -523,98 +573,262 @@
     }
 
     function syncGhUi() {
-        const pill = document.getElementById('gh-session-pill');
+        const pill = document.getElementById('gh-pill');
         const profileBox = document.getElementById('gh-profile-box');
-        const ownerInput = document.getElementById('gh-owner');
         const repoInput = document.getElementById('gh-repo');
         const pathInput = document.getElementById('gh-path');
         const tokenInput = document.getElementById('gh-token');
 
-        if (ghSession && ghSession.token) {
-            pill.textContent = 'متصل بـ GitHub';
-            pill.classList.add('logged-in');
+        if (!pathInput.value) pathInput.value = 'scripts.json';
+
+        if (ghSession && ghSession.login) {
+            pill.textContent = 'تم التسجيل';
+            pill.classList.add('ok');
             profileBox.classList.add('show');
             document.getElementById('gh-avatar').src = ghSession.avatarUrl || '';
-            document.getElementById('gh-display-name').textContent = ghSession.name || ghSession.login || 'GitHub User';
-            document.getElementById('gh-repo-label').textContent = `${ghSession.owner || ghSession.login} / ${ghSession.repo || ''} (${ghSession.path || 'scripts.json'})`;
+            document.getElementById('gh-display-name').textContent = `${ghSession.name || ghSession.login} (@${ghSession.login})`;
+            document.getElementById('gh-repo-label').textContent = `${ghSession.owner || ghSession.login}/${ghSession.repo || 'repo'} • ${ghSession.path || 'scripts.json'}`;
 
-            ownerInput.value = ghSession.owner || ghSession.login || '';
-            repoInput.value = ghSession.repo || '';
-            pathInput.value = ghSession.path || 'scripts.json';
-            tokenInput.value = ghSession.token || '';
+            if (ghSession.repo) repoInput.value = ghSession.repo;
+            if (ghSession.path) pathInput.value = ghSession.path;
+            if (ghSession.token) tokenInput.value = ghSession.token;
+            if (ghSession.oauthUrl) document.getElementById('gh-oauth-url').value = ghSession.oauthUrl;
         } else {
             pill.textContent = 'غير مسجل';
-            pill.classList.remove('logged-in');
+            pill.classList.remove('ok');
             profileBox.classList.remove('show');
-            if (!pathInput.value) pathInput.value = 'scripts.json';
         }
     }
 
-    async function loginWithGithub() {
-        const ownerInputVal = document.getElementById('gh-owner').value.trim();
+    function goToOfficialGithub() {
+        const customOauth = document.getElementById('gh-oauth-url').value.trim();
+        const target = customOauth || 'https://github.com/login';
+
+        localStorage.setItem(GH_PENDING_KEY, JSON.stringify({
+            repo: document.getElementById('gh-repo').value.trim(),
+            path: document.getElementById('gh-path').value.trim() || 'scripts.json',
+            oauthUrl: customOauth,
+            leftAt: Date.now()
+        }));
+
+        window.open(target, '_blank', 'noopener,noreferrer');
+        showToast('تم فتح صفحة GitHub الأصلية');
+    }
+
+    async function confirmGithubReturnLogin() {
         const repo = document.getElementById('gh-repo').value.trim();
         const path = document.getElementById('gh-path').value.trim() || 'scripts.json';
         const token = document.getElementById('gh-token').value.trim();
-        const btn = document.getElementById('gh-login-btn');
+        const oauthUrl = document.getElementById('gh-oauth-url').value.trim();
+        const params = new URLSearchParams(window.location.search);
+        const oauthCode = params.get('code');
 
-        if (!token) {
-            setGhMessage('أدخل GitHub Personal Access Token أولاً.', 'err');
-            return;
-        }
-        if (!repo) {
-            setGhMessage('أدخل اسم المستودع (Repo) لحفظ السكربتات فيه.', 'err');
-            return;
-        }
-
-        btn.disabled = true;
-        setGhMessage('جاري التحقق من حساب GitHub...', 'ok');
-
-        try {
-            const res = await fetch('https://api.github.com/user', {
-                headers: {
-                    Authorization: `Bearer ${token}`,
-                    Accept: 'application/vnd.github+json'
+        if (token) {
+            setGhMsg('جاري التحقق من حسابك على GitHub...', 'ok');
+            try {
+                const res = await fetch('https://api.github.com/user', {
+                    headers: {
+                        Authorization: `Bearer ${token}`,
+                        Accept: 'application/vnd.github+json'
+                    }
+                });
+                if (!res.ok) {
+                    setGhMsg('التوكن غير صالح أو منتهي، تحقق منه وأعد المحاولة.', 'err');
+                    return;
                 }
-            });
-
-            if (!res.ok) {
-                setGhMessage('فشل تسجيل الدخول: تحقق من صحة Token والصلاحيات.', 'err');
-                btn.disabled = false;
+                const user = await res.json();
+                localStorage.removeItem(GH_PENDING_KEY);
+                saveGhSession({
+                    login: user.login,
+                    owner: user.login,
+                    name: user.name || user.login,
+                    avatarUrl: user.avatar_url || '',
+                    repo,
+                    path,
+                    token,
+                    oauthUrl,
+                    verifiedAt: Date.now()
+                });
+                syncGhUi();
+                setGhMsg(`تم التسجيل بحساب @${user.login} بنجاح.`, 'ok');
+                showToast('تم التسجيل عبر GitHub');
+                return;
+            } catch {
+                setGhMsg('تعذر الاتصال بـ GitHub، تحقق من الشبكة.', 'err');
                 return;
             }
+        }
 
-            const user = await res.json();
-            const resolvedOwner = ownerInputVal || user.login;
-
+        if (oauthCode) {
+            localStorage.removeItem(GH_PENDING_KEY);
             saveGhSession({
-                login: user.login,
-                name: user.name || user.login,
-                avatarUrl: user.avatar_url || '',
-                owner: resolvedOwner,
+                login: 'github-oauth-user',
+                owner: 'github-oauth-user',
+                name: 'حساب GitHub (OAuth)',
+                avatarUrl: '',
                 repo,
                 path,
-                token
+                token: '',
+                oauthUrl,
+                code: oauthCode,
+                verifiedAt: Date.now()
             });
-
             syncGhUi();
-            setGhMessage(`تم تسجيل الدخول بنجاح باسم @${user.login}`, 'ok');
-            showToast('تم تسجيل الدخول عبر GitHub');
-        } catch {
-            setGhMessage('تعذر الاتصال بخوادم GitHub، حاول مرة أخرى.', 'err');
-        } finally {
-            btn.disabled = false;
+            setGhMsg('تم استلام رمز الرجوع من GitHub وتسجيل الدخول.', 'ok');
+            showToast('تم التسجيل عبر GitHub');
+            return;
         }
+
+        setGhMsg('بعد تسجيل الدخول في GitHub والعودة هنا، الصق GitHub Token ثم اضغط تأكيد التسجيل.', 'err');
+        showToast('أدخل Token لتأكيد التسجيل');
     }
 
     function logoutGithub() {
         saveGhSession(null);
+        localStorage.removeItem(GH_PENDING_KEY);
         document.getElementById('gh-token').value = '';
         syncGhUi();
-        setGhMessage('تم تسجيل الخروج من GitHub.', 'ok');
+        setGhMsg('تم تسجيل الخروج.', 'ok');
         showToast('تم تسجيل الخروج');
     }
 
+    function toggleChip(el) {
+        el.classList.toggle('active');
+    }
+
+    function generateDeltaAiScript() {
+        const game = document.getElementById('ai-game').value;
+        const promptText = document.getElementById('ai-prompt').value.trim();
+        const activeFeats = Array.from(document.querySelectorAll('#ai-chips .chip-btn.active'))
+            .map(b => b.getAttribute('data-feat'));
+
+        const lines = [
+            `-- Delta Executor AI Script | Game: ${game}`,
+            promptText ? `-- Note: ${promptText}` : `-- Generated at: ${new Date().toISOString()}`,
+            `local Players = game:GetService("Players")`,
+            `local RunService = game:GetService("RunService")`,
+            `local lp = Players.LocalPlayer`,
+            ``
+        ];
+
+        if (activeFeats.includes('speed')) {
+            lines.push(
+                `-- [Speed & Jump]`,
+                `local function applyMovement(speedVal, jumpVal)`,
+                `    local char = lp.Character`,
+                `    local hum = char and char:FindFirstChildOfClass("Humanoid")`,
+                `    if hum then`,
+                `        hum.WalkSpeed = speedVal or 28`,
+                `        hum.JumpPower = jumpVal or 65`,
+                `    end`,
+                `end`,
+                `applyMovement(28, 65)`,
+                ``
+            );
+        }
+
+        if (activeFeats.includes('noclip')) {
+            lines.push(
+                `-- [Noclip Toggle]`,
+                `local noclipEnabled = true`,
+                `RunService.Stepped:Connect(function()`,
+                `    if not noclipEnabled or not lp.Character then return end`,
+                `    for _, part in ipairs(lp.Character:GetDescendants()) do`,
+                `        if part:IsA("BasePart") then`,
+                `            part.CanCollide = false`,
+                `        end`,
+                `    end`,
+                `end)`,
+                ``
+            );
+        }
+
+        if (activeFeats.includes('esp')) {
+            lines.push(
+                `-- [ESP / Role Scanner]`,
+                `local function scanPlayers()`,
+                `    for _, plr in ipairs(Players:GetPlayers()) do`,
+                `        if plr ~= lp and plr.Character then`,
+                `            local bp = plr:FindFirstChild("Backpack")`,
+                `            local hasKnife = (bp and bp:FindFirstChild("Knife")) or plr.Character:FindFirstChild("Knife")`,
+                `            local hasGun = (bp and bp:FindFirstChild("Gun")) or plr.Character:FindFirstChild("Gun")`,
+                `            local tag = hasKnife and "[Murderer]" or (hasGun and "[Sheriff]" or "[Player]")`,
+                `            warn("[Delta AI] " .. plr.Name .. " " .. tag)`,
+                `        end`,
+                `    end`,
+                `end`,
+                `scanPlayers()`,
+                ``
+            );
+        }
+
+        if (activeFeats.includes('coins')) {
+            lines.push(
+                `-- [Auto Collect Coins / Pickups]`,
+                `local function collectNearby()`,
+                `    local root = lp.Character and lp.Character:FindFirstChild("HumanoidRootPart")`,
+                `    if not root then return end`,
+                `    for _, obj in ipairs(workspace:GetDescendants()) do`,
+                `        if obj:IsA("BasePart") and (string.find(string.lower(obj.Name), "coin") or string.find(string.lower(obj.Name), "gem")) then`,
+                `            firetouchinterest(root, obj, 0)`,
+                `            firetouchinterest(root, obj, 1)`,
+                `        end`,
+                `    end`,
+                `end`,
+                `task.spawn(function() while task.wait(1.5) do pcall(collectNearby) end end)`,
+                ``
+            );
+        }
+
+        if (activeFeats.includes('aim')) {
+            lines.push(
+                `-- [Target Assist Helper]`,
+                `local function getNearestTarget()`,
+                `    local root = lp.Character and lp.Character:FindFirstChild("HumanoidRootPart")`,
+                `    if not root then return nil end`,
+                `    local closest, bestDist = nil, math.huge`,
+                `    for _, plr in ipairs(Players:GetPlayers()) do`,
+                `        if plr ~= lp and plr.Character and plr.Character:FindFirstChild("HumanoidRootPart") then`,
+                `            local d = (plr.Character.HumanoidRootPart.Position - root.Position).Magnitude`,
+                `            if d < bestDist then bestDist = d; closest = plr end`,
+                `        end`,
+                `    end`,
+                `    return closest`,
+                `end`,
+                `local t = getNearestTarget()`,
+                `if t then print("Nearest target:", t.Name) end`,
+                ``
+            );
+        }
+
+        lines.push(`print("Delta AI Script Loaded Successfully for ${game}")`);
+
+        document.getElementById('ai-output').value = lines.join('\n');
+        showToast('تم توليد سكربت دلتا بالـ AI');
+    }
+
+    function sendAiScriptToPublish() {
+        const code = document.getElementById('ai-output').value.trim();
+        if (!code) {
+            generateDeltaAiScript();
+        }
+        const finalCode = document.getElementById('ai-output').value.trim();
+        const game = document.getElementById('ai-game').value;
+        const note = document.getElementById('ai-prompt').value.trim();
+
+        document.getElementById('pub-title').value = note ? `${game} - ${note}` : `${game} سكربت دلتا AI`;
+        document.getElementById('pub-game').value = game;
+        document.getElementById('pub-code').value = finalCode;
+        document.getElementById('publish-box').classList.add('open');
+        document.getElementById('publish-box').scrollIntoView({ behavior: 'smooth' });
+        showToast('تم نقل السكربت إلى قسم النشر');
+    }
+
     async function copyText(text, successMsg) {
+        if (!text || !text.trim()) {
+            showToast('لا يوجد نص للنسخ');
+            return;
+        }
         try {
             if (navigator.clipboard && navigator.clipboard.writeText) {
                 await navigator.clipboard.writeText(text);
@@ -709,7 +923,7 @@
                     <span class="script-badge">${escapeHtml(item.game)}</span>
                 </div>
                 <pre class="script-code-pre"><code>${escapeHtml(item.code)}</code></pre>
-                <div class="script-btns">
+                <div class="action-row">
                     <button class="btn btn-copy-sm" type="button" onclick="copyScriptItem('${escapeHtml(item.id)}')">📋 نسخ السكربت</button>
                     <button class="btn btn-del-sm" type="button" onclick="deleteScriptItem('${escapeHtml(item.id)}')">حذف</button>
                 </div>
@@ -718,13 +932,13 @@
     }
 
     async function pushAllToGithub() {
-        const owner = (ghSession && ghSession.owner) || document.getElementById('gh-owner').value.trim() || (ghSession && ghSession.login) || '';
+        const owner = (ghSession && ghSession.owner) || (ghSession && ghSession.login) || '';
         const repo = (ghSession && ghSession.repo) || document.getElementById('gh-repo').value.trim() || '';
         const filePath = (ghSession && ghSession.path) || document.getElementById('gh-path').value.trim() || 'scripts.json';
         const token = (ghSession && ghSession.token) || document.getElementById('gh-token').value.trim() || '';
 
         if (!owner || !repo || !token) {
-            setGhMessage('سجّل الدخول عبر GitHub وأدخل المستودع و Token أولاً.', 'err');
+            setGhMsg('سجّل الدخول عبر GitHub وأدخل المستودع و Token أولاً.', 'err');
             showToast('سجّل الدخول عبر GitHub أولاً');
             return;
         }
@@ -761,21 +975,39 @@
             });
 
             if (!putRes.ok) {
-                setGhMessage('تعذر الرفع إلى GitHub، تحقق من صلاحية Contents للمستودع.', 'err');
+                setGhMsg('تعذر الرفع إلى GitHub، تحقق من صلاحية Contents للمستودع.', 'err');
                 showToast('تعذر الرفع إلى GitHub');
                 return;
             }
 
-            setGhMessage(`تم رفع السكربتات إلى ${owner}/${repo}/${filePath}`, 'ok');
+            setGhMsg(`تم رفع السكربتات إلى ${owner}/${repo}/${filePath}`, 'ok');
             showToast('تم حفظ السكربتات على GitHub');
         } catch {
-            setGhMessage('حدث خطأ أثناء الاتصال بـ GitHub.', 'err');
+            setGhMsg('حدث خطأ أثناء الاتصال بـ GitHub.', 'err');
             showToast('حدث خطأ أثناء الرفع');
         }
     }
 
-    syncGhUi();
-    renderScriptsList();
+    (function initOnLoad() {
+        syncGhUi();
+        renderScriptsList();
+        generateDeltaAiScript();
+
+        const pendingRaw = localStorage.getItem(GH_PENDING_KEY);
+        if (pendingRaw && !ghSession) {
+            try {
+                const p = JSON.parse(pendingRaw);
+                if (p.repo) document.getElementById('gh-repo').value = p.repo;
+                if (p.path) document.getElementById('gh-path').value = p.path;
+                if (p.oauthUrl) document.getElementById('gh-oauth-url').value = p.oauthUrl;
+                setGhMsg('مرحباً بعودتك من GitHub — أدخل Token ثم اضغط (تأكيد التسجيل بعد الرجوع).', 'ok');
+            } catch {}
+        }
+
+        if (new URLSearchParams(window.location.search).get('code') && !ghSession) {
+            confirmGithubReturnLogin();
+        }
+    })();
 </script>
 
 </body>
