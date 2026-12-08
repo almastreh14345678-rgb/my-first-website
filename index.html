@@ -4,8 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <meta name="theme-color" content="#0b0d14">
-    <title>Gemini Delta Studio | التقاط تلقائي لميزة الاختفاء والأكواد</title>
-    <meta name="description" content="التقاط تلقائي لمميزات الاختفاء والأكواد من السكربتات المرسلة ودمجها.">
+    <title>AI Website Builder | صانع المواقع الذكي</title>
+    <meta name="description" content="أنشئ موقعك بالذكاء الاصطناعي وادخله لمعاينته وفحصه قبل النشر.">
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
     <style>
         :root {
@@ -14,7 +14,7 @@
             --bg-surface: #1a1f2e;
             --bg-input: #141824;
             --border-subtle: rgba(255, 255, 255, 0.08);
-            --border-glow: rgba(138, 180, 248, 0.28);
+            --border-glow: rgba(138, 180, 248, 0.3);
             --text-primary: #e8eaed;
             --text-secondary: #9aa0a6;
             --gem-blue: #8ab4f8;
@@ -41,8 +41,8 @@
             flex-direction: column;
         }
 
-        .gemini-shell {
-            max-width: 840px;
+        .studio-shell {
+            max-width: 880px;
             width: 100%;
             margin: 0 auto;
             height: 100dvh;
@@ -60,7 +60,7 @@
             gap: 8px;
             padding: 9px 13px;
             border-radius: 16px;
-            background: rgba(19, 23, 34, 0.88);
+            background: rgba(19, 23, 34, 0.9);
             border: 1px solid var(--border-subtle);
             flex-shrink: 0;
         }
@@ -72,13 +72,13 @@
         }
 
         .gem-spark {
-            width: 32px;
-            height: 32px;
+            width: 34px;
+            height: 34px;
             border-radius: 11px;
             background: linear-gradient(135deg, #4285f4, #9b72cb, #d96570);
             display: grid;
             place-items: center;
-            font-size: 1rem;
+            font-size: 1.05rem;
             font-weight: 900;
             color: #fff;
         }
@@ -100,6 +100,7 @@
         .nav-actions {
             display: flex;
             gap: 6px;
+            flex-wrap: wrap;
         }
 
         .ghost-btn {
@@ -113,43 +114,43 @@
             cursor: pointer;
         }
 
-        .active-state-bar {
+        .enter-site-btn {
+            border: none;
+            background: linear-gradient(135deg, #81c995, #4fd1c5);
+            color: #07130d;
+            border-radius: 11px;
+            padding: 6px 13px;
+            font-size: 0.76rem;
+            font-weight: 900;
+            cursor: pointer;
+            box-shadow: 0 4px 14px rgba(129, 201, 149, 0.25);
+        }
+
+        .site-status-bar {
             display: none;
             align-items: center;
             justify-content: space-between;
             gap: 8px;
             flex-wrap: wrap;
-            padding: 7px 12px;
+            padding: 8px 12px;
             border-radius: 13px;
             background: rgba(138, 180, 248, 0.08);
             border: 1px solid rgba(138, 180, 248, 0.22);
-            font-size: 0.74rem;
+            font-size: 0.75rem;
             flex-shrink: 0;
         }
 
-        .active-state-bar.show {
+        .site-status-bar.show {
             display: flex;
         }
 
-        .state-label {
-            color: var(--gem-blue);
-            font-weight: 800;
-        }
-
-        .state-mods {
+        .status-info {
             color: var(--text-primary);
             font-weight: 700;
         }
 
-        .new-script-chip {
-            border: 1px solid rgba(197, 138, 249, 0.4);
-            background: rgba(197, 138, 249, 0.14);
-            color: #e9d5ff;
-            border-radius: 999px;
-            padding: 3px 10px;
-            font-size: 0.71rem;
-            font-weight: 800;
-            cursor: pointer;
+        .status-info strong {
+            color: var(--gem-blue);
         }
 
         .chat-feed {
@@ -165,7 +166,7 @@
         .turn {
             display: flex;
             flex-direction: column;
-            gap: 6px;
+            gap: 8px;
             animation: gemFade 0.2s ease;
         }
 
@@ -176,7 +177,7 @@
 
         .turn.user {
             align-self: flex-start;
-            max-width: 92%;
+            max-width: 90%;
             background: var(--bg-surface);
             border: 1px solid rgba(197, 138, 249, 0.25);
             border-radius: 18px 18px 6px 18px;
@@ -185,17 +186,10 @@
 
         .turn.ai {
             align-self: stretch;
-            background: rgba(19, 23, 34, 0.92);
+            background: rgba(19, 23, 34, 0.94);
             border: 1px solid var(--border-subtle);
             border-radius: 18px;
             padding: 12px 14px;
-        }
-
-        .turn-header {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 8px;
         }
 
         .turn-role {
@@ -213,93 +207,94 @@
             -webkit-text-fill-color: transparent;
         }
 
-        .expand-mini-btn {
-            border: 1px solid rgba(255, 255, 255, 0.12);
-            background: rgba(255, 255, 255, 0.05);
+        .turn-text {
+            font-size: 0.85rem;
+            line-height: 1.65;
+            color: var(--text-primary);
+            white-space: pre-wrap;
+        }
+
+        .site-card-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            padding-top: 4px;
+        }
+
+        .btn-launch {
+            border: none;
+            border-radius: 12px;
+            padding: 9px 16px;
+            background: linear-gradient(135deg, #81c995, #38bdf8);
+            color: #06131a;
+            font-size: 0.82rem;
+            font-weight: 900;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .btn-secondary {
+            border: 1px solid rgba(138, 180, 248, 0.28);
+            background: rgba(138, 180, 248, 0.1);
             color: var(--gem-blue);
-            border-radius: 8px;
-            padding: 2px 8px;
-            font-size: 0.7rem;
+            border-radius: 12px;
+            padding: 8px 13px;
+            font-size: 0.76rem;
             font-weight: 800;
             cursor: pointer;
         }
 
-        .turn-text {
-            font-size: 0.85rem;
-            line-height: 1.6;
-            color: var(--text-primary);
-            white-space: pre-wrap;
-            max-height: 110px;
-            overflow-y: auto;
-            padding-left: 4px;
-        }
-
-        .turn-text.expanded {
-            max-height: 400px;
-        }
-
-        .lua-box {
-            margin-top: 4px;
-            border-radius: 14px;
+        .code-drawer {
+            display: none;
+            margin-top: 6px;
+            border-radius: 13px;
             background: #090b12;
             border: 1px solid rgba(138, 180, 248, 0.22);
             overflow: hidden;
         }
 
-        .lua-topbar {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 6px;
-            padding: 7px 10px;
-            background: rgba(255, 255, 255, 0.03);
-            border-bottom: 1px solid var(--border-subtle);
-            flex-wrap: wrap;
+        .code-drawer.open {
+            display: block;
         }
 
-        .lua-badge {
-            font-size: 0.7rem;
-            font-weight: 800;
-            color: #8ab4f8;
-            direction: ltr;
-        }
-
-        .lua-actions {
-            display: flex;
-            gap: 5px;
-        }
-
-        .lua-btn {
-            border: 1px solid rgba(138, 180, 248, 0.25);
-            background: rgba(138, 180, 248, 0.1);
-            color: var(--gem-blue);
-            border-radius: 8px;
-            padding: 3px 8px;
-            font-size: 0.7rem;
-            font-weight: 800;
-            cursor: pointer;
-        }
-
-        .lua-btn.save {
-            border-color: rgba(129, 201, 149, 0.3);
-            background: rgba(129, 201, 149, 0.12);
-            color: var(--gem-green);
-        }
-
-        .lua-pre {
+        .code-pre {
             padding: 10px;
             overflow: auto;
             direction: ltr;
             text-align: left;
             font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-            font-size: 0.75rem;
+            font-size: 0.73rem;
             line-height: 1.45;
             color: #e8eaed;
-            max-height: 130px;
+            max-height: 220px;
         }
 
-        .lua-pre.expanded {
-            max-height: 380px;
+        .quick-ideas {
+            display: flex;
+            gap: 6px;
+            overflow-x: auto;
+            padding-bottom: 2px;
+            flex-shrink: 0;
+        }
+
+        .idea-chip {
+            white-space: nowrap;
+            border: 1px solid var(--border-subtle);
+            background: rgba(255, 255, 255, 0.04);
+            color: var(--text-secondary);
+            border-radius: 999px;
+            padding: 5px 11px;
+            font-size: 0.73rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .idea-chip:hover {
+            color: var(--text-primary);
+            border-color: var(--border-glow);
         }
 
         .prompt-dock {
@@ -309,14 +304,14 @@
             padding: 8px 10px;
             display: flex;
             align-items: flex-end;
-            gap: 7px;
+            gap: 8px;
             flex-shrink: 0;
         }
 
         .gem-textarea {
             flex: 1;
             min-height: 40px;
-            max-height: 90px;
+            max-height: 92px;
             overflow-y: auto;
             background: transparent;
             border: none;
@@ -330,7 +325,7 @@
 
         .gem-send-btn {
             height: 40px;
-            padding: 0 15px;
+            padding: 0 16px;
             flex-shrink: 0;
             border: none;
             border-radius: 999px;
@@ -339,6 +334,106 @@
             color: #0b0d14;
             cursor: pointer;
             background: linear-gradient(135deg, #8ab4f8, #c58af9);
+        }
+
+        /* نافذة المعاينة الكاملة قبل النشر */
+        .preview-overlay {
+            position: fixed;
+            inset: 0;
+            background: #06080d;
+            z-index: 200;
+            display: none;
+            flex-direction: column;
+        }
+
+        .preview-overlay.open {
+            display: flex;
+        }
+
+        .preview-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            flex-wrap: wrap;
+            padding: 9px 14px;
+            background: #111623;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .preview-title {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.82rem;
+            font-weight: 900;
+            color: var(--gem-green);
+        }
+
+        .preview-controls {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .device-btn {
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-primary);
+            border-radius: 9px;
+            padding: 5px 10px;
+            font-size: 0.74rem;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        .device-btn.active {
+            border-color: var(--gem-blue);
+            color: var(--gem-blue);
+            background: rgba(138, 180, 248, 0.14);
+        }
+
+        .close-preview-btn {
+            border: none;
+            background: #ef4444;
+            color: #fff;
+            border-radius: 9px;
+            padding: 6px 12px;
+            font-size: 0.75rem;
+            font-weight: 900;
+            cursor: pointer;
+        }
+
+        .preview-stage {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #090c13;
+            padding: 0;
+            overflow: hidden;
+        }
+
+        .preview-stage.mobile-mode {
+            padding: 14px;
+        }
+
+        .preview-frame {
+            width: 100%;
+            height: 100%;
+            border: none;
+            background: #0b0d14;
+            transition: width 0.25s ease, height 0.25s ease, border-radius 0.25s ease;
+        }
+
+        .preview-stage.mobile-mode .preview-frame {
+            width: 390px;
+            max-width: 100%;
+            height: 100%;
+            border-radius: 24px;
+            border: 2px solid rgba(138, 180, 248, 0.35);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
         }
 
         .toast {
@@ -356,7 +451,7 @@
             opacity: 0;
             pointer-events: none;
             transition: opacity 0.2s, transform 0.2s;
-            z-index: 99;
+            z-index: 300;
         }
 
         .toast.show {
@@ -367,113 +462,132 @@
 </head>
 <body>
 
-<div class="gemini-shell">
+<div class="studio-shell">
     <header class="top-nav">
         <div class="brand-group">
             <div class="gem-spark">✦</div>
             <div>
-                <div class="brand-name">Gemini Delta Studio</div>
-                <div class="brand-tag">التقاط تلقائي لميزة الاختفاء والأكواد من السكربت</div>
+                <div class="brand-name">AI صانع المواقع</div>
+                <div class="brand-tag">ابنِ موقعك وعدّله وادخله لفحصه قبل النشر</div>
             </div>
         </div>
         <div class="nav-actions">
-            <button class="ghost-btn" type="button" onclick="scrollChatBottom()">↓ آخر رد</button>
-            <button class="ghost-btn" type="button" onclick="resetAll()">↺ جديد</button>
+            <button class="enter-site-btn" id="top-enter-btn" style="display:none;" type="button" onclick="enterSitePreview()">🚀 دخول الموقع</button>
+            <button class="ghost-btn" type="button" onclick="resetBuilder()">↺ موقع جديد</button>
         </div>
     </header>
 
-    <div class="active-state-bar" id="active-state-bar">
-        <div>
-            <span class="state-label">السكربت المدمج:</span>
-            <span class="state-mods" id="state-mods-text"></span>
-        </div>
-        <button class="new-script-chip" type="button" onclick="startFreshScript()">+ سكربت جديد</button>
+    <div class="site-status-bar" id="site-status-bar">
+        <div class="status-info" id="site-status-text"></div>
+        <button class="enter-site-btn" type="button" onclick="enterSitePreview()">🚀 دخول الموقع</button>
     </div>
 
     <main class="chat-feed" id="chat-feed"></main>
+
+    <div class="quick-ideas">
+        <button class="idea-chip" type="button" onclick="fillPrompt('سوي موقع لسكربتاتي في روبلوكس مع زر نسخ السكربت')">🎮 موقع سكربتات</button>
+        <button class="idea-chip" type="button" onclick="fillPrompt('سوي موقع شخصي احترافي يعرض حساباتي ومشاريعي')">👤 موقع شخصي</button>
+        <button class="idea-chip" type="button" onclick="fillPrompt('أضف قسم المميزات والأسئلة الشائعة في الموقع')">➕ إضافة قسم</button>
+        <button class="idea-chip" type="button" onclick="fillPrompt('غيّر ألوان الموقع إلى الأزرق السماوي والبنفسجي')">🎨 تغيير الألوان</button>
+        <button class="idea-chip" type="button" onclick="fillPrompt('أضف زر تواصل تيك توك وواتساب في الموقع')">📱 أزرار تواصل</button>
+    </div>
 
     <div class="prompt-dock">
         <textarea
             class="gem-textarea"
             id="prompt-box"
             rows="1"
-            placeholder="الصق السكربت مباشرة وسيلتقط ميزة الاختفاء ويدمجها تلقائياً..."
+            placeholder="اكتب فكرة الموقع أو أي تعديل تريده (مثلاً: سوي موقع لسكربتاتي وأضف زر نسخ)..."
             oninput="resizeBox(this)"
             onkeydown="onPromptKey(event)"
         ></textarea>
-        <button class="gem-send-btn" id="send-btn" type="button" onclick="handleSubmit()">إرسال ✦</button>
+        <button class="gem-send-btn" type="button" onclick="handleUserRequest()">إنشاء ✦</button>
+    </div>
+</div>
+
+<!-- شاشة دخول الموقع للمعاينة والفحص قبل النشر -->
+<div class="preview-overlay" id="preview-overlay">
+    <div class="preview-bar">
+        <div class="preview-title">
+            <span>🟢 معاينة الموقع الحية (قبل النشر)</span>
+        </div>
+        <div class="preview-controls">
+            <button class="device-btn active" id="btn-desktop" type="button" onclick="setPreviewDevice('desktop')">💻 شاشة كاملة</button>
+            <button class="device-btn" id="btn-mobile" type="button" onclick="setPreviewDevice('mobile')">📱 وضع الجوال</button>
+            <button class="device-btn" type="button" onclick="downloadGeneratedSite()">⬇ تحميل للنشر</button>
+            <button class="close-preview-btn" type="button" onclick="closeSitePreview()">✕ رجوع للتعديل</button>
+        </div>
+    </div>
+    <div class="preview-stage" id="preview-stage">
+        <iframe class="preview-frame" id="preview-frame" title="معاينة الموقع"></iframe>
     </div>
 </div>
 
 <div class="toast" id="toast"></div>
 
 <script>
-    const STORAGE_CHAT = 'gem_delta_chat_v16';
-    const STORAGE_STATE = 'gem_delta_script_state_v16';
+    const STORAGE_KEY = 'ai_site_builder_v1';
 
-    const DEFAULT_STATE = {
-        active: false,
-        hubTitle: 'SENA MM2',
-        uiAccentRGB: [138, 180, 248],
-        uiBgRGB: [22, 23, 27],
-        uiSize: [580, 320],
-        invisibility: false,
-        importedRawScripts: []
+    const DEFAULT_SITE = {
+        created: false,
+        title: 'موقعي الجديد',
+        subtitle: 'منصة حديثة مصممة خصيصاً لعرض خدماتك ومشاريعك بأسلوب احترافي وسريع.',
+        badge: 'الإصدار الرسمي 2026',
+        accent: '#8ab4f8',
+        accent2: '#c58af9',
+        bg: '#0b0d14',
+        cardBg: '#141926',
+        primaryBtnText: 'ابدأ الآن',
+        primaryBtnAction: 'alert("أهلاً بك في الموقع!")',
+        scriptBox: '',
+        features: [
+            { icon: '⚡', title: 'سرعة وأداء عالي', desc: 'تصميم خفيف ومتجاوب يعمل بسلاسة على الجوال والكمبيوتر.' },
+            { icon: '🛡️', title: 'حماية واستقرار', desc: 'هيكل برمجي نظيف وجاهز للنشر المباشر بدون تعقيد.' },
+            { icon: '✨', title: 'واجهة عصرية', desc: 'تناسق ألوان مريح للعين مع أزرار تفاعلية واضحة.' }
+        ],
+        socials: [],
+        faq: [],
+        contactForm: false,
+        footerText: 'جميع الحقوق محفوظة © 2026'
     };
 
-    let scriptState = loadScriptState();
-    let chatHistory = loadChatHistory();
+    let state = loadState();
 
-    function loadScriptState() {
+    function loadState() {
         try {
-            const raw = localStorage.getItem(STORAGE_STATE);
-            if (raw) return { ...DEFAULT_STATE, ...JSON.parse(raw) };
-        } catch {}
-        return { ...DEFAULT_STATE, importedRawScripts: [] };
-    }
-
-    function saveScriptState() {
-        try {
-            localStorage.setItem(STORAGE_STATE, JSON.stringify(scriptState));
-        } catch {}
-        renderStateBar();
-    }
-
-    function loadChatHistory() {
-        try {
-            const raw = localStorage.getItem(STORAGE_CHAT);
+            const raw = localStorage.getItem(STORAGE_KEY);
             if (raw) {
-                const arr = JSON.parse(raw);
-                if (Array.isArray(arr) && arr.length) return arr;
+                const parsed = JSON.parse(raw);
+                return {
+                    site: { ...DEFAULT_SITE, ...(parsed.site || {}) },
+                    messages: Array.isArray(parsed.messages) && parsed.messages.length ? parsed.messages : getWelcomeMessages()
+                };
             }
         } catch {}
+        return {
+            site: { ...DEFAULT_SITE },
+            messages: getWelcomeMessages()
+        };
+    }
+
+    function getWelcomeMessages() {
         return [
             {
                 role: 'ai',
-                text: 'أهلاً بك ✦\nأرسل السكربت فقط بدون الحاجة لكتابة طلب السحب؛ يلتقط الموقع الكود تلقائياً ويضيف ميزة الاختفاء (مطفأة OFF عند الفتح).',
-                code: null
+                text: 'أهلاً بك في صانع المواقع بالذكاء الاصطناعي ✦\nاكتب لي نوع الموقع الذي تريده أو أي ميزة تريد إضافتها، وسأبنيه لك فوراً ويظهر لك زر «دخول الموقع» لتفحصه وتجربه قبل النشر.',
+                hasSite: false
             }
         ];
     }
 
-    function saveChatHistory() {
+    function saveState() {
         try {
-            localStorage.setItem(STORAGE_CHAT, JSON.stringify(chatHistory.slice(-20)));
+            localStorage.setItem(STORAGE_KEY, JSON.stringify({
+                site: state.site,
+                messages: state.messages.slice(-25)
+            }));
         } catch {}
-    }
-
-    function renderStateBar() {
-        const bar = document.getElementById('active-state-bar');
-        const modsEl = document.getElementById('state-mods-text');
-        if (!scriptState.active) {
-            bar.classList.remove('show');
-            return;
-        }
-        const items = [`الوجه: ${scriptState.hubTitle}`];
-        if (scriptState.invisibility) items.push('ميزة الاختفاء ملتقطة (OFF)');
-        if (scriptState.importedRawScripts.length) items.push(`أكواد (${scriptState.importedRawScripts.length})`);
-        modsEl.textContent = items.join(' • ');
-        bar.classList.add('show');
+        updateTopBars();
     }
 
     function showToast(msg) {
@@ -481,292 +595,423 @@
         t.textContent = msg;
         t.classList.add('show');
         clearTimeout(showToast._timer);
-        showToast._timer = setTimeout(() => t.classList.remove('show'), 2000);
+        showToast._timer = setTimeout(() => t.classList.remove('show'), 2200);
     }
 
     function resizeBox(el) {
         el.style.height = '40px';
-        el.style.height = Math.min(el.scrollHeight, 90) + 'px';
+        el.style.height = Math.min(el.scrollHeight, 92) + 'px';
     }
 
-    function scrollChatBottom() {
-        const feed = document.getElementById('chat-feed');
-        feed.scrollTop = feed.scrollHeight;
+    function fillPrompt(text) {
+        const box = document.getElementById('prompt-box');
+        box.value = text;
+        resizeBox(box);
+        box.focus();
     }
 
     function onPromptKey(e) {
         if (e.key === 'Enter' && !e.shiftKey) {
             e.preventDefault();
-            handleSubmit();
+            handleUserRequest();
         }
     }
 
-    function startFreshScript() {
-        scriptState = { ...DEFAULT_STATE, active: true, importedRawScripts: [] };
-        saveScriptState();
-        showToast('تم بدء سكربت جديد');
-    }
+    function updateTopBars() {
+        const topBtn = document.getElementById('top-enter-btn');
+        const bar = document.getElementById('site-status-bar');
+        const txt = document.getElementById('site-status-text');
 
-    function resetAll() {
-        scriptState = { ...DEFAULT_STATE, importedRawScripts: [] };
-        saveScriptState();
-        chatHistory = [
-            {
-                role: 'ai',
-                text: 'تمت إعادة التعيين ✦ الصق السكربت مباشرة.',
-                code: null
-            }
-        ];
-        saveChatHistory();
-        renderFeed();
-        showToast('تمت إعادة التعيين');
+        if (state.site.created) {
+            topBtn.style.display = 'inline-block';
+            bar.classList.add('show');
+            txt.innerHTML = `الموقع الجاهز للفحص: <strong>${escapeHtml(state.site.title)}</strong> (${state.site.features.length} أقسام)`;
+        } else {
+            topBtn.style.display = 'none';
+            bar.classList.remove('show');
+        }
     }
 
     function escapeHtml(s) {
-        return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        return String(s || '')
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;');
     }
 
-    function toggleExpand(id, btn) {
-        const el = document.getElementById(id);
-        if (!el) return;
-        const exp = el.classList.toggle('expanded');
-        btn.textContent = exp ? 'تصغير' : 'توسيع';
+    function applyPromptToSite(prompt) {
+        const p = prompt.trim();
+        const low = p.toLowerCase();
+        const s = state.site;
+        const changes = [];
+
+        const isNewStart = !s.created || /(موقع جديد|ابدأ من جديد|من الصفر|امسح الموقع)/.test(low);
+        if (isNewStart) {
+            Object.assign(s, JSON.parse(JSON.stringify(DEFAULT_SITE)));
+            s.created = true;
+            changes.push('إنشاء هيكل الموقع الأساسي');
+        } else {
+            s.created = true;
+        }
+
+        // استخراج اسم/عنوان مخصص إذا ذكره المستخدم
+        const nameMatch = p.match(/(?:اسمه|بعنوان|عنوانه|اسم الموقع)\s+["«]?([^"»\n،.]{2,35})["»]?/);
+        if (nameMatch) {
+            s.title = nameMatch[1].trim();
+            changes.push(`تعيين عنوان الموقع إلى «${s.title}»`);
+        } else if (isNewStart) {
+            if (/سكربت|روبلوكس|delta|دلتا|mm2|هاك/.test(low)) {
+                s.title = 'مركز سكربتات ماهر';
+                s.subtitle = 'أقوى السكربتات المحدثة لروبلوكس ودلتا مع نسخ فوري بضغطة زر.';
+                s.badge = 'سكربتات محدثة 2026';
+                s.primaryBtnText = 'نسخ السكربت الرئيسي';
+                s.scriptBox = 'loadstring(game:HttpGet("https://raw.githubusercontent.com/almastreh14345678-rgb/Vsv/refs/heads/main/Dhh"))()';
+                s.features = [
+                    { icon: '⚡', title: 'تشغيل فوري على دلتا', desc: 'متوافق بالكامل مع منفذ Delta بدون تقطيع.' },
+                    { icon: '📋', title: 'نسخ بضغطة واحدة', desc: 'انسخ كود Loadstring مباشرة من الموقع.' },
+                    { icon: '🔄', title: 'تحديثات مستمرة', desc: 'تحديث تلقائي للسكربتات والمميزات الجديدة.' }
+                ];
+                changes.push('تجهيز قالب موقع سكربتات روبلوكس مع صندوق نسخ السكربت');
+            } else if (/متجر|بيع|منتج|shop|store/.test(low)) {
+                s.title = 'المتجر الرقمي';
+                s.subtitle = 'تصفح أحدث المنتجات والباقات الرقمية واطلبها مباشرة.';
+                s.badge = 'عروض حصرية';
+                s.primaryBtnText = 'تصفح المنتجات';
+                s.features = [
+                    { icon: '💎', title: 'باقة VIP الاحترافية', desc: 'وصول كامل لجميع المميزات الحصرية والدعم السريع.' },
+                    { icon: '🚀', title: 'تسليم فوري', desc: 'استلم طلبك مباشرة بعد إتمام العملية.' },
+                    { icon: '🔒', title: 'دفع آمن ومضمون', desc: 'حماية كاملة لبياناتك وطلباتك.' }
+                ];
+                changes.push('تجهيز قالب متجر رقمي متكامل');
+            } else if (/شخصي|بورتفوليو|حسابات|تعريف|portfolio/.test(low)) {
+                s.title = 'ماهر | الصفحة الرسمية';
+                s.subtitle = 'مطور سكربتات ومحتوى رقمي — هنا تجد جميع حساباتي ومشاريعي.';
+                s.badge = 'الحساب الرسمي';
+                s.primaryBtnText = 'تواصل معي';
+                changes.push('تجهيز موقع تعريفي شخصي');
+            }
+        }
+
+        // إذا أرسل كود Lua يضعه داخل صندوق السكربت في الموقع
+        if (/loadstring|game:httpget|local\s+\w+\s*=/.test(low)) {
+            const codeOnly = p.match(/(loadstring[\s\S]*|local[\s\S]*)/i);
+            if (codeOnly) {
+                s.scriptBox = codeOnly[1].trim();
+                changes.push('إضافة صندوق كود السكربت مع زر نسخ داخل الموقع');
+            }
+        } else if (/صندوق سكربت|زر نسخ|نسخ السكربت/.test(low) && !s.scriptBox) {
+            s.scriptBox = 'loadstring(game:HttpGet("https://raw.githubusercontent.com/almastreh14345678-rgb/Vsv/refs/heads/main/Dhh"))()';
+            changes.push('إضافة صندوق نسخ السكربت داخل الموقع');
+        }
+
+        // إضافة قسم / ميزة
+        if (/أضف قسم|اضف قسم|ميزة|مميزات|بطاقة/.test(low)) {
+            const customFeature = p.match(/(?:قسم|ميزة|بطاقة)\s+["«]?([^"»\n،.]{2,30})["»]?/);
+            const fTitle = customFeature ? customFeature[1].trim() : `ميزة إضافية #${s.features.length + 1}`;
+            s.features.push({
+                icon: '🌟',
+                title: fTitle,
+                desc: 'تمت إضافة هذا القسم بناءً على طلبك ويمكنك معاينته مباشرة.'
+            });
+            changes.push(`إضافة قسم «${fTitle}» إلى الموقع`);
+        }
+
+        // أزرار تواصل
+        if (/تيك توك|tiktok/.test(low) && !s.socials.some(x => x.name === 'TikTok')) {
+            s.socials.push({ name: 'TikTok', icon: '🎵', url: 'https://www.tiktok.com/@mala19868' });
+            changes.push('إضافة زر حساب TikTok');
+        }
+        if (/واتساب|whatsapp/.test(low) && !s.socials.some(x => x.name === 'WhatsApp')) {
+            s.socials.push({ name: 'WhatsApp', icon: '💬', url: 'https://wa.me/' });
+            changes.push('إضافة زر تواصل WhatsApp');
+        }
+        if (/ديسكورد|discord/.test(low) && !s.socials.some(x => x.name === 'Discord')) {
+            s.socials.push({ name: 'Discord', icon: '🎮', url: 'https://discord.com' });
+            changes.push('إضافة زر Discord');
+        }
+        if (/تواصل|نموذج|رسالة|contact/.test(low) && !s.contactForm) {
+            s.contactForm = true;
+            changes.push('إضافة نموذج تواصل مباشر داخل الموقع');
+        }
+
+        // الأسئلة الشائعة
+        if (/أسئلة|اسئلة|faq/.test(low) && !s.faq.length) {
+            s.faq = [
+                { q: 'كيف أبدأ الاستخدام؟', a: 'اضغط على الزر الرئيسي في أعلى الصفحة أو انسخ الكود مباشرة.' },
+                { q: 'هل الموقع يعمل على الجوال؟', a: 'نعم، الموقع متجاوب بالكامل مع شاشات الجوال والكمبيوتر.' }
+            ];
+            changes.push('إضافة قسم الأسئلة الشائعة');
+        }
+
+        // تغيير الألوان
+        if (/أحمر|احمر|red/.test(low)) {
+            s.accent = '#f87171';
+            s.accent2 = '#fb923c';
+            changes.push('تغيير ألوان الموقع إلى الأحمر والبرتقالي');
+        } else if (/أخضر|اخضر|green/.test(low)) {
+            s.accent = '#4ade80';
+            s.accent2 = '#2dd4bf';
+            changes.push('تغيير ألوان الموقع إلى الأخضر الفيروزي');
+        } else if (/ذهبي|أصفر|اصفر|gold/.test(low)) {
+            s.accent = '#facc15';
+            s.accent2 = '#fb923c';
+            changes.push('تغيير ألوان الموقع إلى الذهبي');
+        } else if (/أزرق|ازرق|بنفسجي|blue|purple/.test(low)) {
+            s.accent = '#8ab4f8';
+            s.accent2 = '#c58af9';
+            changes.push('تحديث ألوان الموقع إلى الأزرق السماوي والبنفسجي');
+        }
+
+        if (!changes.length) {
+            s.features.push({
+                icon: '✨',
+                title: p.slice(0, 28),
+                desc: p
+            });
+            changes.push(`إضافة المحتوى المطلوب إلى الموقع`);
+        }
+
+        return changes;
     }
 
-    function renderFeed() {
+    function buildSiteHTML() {
+        const s = state.site;
+        const featuresHtml = s.features.map(f => `
+            <div class="card">
+                <div class="icon">${escapeHtml(f.icon)}</div>
+                <h3>${escapeHtml(f.title)}</h3>
+                <p>${escapeHtml(f.desc)}</p>
+            </div>
+        `).join('');
+
+        const scriptSection = s.scriptBox ? `
+            <section class="script-box">
+                <div class="script-head">
+                    <span>كود السكربت الجاهز</span>
+                    <button type="button" onclick="copyMainScript()">📋 نسخ الكود</button>
+                </div>
+                <pre id="main-script-code">${escapeHtml(s.scriptBox)}</pre>
+            </section>
+        ` : '';
+
+        const socialsHtml = s.socials.length ? `
+            <section class="socials">
+                ${s.socials.map(soc => `<a class="soc-btn" href="${escapeHtml(soc.url)}" target="_blank" rel="noopener">${escapeHtml(soc.icon)} ${escapeHtml(soc.name)}</a>`).join('')}
+            </section>
+        ` : '';
+
+        const faqHtml = s.faq.length ? `
+            <section class="faq-sec">
+                <h2>الأسئلة الشائعة</h2>
+                ${s.faq.map(item => `
+                    <details class="faq-item">
+                        <summary>${escapeHtml(item.q)}</summary>
+                        <p>${escapeHtml(item.a)}</p>
+                    </details>
+                `).join('')}
+            </section>
+        ` : '';
+
+        const contactHtml = s.contactForm ? `
+            <section class="contact-sec">
+                <h2>تواصل معنا</h2>
+                <form onsubmit="event.preventDefault(); alert('تم إرسال رسالتك بنجاح!'); this.reset();">
+                    <input type="text" placeholder="اسمك" required>
+                    <textarea rows="3" placeholder="اكتب رسالتك هنا..." required></textarea>
+                    <button type="submit">إرسال الرسالة</button>
+                </form>
+            </section>
+        ` : '';
+
+        return `<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>${escapeHtml(s.title)}</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Cairo',sans-serif}
+body{background:${s.bg};color:#f1f5f9;min-height:100vh;padding:20px 16px 40px;background-image:radial-gradient(circle at 50% 0%, ${s.accent}22, transparent 55%)}
+.wrap{max-width:920px;margin:0 auto;display:flex;flex-direction:column;gap:22px}
+header{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-radius:16px;background:${s.cardBg};border:1px solid rgba(255,255,255,.08)}
+.logo{font-weight:900;font-size:1.05rem;background:linear-gradient(90deg,${s.accent},${s.accent2});-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.badge{font-size:.75rem;font-weight:800;padding:4px 11px;border-radius:999px;background:${s.accent}22;color:${s.accent};border:1px solid ${s.accent}44}
+.hero{text-align:center;padding:34px 18px;border-radius:22px;background:${s.cardBg};border:1px solid rgba(255,255,255,.08)}
+.hero h1{font-size:clamp(1.6rem,4vw,2.35rem);font-weight:900;margin-bottom:10px;background:linear-gradient(90deg,#fff,${s.accent});-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero p{color:#94a3b8;max-width:580px;margin:0 auto 20px;line-height:1.7;font-size:.95rem}
+.cta{border:none;border-radius:13px;padding:11px 24px;font-size:.92rem;font-weight:900;cursor:pointer;background:linear-gradient(135deg,${s.accent},${s.accent2});color:#080c14}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.card{background:${s.cardBg};border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:18px}
+.card .icon{font-size:1.5rem;margin-bottom:8px}
+.card h3{font-size:1rem;font-weight:800;margin-bottom:6px;color:#fff}
+.card p{font-size:.85rem;color:#94a3b8;line-height:1.6}
+.script-box{background:#090d16;border:1px solid ${s.accent}44;border-radius:16px;overflow:hidden}
+.script-head{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:rgba(255,255,255,.03);border-bottom:1px solid rgba(255,255,255,.08);font-size:.82rem;font-weight:800;color:${s.accent}}
+.script-head button{border:none;border-radius:9px;padding:5px 12px;background:${s.accent};color:#080c14;font-weight:900;cursor:pointer;font-size:.76rem}
+pre{padding:12px 14px;direction:ltr;text-align:left;overflow-x:auto;font-family:monospace;font-size:.8rem;color:#e2e8f0}
+.socials{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.soc-btn{text-decoration:none;padding:10px 18px;border-radius:12px;background:${s.cardBg};border:1px solid ${s.accent}44;color:#fff;font-weight:800;font-size:.86rem}
+.faq-sec,.contact-sec{background:${s.cardBg};border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:18px}
+.faq-sec h2,.contact-sec h2{font-size:1.05rem;margin-bottom:12px;color:${s.accent}}
+.faq-item{border-bottom:1px solid rgba(255,255,255,.07);padding:9px 0}
+.faq-item summary{cursor:pointer;font-weight:800;font-size:.9rem}
+.faq-item p{color:#94a3b8;font-size:.84rem;margin-top:6px;line-height:1.6}
+form{display:flex;flex-direction:column;gap:10px}
+input,textarea{background:#0b0f19;border:1px solid rgba(255,255,255,.12);border-radius:11px;padding:10px 12px;color:#fff;outline:none}
+form button{border:none;border-radius:11px;padding:10px;background:linear-gradient(135deg,${s.accent},${s.accent2});color:#080c14;font-weight:900;cursor:pointer}
+footer{text-align:center;color:#64748b;font-size:.8rem;padding-top:8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+    <header>
+        <div class="logo">${escapeHtml(s.title)}</div>
+        <span class="badge">${escapeHtml(s.badge)}</span>
+    </header>
+    <section class="hero">
+        <h1>${escapeHtml(s.title)}</h1>
+        <p>${escapeHtml(s.subtitle)}</p>
+        <button class="cta" type="button" onclick="${s.scriptBox ? 'copyMainScript()' : "alert('مرحباً بك في الموقع!')"}">${escapeHtml(s.primaryBtnText)}</button>
+    </section>
+    <section class="grid">${featuresHtml}</section>
+    ${scriptSection}
+    ${socialsHtml}
+    ${faqHtml}
+    ${contactHtml}
+    <footer>${escapeHtml(s.footerText)}</footer>
+</div>
+<script>
+function copyMainScript(){
+    var el = document.getElementById('main-script-code');
+    if(!el) return;
+    navigator.clipboard && navigator.clipboard.writeText(el.textContent);
+    alert('تم نسخ كود السكربت!');
+}
+<\/script>
+</body>
+</html>`;
+    }
+
+    function handleUserRequest() {
+        const box = document.getElementById('prompt-box');
+        const text = box.value.trim();
+        if (!text) {
+            showToast('اكتب وصف الموقع أو التعديل المطلوب');
+            return;
+        }
+
+        state.messages.push({ role: 'user', text, hasSite: false });
+        box.value = '';
+        box.style.height = '40px';
+
+        const changes = applyPromptToSite(text);
+        const reply = 'تم تحديث موقعك بنجاح:\n• ' + changes.join('\n• ') + '\n\nاضغط على زر «دخول الموقع» بالأسفل لفحصه وتجربته قبل النشر.';
+
+        state.messages.push({
+            role: 'ai',
+            text: reply,
+            hasSite: true
+        });
+
+        saveState();
+        renderMessages();
+    }
+
+    function enterSitePreview() {
+        if (!state.site.created) {
+            showToast('أنشئ موقعاً أولاً');
+            return;
+        }
+        const frame = document.getElementById('preview-frame');
+        frame.srcdoc = buildSiteHTML();
+        document.getElementById('preview-overlay').classList.add('open');
+    }
+
+    function closeSitePreview() {
+        document.getElementById('preview-overlay').classList.remove('open');
+    }
+
+    function setPreviewDevice(mode) {
+        const stage = document.getElementById('preview-stage');
+        document.getElementById('btn-desktop').classList.toggle('active', mode === 'desktop');
+        document.getElementById('btn-mobile').classList.toggle('active', mode === 'mobile');
+        stage.classList.toggle('mobile-mode', mode === 'mobile');
+    }
+
+    function toggleCodeDrawer(idx) {
+        const drawer = document.getElementById(`drawer-${idx}`);
+        if (!drawer) return;
+        const isOpen = drawer.classList.toggle('open');
+        if (isOpen) {
+            drawer.querySelector('code').textContent = buildSiteHTML();
+        }
+    }
+
+    async function copyGeneratedSite() {
+        try {
+            await navigator.clipboard.writeText(buildSiteHTML());
+            showToast('✓ تم نسخ كود الموقع الكامل');
+        } catch {
+            showToast('تعذر النسخ');
+        }
+    }
+
+    function downloadGeneratedSite() {
+        const html = buildSiteHTML();
+        const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'index.html';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast('تم تحميل ملف index.html الجاهز للنشر');
+    }
+
+    function resetBuilder() {
+        localStorage.removeItem(STORAGE_KEY);
+        state = {
+            site: { ...DEFAULT_SITE },
+            messages: getWelcomeMessages()
+        };
+        saveState();
+        renderMessages();
+        showToast('تم بدء مشروع موقع جديد');
+    }
+
+    function renderMessages() {
         const feed = document.getElementById('chat-feed');
-        feed.innerHTML = chatHistory.map((m, i) => {
+        feed.innerHTML = state.messages.map((m, i) => {
             const isUser = m.role === 'user';
-            const textId = `msg-txt-${i}`;
-            const codeId = `msg-code-${i}`;
-            const isLongText = (m.text || '').length > 140 || (m.text || '').split('\n').length > 4;
-
-            const textBlock = m.text ? `<div class="turn-text" id="${textId}">${escapeHtml(m.text)}</div>` : '';
-            const codeBlock = m.code ? `
-                <div class="lua-box">
-                    <div class="lua-topbar">
-                        <span class="lua-badge">Delta Luau • Auto Invisibility</span>
-                        <div class="lua-actions">
-                            <button class="lua-btn" type="button" onclick="toggleExpand('${codeId}', this)">توسيع</button>
-                            <button class="lua-btn" type="button" onclick="copyCode(${i})">📋 نسخ</button>
-                            <button class="lua-btn save" type="button" onclick="downloadCode(${i})">⬇ .lua</button>
-                        </div>
-                    </div>
-                    <pre class="lua-pre" id="${codeId}"><code>${escapeHtml(m.code)}</code></pre>
+            const actions = m.hasSite ? `
+                <div class="site-card-actions">
+                    <button class="btn-launch" type="button" onclick="enterSitePreview()">🚀 دخول الموقع</button>
+                    <button class="btn-secondary" type="button" onclick="toggleCodeDrawer(${i})">👁️ عرض الكود</button>
+                    <button class="btn-secondary" type="button" onclick="copyGeneratedSite()">📋 نسخ HTML</button>
+                    <button class="btn-secondary" type="button" onclick="downloadGeneratedSite()">⬇ تحميل للنشر</button>
+                </div>
+                <div class="code-drawer" id="drawer-${i}">
+                    <pre class="code-pre"><code></code></pre>
                 </div>
             ` : '';
 
             return `
                 <div class="turn ${isUser ? 'user' : 'ai'}">
-                    <div class="turn-header">
-                        <div class="turn-role">${isUser ? 'أنت' : '✦ Gemini Delta AI'}</div>
-                        ${isLongText ? `<button class="expand-mini-btn" type="button" onclick="toggleExpand('${textId}', this)">توسيع</button>` : ''}
-                    </div>
-                    ${textBlock}
-                    ${codeBlock}
+                    <div class="turn-role">${isUser ? 'أنت' : '✦ AI صانع المواقع'}</div>
+                    <div class="turn-text">${escapeHtml(m.text)}</div>
+                    ${actions}
                 </div>
             `;
         }).join('');
         feed.scrollTop = feed.scrollHeight;
     }
 
-    async function copyCode(index) {
-        const item = chatHistory[index];
-        if (!item || !item.code) return;
-        try {
-            await navigator.clipboard.writeText(item.code);
-            showToast('✓ تم نسخ السكربت');
-        } catch {
-            showToast('تعذر النسخ');
-        }
-    }
-
-    function downloadCode(index) {
-        const item = chatHistory[index];
-        if (!item || !item.code) return;
-        const blob = new Blob([item.code], { type: 'text/plain;charset=utf-8' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = `sena_auto_invis_${Date.now()}.lua`;
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-        URL.revokeObjectURL(url);
-        showToast('تم تحميل ملف .lua');
-    }
-
-    function extractLuaPayload(text) {
-        if (!text) return '';
-        const idx = text.search(/return\s*\(\s*function|local\s+\w+\s*=|loadstring\s*\(/i);
-        if (idx !== -1) {
-            return text.slice(idx).replace(/^```(?:lua|luau)?\s*/i, '').replace(/```\s*$/i, '').trim();
-        }
-        return '';
-    }
-
-    function compileLuau() {
-        const s = scriptState;
-        const [bgR, bgG, bgB] = s.uiBgRGB;
-        const [acR, acG, acB] = s.uiAccentRGB;
-        const [winW, winH] = s.uiSize;
-
-        const lines = [
-            `-- SENA Hub | ميزة الاختفاء ملتقطة تلقائياً وتبدأ مطفأة (OFF)`,
-            `local Players = game:GetService("Players")`,
-            `local lp = Players.LocalPlayer`,
-            ``,
-            `pcall(function()`,
-            `    local old = (gethui and gethui():FindFirstChild("SenaAutoInvisHub")) or game:GetService("CoreGui"):FindFirstChild("SenaAutoInvisHub")`,
-            `    if old then old:Destroy() end`,
-            `end)`,
-            ``,
-            `local gui = Instance.new("ScreenGui")`,
-            `gui.Name = "SenaAutoInvisHub"`,
-            `gui.ResetOnSpawn = false`,
-            `gui.Parent = (gethui and gethui()) or game:GetService("CoreGui")`,
-            ``,
-            `local win = Instance.new("Frame", gui)`,
-            `win.Size = UDim2.new(0, ${winW}, 0, ${winH})`,
-            `win.Position = UDim2.new(0.5, -${Math.floor(winW / 2)}, 0.5, -${Math.floor(winH / 2)})`,
-            `win.BackgroundColor3 = Color3.fromRGB(${bgR}, ${bgG}, ${bgB})`,
-            `win.BorderSizePixel = 0; win.Active = true; win.Draggable = true`,
-            `Instance.new("UICorner", win).CornerRadius = UDim.new(0, 12)`,
-            ``,
-            `local titleLbl = Instance.new("TextLabel", win)`,
-            `titleLbl.Size = UDim2.new(1, -24, 0, 36); titleLbl.Position = UDim2.new(0, 12, 0, 6)`,
-            `titleLbl.BackgroundTransparency = 1; titleLbl.Text = "${s.hubTitle.replace(/"/g, '')}"`,
-            `titleLbl.TextColor3 = Color3.fromRGB(${acR}, ${acG}, ${acB})`,
-            `titleLbl.Font = Enum.Font.GothamBlack; titleLbl.TextSize = 14`,
-            ``,
-            `local listFrame = Instance.new("ScrollingFrame", win)`,
-            `listFrame.Size = UDim2.new(1, -16, 1, -50); listFrame.Position = UDim2.new(0, 8, 0, 44)`,
-            `listFrame.BackgroundTransparency = 1; listFrame.ScrollBarThickness = 3; listFrame.CanvasSize = UDim2.new(0, 0, 0, 420)`,
-            `local layout = Instance.new("UIListLayout", listFrame); layout.Padding = UDim.new(0, 7)`,
-            ``,
-            `local function addToggle(titleText, onToggle)`,
-            `    local state = false`,
-            `    local row = Instance.new("Frame", listFrame)`,
-            `    row.Size = UDim2.new(1, -4, 0, 44); row.BackgroundColor3 = Color3.fromRGB(30, 32, 38); row.BorderSizePixel = 0`,
-            `    Instance.new("UICorner", row).CornerRadius = UDim.new(0, 10)`,
-            `    local lbl = Instance.new("TextLabel", row)`,
-            `    lbl.Size = UDim2.new(1, -74, 1, 0); lbl.Position = UDim2.new(0, 10, 0, 0); lbl.BackgroundTransparency = 1`,
-            `    lbl.Text = titleText; lbl.TextColor3 = Color3.fromRGB(238, 240, 245); lbl.Font = Enum.Font.GothamBold; lbl.TextSize = 12`,
-            `    lbl.TextXAlignment = Enum.TextXAlignment.Right`,
-            `    local track = Instance.new("TextButton", row)`,
-            `    track.Size = UDim2.new(0, 46, 0, 24); track.Position = UDim2.new(1, -58, 0.5, -12)`,
-            `    track.BackgroundColor3 = Color3.fromRGB(16, 17, 21); track.Text = ""`,
-            `    Instance.new("UICorner", track).CornerRadius = UDim.new(1, 0)`,
-            `    local knob = Instance.new("Frame", track)`,
-            `    knob.Size = UDim2.new(0, 18, 0, 18); knob.Position = UDim2.new(0, 3, 0.5, -9)`,
-            `    knob.BackgroundColor3 = Color3.fromRGB(230, 232, 240); Instance.new("UICorner", knob).CornerRadius = UDim.new(1, 0)`,
-            `    track.MouseButton1Click:Connect(function()`,
-            `        state = not state`,
-            `        track.BackgroundColor3 = state and Color3.fromRGB(${acR}, ${acG}, ${acB}) or Color3.fromRGB(16, 17, 21)`,
-            `        knob.Position = state and UDim2.new(1, -21, 0.5, -9) or UDim2.new(0, 3, 0.5, -9)`,
-            `        task.spawn(function() pcall(onToggle, state) end)`,
-            `    end)`,
-            `end`,
-            ``
-        ];
-
-        if (s.invisibility) {
-            lines.push(
-                `local invisActive = false; local origTrans = {}`,
-                `local function applyInvis(char, enable)`,
-                `    if not char then return end`,
-                `    for _, d in ipairs(char:GetDescendants()) do`,
-                `        if d:IsA("BasePart") or d:IsA("Decal") then`,
-                `            if enable then`,
-                `                if origTrans[d] == nil then origTrans[d] = d.Transparency end`,
-                `                if d.Name ~= "HumanoidRootPart" then d.Transparency = 1 end`,
-                `            elseif origTrans[d] ~= nil then`,
-                `                d.Transparency = origTrans[d]`,
-                `            end`,
-                `        end`,
-                `    end`,
-                `    if not enable then origTrans = {} end`,
-                `end`,
-                `addToggle("ميزة الاختفاء", function(v)`,
-                `    invisActive = v`,
-                `    applyInvis(lp.Character, invisActive)`,
-                `    task.spawn(function()`,
-                `        while invisActive do`,
-                `            applyInvis(lp.Character, true)`,
-                `            task.wait(0.25)`,
-                `        end`,
-                `        applyInvis(lp.Character, false)`,
-                `    end)`,
-                `end)`,
-                ``
-            );
-        }
-
-        s.importedRawScripts.forEach((raw, idx) => {
-            const safeBody = raw.replace(/\]\]/g, '] ]');
-            lines.push(
-                `local function runAutoCaptured_${idx + 1}()`,
-                `    pcall(function()`,
-                `        local fn = loadstring([=[`,
-                safeBody,
-                `]=])`,
-                `        if fn then fn() end`,
-                `    end)`,
-                `end`,
-                `addToggle("تشغيل الكود الملتقط #${idx + 1}", function(v)`,
-                `    if v then runAutoCaptured_${idx + 1}() end`,
-                `end)`,
-                ``
-            );
-        });
-
-        return lines.join('\n');
-    }
-
-    function handleSubmit() {
-        const box = document.getElementById('prompt-box');
-        const text = box.value.trim();
-        if (!text) {
-            showToast('الصق السكربت أولاً');
-            return;
-        }
-
-        chatHistory.push({ role: 'user', text, code: null });
-        box.value = '';
-        box.style.height = '40px';
-
-        scriptState.active = true;
-        const notes = [];
-
-        const payload = extractLuaPayload(text);
-        if (payload) {
-            scriptState.invisibility = true;
-            if (!scriptState.importedRawScripts.includes(payload)) {
-                scriptState.importedRawScripts.push(payload);
-                if (scriptState.importedRawScripts.length > 3) scriptState.importedRawScripts.shift();
-            }
-            notes.push('تم التقاط السكربت تلقائياً بدون أمر');
-            notes.push('تمت إضافة ودمج ميزة الاختفاء (تبدأ مطفأة OFF عند الفتح)');
-        } else if (/اختف|مخفي|invis/.test(text.toLowerCase())) {
-            scriptState.invisibility = true;
-            notes.push('تمت إضافة ودمج ميزة الاختفاء (تبدأ مطفأة OFF عند الفتح)');
-        } else {
-            scriptState.invisibility = true;
-            notes.push('تم التحديث ودمج ميزة الاختفاء (تبدأ مطفأة OFF عند الفتح)');
-        }
-
-        saveScriptState();
-        chatHistory.push({
-            role: 'ai',
-            text: 'تم التنفيذ تلقائياً:\n• ' + notes.join('\n• '),
-            code: compileLuau()
-        });
-        saveChatHistory();
-        renderFeed();
-    }
-
-    renderStateBar();
-    renderFeed();
+    updateTopBars();
+    renderMessages();
 </script>
 
 </body>
