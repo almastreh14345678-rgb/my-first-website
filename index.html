@@ -4,8 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <meta name="theme-color" content="#0b0d14">
-    <title>Gemini Delta Studio | سحب وجه السكربت وأداة فتح Bypass</title>
-    <meta name="description" content="استوديو ذكي لسحب وجه السكربت وأكواده وتجهيز روابط التخطي لـ baconbypass.xyz.">
+    <title>Gemini Delta Studio | أداة الروابط والمفاتيح والسكربت</title>
+    <meta name="description" content="إدارة روابط المفاتيح والسجل المحلي وسحب وجه السكربت وأكواده.">
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
     <style>
         :root {
@@ -97,11 +97,6 @@
             font-weight: 700;
         }
 
-        .nav-actions {
-            display: flex;
-            gap: 6px;
-        }
-
         .ghost-btn {
             border: 1px solid var(--border-subtle);
             background: rgba(255, 255, 255, 0.04);
@@ -113,34 +108,51 @@
             cursor: pointer;
         }
 
-        .bypass-panel {
+        .tool-panel {
             background: rgba(19, 23, 34, 0.94);
             border: 1px solid rgba(197, 138, 249, 0.3);
-            border-radius: 15px;
-            padding: 9px 11px;
+            border-radius: 16px;
+            padding: 10px 12px;
             display: flex;
             flex-direction: column;
-            gap: 7px;
+            gap: 8px;
             flex-shrink: 0;
         }
 
-        .bypass-head {
+        .mode-tabs {
             display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 8px;
-            font-size: 0.75rem;
-            font-weight: 800;
-            color: var(--gem-violet);
+            gap: 6px;
+            background: var(--bg-main);
+            padding: 4px;
+            border-radius: 11px;
+            border: 1px solid var(--border-subtle);
         }
 
-        .bypass-row {
+        .mode-tab {
+            flex: 1;
+            border: none;
+            background: transparent;
+            color: var(--text-secondary);
+            border-radius: 8px;
+            padding: 6px 8px;
+            font-size: 0.75rem;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        .mode-tab.active {
+            background: var(--bg-surface);
+            color: var(--gem-blue);
+            border: 1px solid rgba(138, 180, 248, 0.25);
+        }
+
+        .tool-row {
             display: flex;
             gap: 6px;
             flex-wrap: wrap;
         }
 
-        .bypass-input {
+        .tool-input, .tool-area {
             flex: 1;
             min-width: 190px;
             background: var(--bg-main);
@@ -153,14 +165,15 @@
             outline: none;
         }
 
-        .bypass-input:focus {
-            border-color: var(--gem-blue);
+        .tool-area {
+            min-height: 62px;
+            resize: vertical;
         }
 
-        .bypass-go-btn {
+        .tool-primary-btn {
             border: none;
             border-radius: 10px;
-            padding: 7px 12px;
+            padding: 7px 13px;
             background: linear-gradient(135deg, #8ab4f8, #c58af9);
             color: #0b0d14;
             font-size: 0.75rem;
@@ -168,43 +181,32 @@
             cursor: pointer;
         }
 
-        .active-state-bar {
-            display: none;
+        .history-list {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            max-height: 92px;
+            overflow-y: auto;
+        }
+
+        .history-item {
+            display: flex;
             align-items: center;
             justify-content: space-between;
             gap: 8px;
-            flex-wrap: wrap;
-            padding: 6px 12px;
-            border-radius: 12px;
-            background: rgba(138, 180, 248, 0.08);
-            border: 1px solid rgba(138, 180, 248, 0.22);
+            background: var(--bg-main);
+            border: 1px solid var(--border-subtle);
+            border-radius: 9px;
+            padding: 5px 9px;
             font-size: 0.73rem;
-            flex-shrink: 0;
+            direction: ltr;
         }
 
-        .active-state-bar.show {
-            display: flex;
-        }
-
-        .state-label {
-            color: var(--gem-blue);
-            font-weight: 800;
-        }
-
-        .state-mods {
+        .history-url {
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
             color: var(--text-primary);
-            font-weight: 700;
-        }
-
-        .new-script-chip {
-            border: 1px solid rgba(197, 138, 249, 0.4);
-            background: rgba(197, 138, 249, 0.14);
-            color: #e9d5ff;
-            border-radius: 999px;
-            padding: 3px 10px;
-            font-size: 0.71rem;
-            font-weight: 800;
-            cursor: pointer;
         }
 
         .chat-feed {
@@ -212,7 +214,7 @@
             min-height: 0;
             display: flex;
             flex-direction: column;
-            gap: 11px;
+            gap: 10px;
             overflow-y: auto;
             padding: 4px 2px 8px;
         }
@@ -221,12 +223,6 @@
             display: flex;
             flex-direction: column;
             gap: 6px;
-            animation: gemFade 0.2s ease;
-        }
-
-        @keyframes gemFade {
-            from { opacity: 0; transform: translateY(6px); }
-            to { opacity: 1; transform: translateY(0); }
         }
 
         .turn.user {
@@ -243,67 +239,31 @@
             background: rgba(19, 23, 34, 0.92);
             border: 1px solid var(--border-subtle);
             border-radius: 18px;
-            padding: 12px 14px;
-        }
-
-        .turn-header {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 8px;
+            padding: 11px 13px;
         }
 
         .turn-role {
-            font-size: 0.74rem;
+            font-size: 0.73rem;
             font-weight: 900;
-        }
-
-        .turn.user .turn-role {
-            color: var(--gem-violet);
-        }
-
-        .turn.ai .turn-role {
-            background: linear-gradient(90deg, #8ab4f8, #c58af9);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        .expand-mini-btn {
-            border: 1px solid rgba(255, 255, 255, 0.12);
-            background: rgba(255, 255, 255, 0.05);
             color: var(--gem-blue);
-            border-radius: 8px;
-            padding: 2px 8px;
-            font-size: 0.7rem;
-            font-weight: 800;
-            cursor: pointer;
         }
 
         .turn-text {
-            font-size: 0.85rem;
-            line-height: 1.6;
+            font-size: 0.84rem;
+            line-height: 1.58;
             color: var(--text-primary);
             white-space: pre-wrap;
-            max-height: 105px;
+            max-height: 110px;
             overflow-y: auto;
-            padding-left: 4px;
         }
 
-        .turn-text.expanded {
-            max-height: 400px;
-        }
-
-        .turn-img {
-            max-width: 200px;
-            max-height: 150px;
-            border-radius: 12px;
-            border: 1px solid var(--border-glow);
-            object-fit: cover;
+        .turn-text.expanded, .lua-pre.expanded {
+            max-height: 380px;
         }
 
         .lua-box {
             margin-top: 4px;
-            border-radius: 14px;
+            border-radius: 13px;
             background: #090b12;
             border: 1px solid rgba(138, 180, 248, 0.22);
             overflow: hidden;
@@ -314,39 +274,9 @@
             align-items: center;
             justify-content: space-between;
             gap: 6px;
-            padding: 7px 10px;
+            padding: 6px 10px;
             background: rgba(255, 255, 255, 0.03);
             border-bottom: 1px solid var(--border-subtle);
-            flex-wrap: wrap;
-        }
-
-        .lua-badge {
-            font-size: 0.7rem;
-            font-weight: 800;
-            color: #8ab4f8;
-            direction: ltr;
-        }
-
-        .lua-actions {
-            display: flex;
-            gap: 5px;
-        }
-
-        .lua-btn {
-            border: 1px solid rgba(138, 180, 248, 0.25);
-            background: rgba(138, 180, 248, 0.1);
-            color: var(--gem-blue);
-            border-radius: 8px;
-            padding: 3px 8px;
-            font-size: 0.7rem;
-            font-weight: 800;
-            cursor: pointer;
-        }
-
-        .lua-btn.save {
-            border-color: rgba(129, 201, 149, 0.3);
-            background: rgba(129, 201, 149, 0.12);
-            color: var(--gem-green);
         }
 
         .lua-pre {
@@ -361,110 +291,42 @@
             max-height: 130px;
         }
 
-        .lua-pre.expanded {
-            max-height: 380px;
-        }
-
         .prompt-dock {
             background: var(--bg-input);
             border: 1px solid var(--border-glow);
             border-radius: 20px;
             padding: 8px 10px;
             display: flex;
-            flex-direction: column;
-            gap: 7px;
-            flex-shrink: 0;
-        }
-
-        .img-strip {
-            display: none;
-            align-items: center;
-            gap: 8px;
-            background: var(--bg-surface);
-            border: 1px solid var(--border-subtle);
-            border-radius: 12px;
-            padding: 5px 8px;
-        }
-
-        .img-strip.show {
-            display: flex;
-        }
-
-        .img-thumb {
-            width: 38px;
-            height: 38px;
-            border-radius: 8px;
-            object-fit: cover;
-        }
-
-        .img-caption {
-            flex: 1;
-            font-size: 0.75rem;
-            color: var(--text-secondary);
-        }
-
-        .remove-btn {
-            border: none;
-            background: rgba(242, 139, 130, 0.16);
-            color: #f28b82;
-            border-radius: 7px;
-            padding: 3px 8px;
-            font-size: 0.72rem;
-            font-weight: 800;
-            cursor: pointer;
-        }
-
-        .dock-row {
-            display: flex;
             align-items: flex-end;
             gap: 7px;
-        }
-
-        .img-pick-btn {
-            width: 40px;
-            height: 40px;
             flex-shrink: 0;
-            border-radius: 999px;
-            border: 1px solid var(--border-subtle);
-            background: var(--bg-surface);
-            color: var(--gem-blue);
-            font-size: 1rem;
-            cursor: pointer;
-            display: grid;
-            place-items: center;
         }
 
         .gem-textarea {
             flex: 1;
-            min-height: 40px;
-            max-height: 88px;
+            min-height: 38px;
+            max-height: 84px;
             overflow-y: auto;
             background: transparent;
             border: none;
             color: var(--text-primary);
-            font-size: 0.85rem;
-            line-height: 1.42;
+            font-size: 0.84rem;
+            line-height: 1.4;
             resize: none;
             outline: none;
-            padding: 8px 4px;
+            padding: 7px 4px;
         }
 
         .gem-send-btn {
-            height: 40px;
-            padding: 0 15px;
-            flex-shrink: 0;
+            height: 38px;
+            padding: 0 14px;
             border: none;
             border-radius: 999px;
-            font-size: 0.84rem;
+            font-size: 0.83rem;
             font-weight: 900;
             color: #0b0d14;
             cursor: pointer;
             background: linear-gradient(135deg, #8ab4f8, #c58af9);
-        }
-
-        .gem-send-btn:disabled {
-            opacity: 0.6;
-            cursor: wait;
         }
 
         .toast {
@@ -499,788 +361,318 @@
             <div class="gem-spark">✦</div>
             <div>
                 <div class="brand-name">Gemini Delta Studio</div>
-                <div class="brand-tag">نسخ سريع للرابط + فتح baconbypass.xyz + دمج السكربت</div>
+                <div class="brand-tag">واجهة روابط وسجل محلي + دمج السكربت</div>
             </div>
         </div>
-        <div class="nav-actions">
-            <button class="ghost-btn" type="button" onclick="scrollChatBottom()">↓ آخر رد</button>
-            <button class="ghost-btn" type="button" onclick="resetAll()">↺ جديد</button>
-        </div>
+        <button class="ghost-btn" type="button" onclick="resetAll()">↺ جديد</button>
     </header>
 
-    <section class="bypass-panel" aria-label="تجهيز رابط التخطي">
-        <div class="bypass-head">
-            <span>🔗 تجهيز الرابط لـ baconbypass.xyz</span>
-            <span id="bypass-status-text" style="color: var(--text-secondary);">جاهز</span>
+    <section class="tool-panel" aria-label="أداة الروابط والمفاتيح">
+        <div class="mode-tabs">
+            <button class="mode-tab active" id="tab-single" type="button" onclick="switchMode('single')">Single</button>
+            <button class="mode-tab" id="tab-bulk" type="button" onclick="switchMode('bulk')">Bulk Links</button>
+            <button class="mode-tab" id="tab-history" type="button" onclick="switchMode('history')">History</button>
         </div>
-        <div class="bypass-row">
-            <input
-                type="url"
-                class="bypass-input"
-                id="delta-key-link-input"
-                placeholder="اكتب أو الصق رابط المفتاح هنا..."
-                oninput="onKeyLinkChange(this.value)"
-            >
-            <button class="bypass-go-btn" type="button" onclick="launchDeltaBypass()">نسخ وفتح Bypass</button>
+
+        <div id="pane-single">
+            <div class="tool-row">
+                <input type="url" class="tool-input" id="single-url-input" placeholder="Paste Your URL Here...">
+                <button class="ghost-btn" type="button" onclick="pasteFromClipboard('single-url-input')">Paste</button>
+                <button class="tool-primary-btn" type="button" onclick="handleSingleAction()">فحص وفتح</button>
+            </div>
         </div>
-        <div class="bypass-row">
-            <input
-                type="text"
-                class="bypass-input"
-                id="bypassed-key-result"
-                placeholder="الصق المفتاح بعد إتمام التخطي لدمجه في السكربت..."
-                oninput="onBypassedKeyChange(this.value)"
-            >
-            <button class="ghost-btn" type="button" onclick="applyBypassKeyToScript()">دمج المفتاح</button>
+
+        <div id="pane-bulk" style="display:none;">
+            <textarea class="tool-area" id="bulk-urls-input" placeholder="ضع عدة روابط هنا (رابط في كل سطر)..."></textarea>
+            <div class="tool-row" style="margin-top:6px;">
+                <button class="tool-primary-btn" type="button" onclick="handleBulkAction()">فحص وحفظ الروابط</button>
+            </div>
+        </div>
+
+        <div id="pane-history" style="display:none;">
+            <div class="history-list" id="history-list"></div>
+        </div>
+
+        <div class="tool-row">
+            <input type="text" class="tool-input" id="final-key-input" placeholder="المفتاح النهائي لدمجه داخل السكربت...">
+            <button class="ghost-btn" type="button" onclick="mergeKeyToLua()">دمج المفتاح</button>
         </div>
     </section>
-
-    <div class="active-state-bar" id="active-state-bar">
-        <div>
-            <span class="state-label">السكربت المدمج:</span>
-            <span class="state-mods" id="state-mods-text"></span>
-        </div>
-        <button class="new-script-chip" type="button" onclick="startFreshScript()">+ سكربت جديد</button>
-    </div>
 
     <main class="chat-feed" id="chat-feed"></main>
 
     <div class="prompt-dock">
-        <div class="img-strip" id="img-strip">
-            <img class="img-thumb" id="img-thumb" src="" alt="Attached">
-            <div class="img-caption" id="img-caption">صورة جاهزة</div>
-            <button class="remove-btn" type="button" onclick="clearImage()">إزالة</button>
-        </div>
-
-        <div class="dock-row">
-            <input type="file" id="img-file-input" accept="image/*" hidden onchange="onFilePicked(event)">
-            <button class="img-pick-btn" type="button" title="إرفاق صورة" onclick="document.getElementById('img-file-input').click()">🖼️</button>
-            <textarea
-                class="gem-textarea"
-                id="prompt-box"
-                rows="1"
-                placeholder="اكتب رابط المفتاح أو الصق سكربتاً..."
-                oninput="resizeBox(this)"
-                onkeydown="onPromptKey(event)"
-            ></textarea>
-            <button class="gem-send-btn" id="send-btn" type="button" onclick="handleSubmit()">إرسال ✦</button>
-        </div>
+        <textarea
+            class="gem-textarea"
+            id="prompt-box"
+            rows="1"
+            placeholder="الصق سكربتاً أو اطلب تعديلاً..."
+            onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendPrompt();}"
+        ></textarea>
+        <button class="gem-send-btn" type="button" onclick="sendPrompt()">إرسال ✦</button>
     </div>
 </div>
 
 <div class="toast" id="toast"></div>
 
 <script>
-    const BYPASS_PORTAL_URL = 'https://baconbypass.xyz';
-    const STORAGE_CHAT = 'gem_delta_chat_v10';
-    const STORAGE_STATE = 'gem_delta_script_state_v10';
-
-    const DEFAULT_STATE = {
-        active: false,
+    const STORAGE_KEY = 'gem_delta_studio_v12';
+    const DEFAULT_DATA = {
         hubTitle: 'SENA MM2',
-        uiAccentRGB: [138, 180, 248],
-        uiBgRGB: [22, 23, 27],
-        uiSize: [580, 320],
-        lastKeyLink: '',
-        bypassedKey: '',
         speed: 28,
-        touchSpeedSlider: true,
-        autoGun: false,
-        safeCoins: false,
-        espInnocent: false,
-        espRoles: false,
-        noclip: false,
-        fly: false,
-        extractedButtons: [],
-        importedRawScripts: []
-    };
-
-    let scriptState = loadScriptState();
-    let chatHistory = loadChatHistory();
-    let attachedImg = null;
-    let isBusy = false;
-
-    function loadScriptState() {
-        try {
-            const raw = localStorage.getItem(STORAGE_STATE);
-            if (raw) return { ...DEFAULT_STATE, ...JSON.parse(raw) };
-        } catch {}
-        return { ...DEFAULT_STATE };
-    }
-
-    function saveScriptState() {
-        try {
-            localStorage.setItem(STORAGE_STATE, JSON.stringify(scriptState));
-        } catch {
-            const slim = { ...scriptState, importedRawScripts: scriptState.importedRawScripts.slice(-2).map(s => s.slice(0, 4000)) };
-            localStorage.setItem(STORAGE_STATE, JSON.stringify(slim));
-        }
-        renderStateBar();
-    }
-
-    function loadChatHistory() {
-        try {
-            const raw = localStorage.getItem(STORAGE_CHAT);
-            if (raw) {
-                const arr = JSON.parse(raw);
-                if (Array.isArray(arr) && arr.length) return arr;
-            }
-        } catch {}
-        return [
+        key: '',
+        history: [],
+        importedScripts: [],
+        messages: [
             {
                 role: 'ai',
-                text: 'أهلاً بك ✦\nبسبب حماية المتصفح و Cloudflare Turnstile لا يمكن لموقع خارجي تعبئة خانة baconbypass.xyz أو ضغط زرها تلقائياً نيابة عنك؛ لذلك يجهز الموقع الرابط وينسخه للحافظة ويفتح baconbypass.xyz لتلصقه بضغطة Paste وتضغط Bypass now ->.',
+                text: 'تمت إضافة واجهة Single / Bulk / History وسجل محلي لروابطك، مع ربط المفتاح النهائي مباشرة بالسكربت.',
                 code: null
             }
-        ];
-    }
+        ]
+    };
 
-    function saveChatHistory() {
+    let appData = loadData();
+
+    function loadData() {
         try {
-            localStorage.setItem(STORAGE_CHAT, JSON.stringify(chatHistory.slice(-25)));
-        } catch {
-            const compact = chatHistory.slice(-10).map(m => ({ ...m, image: null }));
-            localStorage.setItem(STORAGE_CHAT, JSON.stringify(compact));
-        }
-    }
-
-    function syncBypassInputs() {
-        const linkEl = document.getElementById('delta-key-link-input');
-        const resEl = document.getElementById('bypassed-key-result');
-        const stEl = document.getElementById('bypass-status-text');
-        if (linkEl && scriptState.lastKeyLink) linkEl.value = scriptState.lastKeyLink;
-        if (resEl && scriptState.bypassedKey) resEl.value = scriptState.bypassedKey;
-        if (stEl) {
-            stEl.textContent = scriptState.bypassedKey
-                ? 'تم حفظ المفتاح المتخطّى'
-                : (scriptState.lastKeyLink ? 'الرابط منسوخ وجاهز للصق' : 'جاهز');
-        }
-    }
-
-    function onKeyLinkChange(val) {
-        scriptState.lastKeyLink = val.trim();
-        saveScriptState();
-    }
-
-    function onBypassedKeyChange(val) {
-        scriptState.bypassedKey = val.trim();
-        saveScriptState();
-    }
-
-    async function copyToClipboard(text) {
-        if (!text) return false;
-        try {
-            if (navigator.clipboard && navigator.clipboard.writeText) {
-                await navigator.clipboard.writeText(text);
-                return true;
-            }
+            const raw = localStorage.getItem(STORAGE_KEY);
+            if (raw) return { ...DEFAULT_DATA, ...JSON.parse(raw) };
         } catch {}
+        return { ...DEFAULT_DATA, history: [], importedScripts: [], messages: [...DEFAULT_DATA.messages] };
+    }
+
+    function saveData() {
         try {
-            const ta = document.createElement('textarea');
-            ta.value = text;
-            ta.style.position = 'fixed';
-            ta.style.opacity = '0';
-            document.body.appendChild(ta);
-            ta.select();
-            document.execCommand('copy');
-            document.body.removeChild(ta);
-            return true;
-        } catch {
-            return false;
-        }
-    }
-
-    async function launchDeltaBypass(explicitUrl) {
-        const rawUrl = (explicitUrl || document.getElementById('delta-key-link-input').value || '').trim();
-        if (!rawUrl) {
-            showToast('اكتب أو الصق الرابط أولاً');
-            return;
-        }
-        scriptState.lastKeyLink = rawUrl;
-        scriptState.active = true;
-        saveScriptState();
-        syncBypassInputs();
-
-        const copied = await copyToClipboard(rawUrl);
-        window.open(`${BYPASS_PORTAL_URL}/?url=${encodeURIComponent(rawUrl)}`, '_blank', 'noopener,noreferrer');
-        showToast(copied ? 'تم نسخ الرابط وفتح baconbypass.xyz' : 'تم فتح baconbypass.xyz');
-    }
-
-    function applyBypassKeyToScript() {
-        const keyVal = (document.getElementById('bypassed-key-result').value || '').trim();
-        if (!keyVal) {
-            showToast('الصق المفتاح بعد التخطي أولاً');
-            return;
-        }
-        scriptState.bypassedKey = keyVal;
-        scriptState.active = true;
-        saveScriptState();
-        syncBypassInputs();
-
-        chatHistory.push({
-            role: 'ai',
-            text: `تم ربط المفتاح المتخطّى بالسكربت:\n• المفتاح: ${keyVal}`,
-            code: compileMergedLuau()
-        });
-        renderFeed();
-        saveChatHistory();
-        showToast('تم دمج المفتاح في السكربت');
-    }
-
-    function renderStateBar() {
-        const bar = document.getElementById('active-state-bar');
-        const modsEl = document.getElementById('state-mods-text');
-        if (!scriptState.active) {
-            bar.classList.remove('show');
-            return;
-        }
-        const items = [`الوجه: ${scriptState.hubTitle}`];
-        if (scriptState.lastKeyLink) items.push('رابط التخطي محفوظ');
-        if (scriptState.bypassedKey) items.push('مفتاح متخطّى مدمج');
-        if (scriptState.importedRawScripts.length) items.push(`أكواد (${scriptState.importedRawScripts.length})`);
-        if (scriptState.espRoles) items.push('ESP قاتل/شريف');
-        if (scriptState.fly) items.push('طيران Fly');
-        if (scriptState.touchSpeedSlider) items.push(`لمس السرعة (${scriptState.speed})`);
-        modsEl.textContent = items.join(' • ');
-        bar.classList.add('show');
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
+        } catch {}
+        renderHistory();
     }
 
     function showToast(msg) {
         const t = document.getElementById('toast');
         t.textContent = msg;
         t.classList.add('show');
-        clearTimeout(showToast._timer);
-        showToast._timer = setTimeout(() => t.classList.remove('show'), 2100);
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(() => t.classList.remove('show'), 2000);
     }
 
-    function resizeBox(el) {
-        el.style.height = '40px';
-        el.style.height = Math.min(el.scrollHeight, 88) + 'px';
+    function switchMode(mode) {
+        ['single', 'bulk', 'history'].forEach(m => {
+            document.getElementById(`tab-${m}`).classList.toggle('active', m === mode);
+            document.getElementById(`pane-${m}`).style.display = (m === mode) ? 'block' : 'none';
+        });
+        if (mode === 'history') renderHistory();
     }
 
-    function scrollChatBottom() {
-        const feed = document.getElementById('chat-feed');
-        feed.scrollTop = feed.scrollHeight;
-    }
-
-    function onPromptKey(e) {
-        if (e.key === 'Enter' && !e.shiftKey) {
-            e.preventDefault();
-            handleSubmit();
-        }
-    }
-
-    function startFreshScript() {
-        scriptState = { ...DEFAULT_STATE, active: true, extractedButtons: [], importedRawScripts: [] };
-        saveScriptState();
-        syncBypassInputs();
-        showToast('تم بدء سكربت جديد');
-    }
-
-    function resetAll() {
-        scriptState = { ...DEFAULT_STATE, extractedButtons: [], importedRawScripts: [] };
-        saveScriptState();
-        syncBypassInputs();
-        chatHistory = [
-            {
-                role: 'ai',
-                text: 'تمت إعادة التعيين ✦ الصق رابط المفتاح أو سكربتاً.',
-                code: null
-            }
-        ];
-        saveChatHistory();
-        renderFeed();
-        showToast('تمت إعادة التعيين');
-    }
-
-    document.addEventListener('paste', (e) => {
-        const items = e.clipboardData && e.clipboardData.items;
-        if (!items) return;
-        for (const it of items) {
-            if (it.type.startsWith('image/')) {
-                const file = it.getAsFile();
-                if (file) ingestImage(file);
-                break;
-            }
-        }
-    });
-
-    function onFilePicked(e) {
-        const f = e.target.files && e.target.files[0];
-        if (f) ingestImage(f);
-        e.target.value = '';
-    }
-
-    function ingestImage(file) {
-        const reader = new FileReader();
-        reader.onload = () => {
-            const img = new Image();
-            img.onload = () => {
-                const maxS = 900;
-                let w = img.width, h = img.height;
-                if (w > maxS || h > maxS) {
-                    const k = Math.min(maxS / w, maxS / h);
-                    w = Math.round(w * k);
-                    h = Math.round(h * k);
+    async function pasteFromClipboard(targetId) {
+        try {
+            if (navigator.clipboard && navigator.clipboard.readText) {
+                const txt = await navigator.clipboard.readText();
+                if (txt) {
+                    document.getElementById(targetId).value = txt.trim();
+                    showToast('تم اللصق');
+                    return;
                 }
-                const c = document.createElement('canvas');
-                c.width = w;
-                c.height = h;
-                c.getContext('2d').drawImage(img, 0, 0, w, h);
-                const dataUrl = c.toDataURL('image/jpeg', 0.85);
-                attachedImg = { dataUrl, base64: dataUrl.split(',')[1], mimeType: 'image/jpeg' };
-                document.getElementById('img-thumb').src = dataUrl;
-                document.getElementById('img-caption').textContent = `صورة جاهزة (${img.width}×${img.height})`;
-                document.getElementById('img-strip').classList.add('show');
-                showToast('تم إرفاق الصورة');
-            };
-            img.src = reader.result;
-        };
-        reader.readAsDataURL(file);
-    }
-
-    function clearImage() {
-        attachedImg = null;
-        document.getElementById('img-strip').classList.remove('show');
-        document.getElementById('img-thumb').src = '';
-    }
-
-    function escapeHtml(s) {
-        return String(s || '')
-            .replace(/&/g, '&amp;')
-            .replace(/</g, '&lt;')
-            .replace(/>/g, '&gt;');
-    }
-
-    function toggleExpand(id, btn) {
-        const el = document.getElementById(id);
-        if (!el) return;
-        const exp = el.classList.toggle('expanded');
-        btn.textContent = exp ? 'تصغير' : 'توسيع';
-    }
-
-    function renderFeed() {
-        const feed = document.getElementById('chat-feed');
-        feed.innerHTML = chatHistory.map((m, i) => {
-            const isUser = m.role === 'user';
-            const imgBlock = m.image ? `<img class="turn-img" src="${m.image}" alt="Image">` : '';
-            const textId = `msg-txt-${i}`;
-            const codeId = `msg-code-${i}`;
-            const isLongText = (m.text || '').length > 140 || (m.text || '').split('\n').length > 4;
-
-            const textBlock = m.text ? `<div class="turn-text" id="${textId}">${escapeHtml(m.text)}</div>` : '';
-            const codeBlock = m.code ? `
-                <div class="lua-box">
-                    <div class="lua-topbar">
-                        <span class="lua-badge">Delta Luau • Bypass Ready</span>
-                        <div class="lua-actions">
-                            <button class="lua-btn" type="button" onclick="toggleExpand('${codeId}', this)">توسيع</button>
-                            <button class="lua-btn" type="button" onclick="copyCode(${i})">📋 نسخ</button>
-                            <button class="lua-btn save" type="button" onclick="downloadCode(${i})">⬇ .lua</button>
-                        </div>
-                    </div>
-                    <pre class="lua-pre" id="${codeId}"><code>${escapeHtml(m.code)}</code></pre>
-                </div>
-            ` : '';
-
-            return `
-                <div class="turn ${isUser ? 'user' : 'ai'}">
-                    <div class="turn-header">
-                        <div class="turn-role">${isUser ? 'أنت' : '✦ Gemini Delta AI'}</div>
-                        ${isLongText ? `<button class="expand-mini-btn" type="button" onclick="toggleExpand('${textId}', this)">توسيع</button>` : ''}
-                    </div>
-                    ${imgBlock}
-                    ${textBlock}
-                    ${codeBlock}
-                </div>
-            `;
-        }).join('');
-        feed.scrollTop = feed.scrollHeight;
-    }
-
-    async function copyCode(index) {
-        const item = chatHistory[index];
-        if (!item || !item.code) return;
-        const ok = await copyToClipboard(item.code);
-        showToast(ok ? '✓ تم نسخ السكربت' : 'تعذر النسخ');
-    }
-
-    function downloadCode(index) {
-        const item = chatHistory[index];
-        if (!item || !item.code) return;
-        const blob = new Blob([item.code], { type: 'text/plain;charset=utf-8' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = `delta_bypass_hub_${Date.now()}.lua`;
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-        URL.revokeObjectURL(url);
-        showToast('تم تحميل ملف .lua');
-    }
-
-    function extractUrlFromText(text) {
-        const match = (text || '').match(/https?:\/\/[^\s"'<>]+/i);
-        return match ? match[0].trim() : '';
-    }
-
-    function looksLikeLuaCode(text) {
-        if (!text) return false;
-        const hits = (text.match(/\b(local|function|end|game|workspace|Instance|UDim2|Color3|task\.spawn|RunService|Players|loadstring|pcall)\b/g) || []).length;
-        return hits >= 2 || text.length > 260;
-    }
-
-    function ingestScriptFaceAndCode(rawScript) {
-        const s = scriptState;
-        const summary = [];
-        if (!rawScript || !rawScript.trim()) return summary;
-
-        const cleanCode = rawScript.replace(/^```(?:lua|luau)?\s*/i, '').replace(/```\s*$/i, '').trim();
-        if (cleanCode && !s.importedRawScripts.includes(cleanCode)) {
-            s.importedRawScripts.push(cleanCode);
-            if (s.importedRawScripts.length > 4) s.importedRawScripts.shift();
-            summary.push('تم سحب جميع أكواد السكربت المرسل');
-        }
-
-        const titleMatch = cleanCode.match(/\.Text\s*=\s*["']([^"'\n]{2,32})["']/);
-        if (titleMatch) {
-            s.hubTitle = titleMatch[1].trim();
-            summary.push(`سحب عنوان الوجه (${s.hubTitle})`);
-        }
-
-        const sizeMatch = cleanCode.match(/UDim2\.new\(\s*0\s*,\s*(\d{2,4})\s*,\s*0\s*,\s*(\d{2,4})\s*\)/);
-        if (sizeMatch) {
-            s.uiSize = [
-                Math.min(850, Math.max(360, parseInt(sizeMatch[1], 10))),
-                Math.min(600, Math.max(240, parseInt(sizeMatch[2], 10)))
-            ];
-        }
-
-        const rgbMatches = [...cleanCode.matchAll(/Color3\.fromRGB\(\s*(\d{1,3})\s*,\s*(\d{1,3})\s*,\s*(\d{1,3})\s*\)/g)];
-        if (rgbMatches.length > 0) {
-            s.uiBgRGB = [
-                Math.min(255, parseInt(rgbMatches[0][1], 10)),
-                Math.min(255, parseInt(rgbMatches[0][2], 10)),
-                Math.min(255, parseInt(rgbMatches[0][3], 10))
-            ];
-            if (rgbMatches.length > 1) {
-                s.uiAccentRGB = [
-                    Math.min(255, parseInt(rgbMatches[1][1], 10)),
-                    Math.min(255, parseInt(rgbMatches[1][2], 10)),
-                    Math.min(255, parseInt(rgbMatches[1][3], 10))
-                ];
             }
-            summary.push('سحب ألوان الوجه');
-        }
-
-        const btnMatches = [...cleanCode.matchAll(/\.Text\s*=\s*["']([^"'\n]{2,30})["']/g)];
-        for (const m of btnMatches) {
-            const label = m[1].trim();
-            if (!/^(x|-|فتح|إغلاق|اغلاق)$/i.test(label) && !s.extractedButtons.includes(label)) {
-                s.extractedButtons.push(label);
-                if (s.extractedButtons.length >= 10) break;
-            }
-        }
-        return summary;
+        } catch {}
+        showToast('الصق الرابط مباشرة في الحقل');
     }
 
-    function compileMergedLuau() {
-        const s = scriptState;
-        const [bgR, bgG, bgB] = s.uiBgRGB;
-        const [acR, acG, acB] = s.uiAccentRGB;
-        const [winW, winH] = s.uiSize;
-        const safeKey = (s.bypassedKey || '').replace(/"/g, '');
-        const safeKeyLink = (s.lastKeyLink || '').replace(/"/g, '');
+    function addToHistory(url) {
+        if (!url) return;
+        appData.history = [url, ...appData.history.filter(u => u !== url)].slice(0, 15);
+        saveData();
+    }
 
-        const lines = [
-            `-- Delta Hub + Bypass Support | جميع المميزات تبدأ مطفأة (OFF) حتى تضغط زرها`,
+    function renderHistory() {
+        const box = document.getElementById('history-list');
+        if (!appData.history.length) {
+            box.innerHTML = '<div class="history-item"><span class="history-url">لا يوجد سجل محفوظ بعد</span></div>';
+            return;
+        }
+        box.innerHTML = appData.history.map((u, idx) => `
+            <div class="history-item">
+                <span class="history-url">${escapeHtml(u)}</span>
+                <button class="ghost-btn" type="button" onclick="useHistoryUrl(${idx})">فتح</button>
+            </div>
+        `).join('');
+    }
+
+    function useHistoryUrl(idx) {
+        const u = appData.history[idx];
+        if (!u) return;
+        document.getElementById('single-url-input').value = u;
+        window.open(u, '_blank', 'noopener,noreferrer');
+    }
+
+    function handleSingleAction() {
+        const url = (document.getElementById('single-url-input').value || '').trim();
+        if (!url) {
+            showToast('أدخل رابطاً أولاً');
+            return;
+        }
+        addToHistory(url);
+        let note = `تم حفظ الرابط في السجل: ${url}`;
+        try {
+            const parsed = new URL(url);
+            for (const k of ['key', 'token', 'code']) {
+                const val = parsed.searchParams.get(k);
+                if (val) {
+                    appData.key = val;
+                    document.getElementById('final-key-input').value = val;
+                    note += `\nتم استخراج مفتاح من الرابط: ${val}`;
+                    break;
+                }
+            }
+        } catch {}
+        window.open(url, '_blank', 'noopener,noreferrer');
+        appData.messages.push({ role: 'ai', text: note, code: appData.key ? buildLua() : null });
+        saveData();
+        renderMessages();
+    }
+
+    function handleBulkAction() {
+        const lines = (document.getElementById('bulk-urls-input').value || '')
+            .split(/\r?\n/)
+            .map(s => s.trim())
+            .filter(Boolean);
+        if (!lines.length) {
+            showToast('أدخل رابطاً واحداً على الأقل');
+            return;
+        }
+        lines.forEach(addToHistory);
+        appData.messages.push({
+            role: 'ai',
+            text: `تم حفظ ${lines.length} رابط في السجل المحلي.`,
+            code: null
+        });
+        saveData();
+        renderMessages();
+        showToast('تم حفظ الروابط');
+    }
+
+    function mergeKeyToLua() {
+        const k = (document.getElementById('final-key-input').value || '').trim();
+        if (!k) {
+            showToast('أدخل المفتاح أولاً');
+            return;
+        }
+        appData.key = k;
+        appData.messages.push({
+            role: 'ai',
+            text: `تم دمج المفتاح داخل السكربت: ${k}`,
+            code: buildLua()
+        });
+        saveData();
+        renderMessages();
+        showToast('تم دمج المفتاح');
+    }
+
+    function buildLua() {
+        const safeKey = (appData.key || '').replace(/"/g, '');
+        return [
+            `-- ${appData.hubTitle} | جميع المميزات تبدأ مطفأة (OFF)`,
             `local Players = game:GetService("Players")`,
-            `local RunService = game:GetService("RunService")`,
-            `local UserInputService = game:GetService("UserInputService")`,
             `local lp = Players.LocalPlayer`,
-            `local DeltaBypassKey = "${safeKey}"`,
-            `local DeltaKeySourceUrl = "${safeKeyLink}"`,
-            `local BypassPortal = "${BYPASS_PORTAL_URL}"`,
-            ``,
-            `pcall(function()`,
-            `    local old = (gethui and gethui():FindFirstChild("DeltaBypassHub")) or game:GetService("CoreGui"):FindFirstChild("DeltaBypassHub")`,
-            `    if old then old:Destroy() end`,
-            `end)`,
+            `local ScriptKey = "${safeKey}"`,
             ``,
             `local gui = Instance.new("ScreenGui")`,
-            `gui.Name = "DeltaBypassHub"`,
+            `gui.Name = "DeltaHubUI"`,
             `gui.ResetOnSpawn = false`,
             `gui.Parent = (gethui and gethui()) or game:GetService("CoreGui")`,
             ``,
-            `local openBtn = Instance.new("TextButton", gui)`,
-            `openBtn.Size = UDim2.new(0, 74, 0, 34); openBtn.Position = UDim2.new(0, 14, 0.5, -17)`,
-            `openBtn.BackgroundColor3 = Color3.fromRGB(${bgR}, ${bgG}, ${bgB}); openBtn.TextColor3 = Color3.fromRGB(245, 246, 250)`,
-            `openBtn.Font = Enum.Font.GothamBold; openBtn.TextSize = 13; openBtn.Text = "فتح"`,
-            `openBtn.Visible = false; openBtn.Active = true; openBtn.Draggable = true`,
-            `Instance.new("UICorner", openBtn).CornerRadius = UDim.new(0, 10)`,
+            `local frame = Instance.new("Frame", gui)`,
+            `frame.Size = UDim2.new(0, 320, 0, 170)`,
+            `frame.Position = UDim2.new(0.5, -160, 0.5, -85)`,
+            `frame.BackgroundColor3 = Color3.fromRGB(22, 23, 27)`,
+            `frame.Active = true; frame.Draggable = true`,
+            `Instance.new("UICorner", frame).CornerRadius = UDim.new(0, 12)`,
             ``,
-            `local win = Instance.new("Frame", gui)`,
-            `win.Size = UDim2.new(0, ${winW}, 0, ${winH})`,
-            `win.Position = UDim2.new(0.5, -${Math.floor(winW / 2)}, 0.5, -${Math.floor(winH / 2)})`,
-            `win.BackgroundColor3 = Color3.fromRGB(${bgR}, ${bgG}, ${bgB})`,
-            `win.BorderSizePixel = 0; win.Active = true; win.Draggable = true`,
-            `Instance.new("UICorner", win).CornerRadius = UDim.new(0, 12)`,
+            `local title = Instance.new("TextLabel", frame)`,
+            `title.Size = UDim2.new(1, -20, 0, 36); title.Position = UDim2.new(0, 10, 0, 8)`,
+            `title.BackgroundTransparency = 1; title.Text = "${appData.hubTitle.replace(/"/g, '')}"`,
+            `title.TextColor3 = Color3.fromRGB(138, 180, 248); title.Font = Enum.Font.GothamBold; title.TextSize = 15`,
             ``,
-            `local topBar = Instance.new("Frame", win)`,
-            `topBar.Size = UDim2.new(1, 0, 0, 40)`,
-            `topBar.BackgroundColor3 = Color3.fromRGB(${Math.max(10, bgR - 6)}, ${Math.max(10, bgG - 6)}, ${Math.max(12, bgB - 5)})`,
-            `topBar.BorderSizePixel = 0; Instance.new("UICorner", topBar).CornerRadius = UDim.new(0, 12)`,
+            `local spdBtn = Instance.new("TextButton", frame)`,
+            `spdBtn.Size = UDim2.new(1, -24, 0, 40); spdBtn.Position = UDim2.new(0, 12, 0, 56)`,
+            `spdBtn.BackgroundColor3 = Color3.fromRGB(36, 40, 52); spdBtn.TextColor3 = Color3.fromRGB(240, 242, 248)`,
+            `spdBtn.Font = Enum.Font.GothamBold; spdBtn.TextSize = 13; spdBtn.Text = "السرعة (${appData.speed}): OFF"`,
+            `Instance.new("UICorner", spdBtn).CornerRadius = UDim.new(0, 10)`,
             ``,
-            `local titleLbl = Instance.new("TextLabel", topBar)`,
-            `titleLbl.Size = UDim2.new(1, -90, 1, 0); titleLbl.Position = UDim2.new(0, 12, 0, 0)`,
-            `titleLbl.BackgroundTransparency = 1; titleLbl.Text = "${s.hubTitle.replace(/"/g, '')}"`,
-            `titleLbl.TextColor3 = Color3.fromRGB(${acR}, ${acG}, ${acB})`,
-            `titleLbl.Font = Enum.Font.GothamBlack; titleLbl.TextSize = 14; titleLbl.TextXAlignment = Enum.TextXAlignment.Left`,
-            ``,
-            `local minBtn = Instance.new("TextButton", topBar)`,
-            `minBtn.Size = UDim2.new(0, 26, 0, 26); minBtn.Position = UDim2.new(1, -64, 0.5, -13)`,
-            `minBtn.BackgroundColor3 = Color3.fromRGB(42, 46, 58); minBtn.TextColor3 = Color3.fromRGB(255, 255, 255)`,
-            `minBtn.Font = Enum.Font.GothamBlack; minBtn.TextSize = 14; minBtn.Text = "-"`,
-            `Instance.new("UICorner", minBtn).CornerRadius = UDim.new(0, 7)`,
-            ``,
-            `local closeBtn = Instance.new("TextButton", topBar)`,
-            `closeBtn.Size = UDim2.new(0, 26, 0, 26); closeBtn.Position = UDim2.new(1, -32, 0.5, -13)`,
-            `closeBtn.BackgroundColor3 = Color3.fromRGB(185, 28, 28); closeBtn.TextColor3 = Color3.fromRGB(255, 255, 255)`,
-            `closeBtn.Font = Enum.Font.GothamBlack; closeBtn.TextSize = 12; closeBtn.Text = "X"`,
-            `Instance.new("UICorner", closeBtn).CornerRadius = UDim.new(0, 7)`,
-            ``,
-            `minBtn.MouseButton1Click:Connect(function() win.Visible = false; openBtn.Visible = true end)`,
-            `openBtn.MouseButton1Click:Connect(function() win.Visible = true; openBtn.Visible = false end)`,
-            `closeBtn.MouseButton1Click:Connect(function() gui:Destroy() end)`,
-            ``,
-            `local listFrame = Instance.new("ScrollingFrame", win)`,
-            `listFrame.Size = UDim2.new(1, -16, 1, -50); listFrame.Position = UDim2.new(0, 8, 0, 46)`,
-            `listFrame.BackgroundTransparency = 1; listFrame.ScrollBarThickness = 3; listFrame.CanvasSize = UDim2.new(0, 0, 0, 560)`,
-            `local layout = Instance.new("UIListLayout", listFrame); layout.Padding = UDim.new(0, 7)`,
-            ``,
-            `local function addToggle(titleText, onToggle)`,
-            `    local state = false`,
-            `    local row = Instance.new("Frame", listFrame)`,
-            `    row.Size = UDim2.new(1, -4, 0, 44); row.BackgroundColor3 = Color3.fromRGB(30, 32, 38); row.BorderSizePixel = 0`,
-            `    Instance.new("UICorner", row).CornerRadius = UDim.new(0, 10)`,
-            `    local lbl = Instance.new("TextLabel", row)`,
-            `    lbl.Size = UDim2.new(1, -74, 1, 0); lbl.Position = UDim2.new(0, 10, 0, 0); lbl.BackgroundTransparency = 1`,
-            `    lbl.Text = titleText; lbl.TextColor3 = Color3.fromRGB(238, 240, 245); lbl.Font = Enum.Font.GothamBold; lbl.TextSize = 12`,
-            `    lbl.TextXAlignment = Enum.TextXAlignment.Right`,
-            `    local track = Instance.new("TextButton", row)`,
-            `    track.Size = UDim2.new(0, 46, 0, 24); track.Position = UDim2.new(1, -58, 0.5, -12)`,
-            `    track.BackgroundColor3 = Color3.fromRGB(16, 17, 21); track.Text = ""`,
-            `    Instance.new("UICorner", track).CornerRadius = UDim.new(1, 0)`,
-            `    local knob = Instance.new("Frame", track)`,
-            `    knob.Size = UDim2.new(0, 18, 0, 18); knob.Position = UDim2.new(0, 3, 0.5, -9)`,
-            `    knob.BackgroundColor3 = Color3.fromRGB(230, 232, 240); Instance.new("UICorner", knob).CornerRadius = UDim.new(1, 0)`,
-            `    track.MouseButton1Click:Connect(function()`,
-            `        state = not state`,
-            `        track.BackgroundColor3 = state and Color3.fromRGB(${acR}, ${acG}, ${acB}) or Color3.fromRGB(16, 17, 21)`,
-            `        knob.Position = state and UDim2.new(1, -21, 0.5, -9) or UDim2.new(0, 3, 0.5, -9)`,
-            `        task.spawn(function() pcall(onToggle, state) end)`,
-            `    end)`,
-            `end`,
-            ``
-        ];
-
-        if (s.touchSpeedSlider) {
-            lines.push(
-                `local touchSpeed = ${s.speed}; local draggingSpd = false`,
-                `local sCard = Instance.new("Frame", listFrame)`,
-                `sCard.Size = UDim2.new(1, -4, 0, 52); sCard.BackgroundColor3 = Color3.fromRGB(30, 32, 38)`,
-                `Instance.new("UICorner", sCard).CornerRadius = UDim.new(0, 10)`,
-                `local sLbl = Instance.new("TextLabel", sCard)`,
-                `sLbl.Size = UDim2.new(1, -18, 0, 18); sLbl.Position = UDim2.new(0, 9, 0, 4); sLbl.BackgroundTransparency = 1`,
-                `sLbl.Text = "السرعة (لمس): " .. tostring(touchSpeed); sLbl.TextColor3 = Color3.fromRGB(238, 240, 245)`,
-                `sLbl.Font = Enum.Font.GothamBold; sLbl.TextSize = 11; sLbl.TextXAlignment = Enum.TextXAlignment.Right`,
-                `local barBg = Instance.new("Frame", sCard)`,
-                `barBg.Size = UDim2.new(1, -20, 0, 12); barBg.Position = UDim2.new(0, 10, 0, 30); barBg.BackgroundColor3 = Color3.fromRGB(16, 17, 21)`,
-                `Instance.new("UICorner", barBg).CornerRadius = UDim.new(1, 0)`,
-                `local barFill = Instance.new("Frame", barBg)`,
-                `barFill.Size = UDim2.new(math.clamp((touchSpeed - 16) / 234, 0, 1), 0, 1, 0); barFill.BackgroundColor3 = Color3.fromRGB(${acR}, ${acG}, ${acB})`,
-                `Instance.new("UICorner", barFill).CornerRadius = UDim.new(1, 0)`,
-                `local function setSpdFromX(x)`,
-                `    local pct = math.clamp((x - barBg.AbsolutePosition.X) / math.max(1, barBg.AbsoluteSize.X), 0, 1)`,
-                `    touchSpeed = math.floor(16 + pct * 234)`,
-                `    barFill.Size = UDim2.new(pct, 0, 1, 0)`,
-                `    sLbl.Text = "السرعة (لمس): " .. tostring(touchSpeed)`,
-                `    local hum = lp.Character and lp.Character:FindFirstChildOfClass("Humanoid")`,
-                `    if hum then hum.WalkSpeed = touchSpeed end`,
-                `end`,
-                `barBg.InputBegan:Connect(function(inp)`,
-                `    if inp.UserInputType == Enum.UserInputType.Touch or inp.UserInputType == Enum.UserInputType.MouseButton1 then draggingSpd = true; setSpdFromX(inp.Position.X) end`,
-                `end)`,
-                `UserInputService.InputChanged:Connect(function(inp)`,
-                `    if draggingSpd and (inp.UserInputType == Enum.UserInputType.Touch or inp.UserInputType == Enum.UserInputType.MouseMovement) then setSpdFromX(inp.Position.X) end`,
-                `end)`,
-                `UserInputService.InputEnded:Connect(function(inp)`,
-                `    if inp.UserInputType == Enum.UserInputType.Touch or inp.UserInputType == Enum.UserInputType.MouseButton1 then draggingSpd = false end`,
-                `end)`,
-                ``
-            );
-        }
-
-        if (s.fly) {
-            lines.push(
-                `local flyOn = false; local bv, bg`,
-                `local function stopFly()`,
-                `    flyOn = false; if bv then bv:Destroy(); bv = nil end; if bg then bg:Destroy(); bg = nil end`,
-                `    local h = lp.Character and lp.Character:FindFirstChildOfClass("Humanoid"); if h then h.PlatformStand = false end`,
-                `end`,
-                `addToggle("طيران حقيقي (Fly)", function(v)`,
-                `    if not v then stopFly(); return end`,
-                `    local r = lp.Character and lp.Character:FindFirstChild("HumanoidRootPart")`,
-                `    local h = lp.Character and lp.Character:FindFirstChildOfClass("Humanoid")`,
-                `    if not r or not h then return end`,
-                `    flyOn = true; h.PlatformStand = true`,
-                `    bv = Instance.new("BodyVelocity", r); bv.MaxForce = Vector3.new(1e6, 1e6, 1e6); bv.Velocity = Vector3.zero`,
-                `    bg = Instance.new("BodyGyro", r); bg.MaxTorque = Vector3.new(1e6, 1e6, 1e6); bg.P = 9000`,
-                `    task.spawn(function()`,
-                `        while flyOn and r.Parent and h.Parent do`,
-                `            local cam = workspace.CurrentCamera`,
-                `            bv.Velocity = (h.MoveDirection.Magnitude > 0.05) and (cam.CFrame.LookVector * 52) or Vector3.zero`,
-                `            bg.CFrame = cam.CFrame; task.wait()`,
-                `        end; stopFly()`,
-                `    end)`,
-                `end)`,
-                ``
-            );
-        }
-
-        if (s.espRoles) {
-            lines.push(
-                `local espOn = false`,
-                `local function clearEsp()`,
-                `    for _, p in ipairs(Players:GetPlayers()) do if p.Character and p.Character:FindFirstChild("BypassHL") then p.Character.BypassHL:Destroy() end end`,
-                `end`,
-                `addToggle("كشف القاتل والشريف (ESP)", function(v)`,
-                `    espOn = v; if not v then clearEsp(); return end`,
-                `    task.spawn(function()`,
-                `        while espOn do`,
-                `            for _, p in ipairs(Players:GetPlayers()) do`,
-                `                if p ~= lp and p.Character then`,
-                `                    local bp = p:FindFirstChild("Backpack")`,
-                `                    local k = (bp and bp:FindFirstChild("Knife")) or p.Character:FindFirstChild("Knife")`,
-                `                    local g = (bp and bp:FindFirstChild("Gun")) or p.Character:FindFirstChild("Gun")`,
-                `                    local col = k and Color3.fromRGB(239, 68, 68) or (g and Color3.fromRGB(59, 130, 246) or Color3.fromRGB(34, 197, 94))`,
-                `                    local hl = p.Character:FindFirstChild("BypassHL") or Instance.new("Highlight", p.Character)`,
-                `                    hl.Name = "BypassHL"; hl.DepthMode = Enum.HighlightDepthMode.AlwaysOnTop; hl.FillColor = col; hl.OutlineColor = col`,
-                `                end`,
-                `            end; task.wait(0.5)`,
-                `        end; clearEsp()`,
-                `    end)`,
-                `end)`,
-                ``
-            );
-        }
-
-        s.importedRawScripts.forEach((raw, idx) => {
-            const safeBody = raw.replace(/\]\]/g, '] ]');
-            lines.push(
-                `local function runImportedScript_${idx + 1}()`,
-                `    pcall(function()`,
-                `        local fn = loadstring([=[`,
-                safeBody,
-                `]=])`,
-                `        if fn then fn() end`,
-                `    end)`,
-                `end`,
-                `addToggle("تشغيل كود السكربت المأخوذ #${idx + 1}", function(v) if v then runImportedScript_${idx + 1}() end end)`,
-                ``
-            );
-        });
-
-        lines.push(`print("Delta Bypass Hub Ready | Key:", DeltaBypassKey)`);
-        return lines.join('\n');
+            `local spdOn = false`,
+            `spdBtn.MouseButton1Click:Connect(function()`,
+            `    spdOn = not spdOn`,
+            `    spdBtn.Text = "السرعة (${appData.speed}): " .. (spdOn and "ON" or "OFF")`,
+            `    local hum = lp.Character and lp.Character:FindFirstChildOfClass("Humanoid")`,
+            `    if hum then hum.WalkSpeed = spdOn and ${appData.speed} or 16 end`,
+            `end)`
+        ].join('\n');
     }
 
-    async function handleSubmit() {
-        if (isBusy) return;
+    function sendPrompt() {
         const box = document.getElementById('prompt-box');
-        const text = box.value.trim();
-        const imgSnap = attachedImg ? { ...attachedImg } : null;
-
-        if (!text && !imgSnap) {
-            showToast('اكتب رابط المفتاح أو الصق سكربتاً');
-            return;
-        }
-
-        chatHistory.push({
-            role: 'user',
-            text,
-            image: imgSnap ? imgSnap.dataUrl : null,
-            code: null
-        });
-
+        const txt = box.value.trim();
+        if (!txt) return;
+        appData.messages.push({ role: 'user', text: txt, code: null });
         box.value = '';
-        box.style.height = '40px';
-        clearImage();
-        renderFeed();
-        saveChatHistory();
 
-        isBusy = true;
-        const btn = document.getElementById('send-btn');
-        btn.disabled = true;
-        btn.textContent = '...';
+        const num = txt.match(/(\d{2,3})/);
+        if (num) appData.speed = Math.min(250, Math.max(16, parseInt(num[1], 10)));
 
-        try {
-            const changes = [];
-            scriptState.active = true;
-
-            const foundUrl = extractUrlFromText(text);
-            if (foundUrl) {
-                scriptState.lastKeyLink = foundUrl;
-                syncBypassInputs();
-                await copyToClipboard(foundUrl);
-                window.open(`${BYPASS_PORTAL_URL}/?url=${encodeURIComponent(foundUrl)}`, '_blank', 'noopener,noreferrer');
-                changes.push(`تم نسخ الرابط للحافظة وفتح ${BYPASS_PORTAL_URL} لتلصقه بضغطة Paste`);
-            }
-
-            if (looksLikeLuaCode(text)) {
-                const pulled = ingestScriptFaceAndCode(text);
-                changes.push(...pulled);
-            }
-
-            if (/طير|طيران|fly/.test(text.toLowerCase())) {
-                scriptState.fly = true;
-                changes.push('تفعيل الطيران الحقيقي (Fly)');
-            }
-            if (/لمس|سحب|slider|touch|سرع|speed/.test(text.toLowerCase())) {
-                scriptState.touchSpeedSlider = true;
-                const m = text.match(/(\d{2,3})/);
-                if (m) scriptState.speed = Math.min(250, Math.max(16, parseInt(m[1], 10)));
-                changes.push(`ضبط التحكم بالسرعة باللمس (${scriptState.speed})`);
-            }
-            if (/قاتل|شريف|murder|sheriff|esp|كشف/.test(text.toLowerCase())) {
-                scriptState.espRoles = true;
-                changes.push('تفعيل كشف القاتل والشريف (ESP)');
-            }
-
-            if (!changes.length) {
-                changes.push('تم تحديث السكربت مع إبقاء المميزات مطفأة (OFF) عند فتحه');
-            }
-
-            saveScriptState();
-            const code = compileMergedLuau();
-            chatHistory.push({
-                role: 'ai',
-                text: 'تم التنفيذ:\n• ' + changes.join('\n• '),
-                code
-            });
-            renderFeed();
-            saveChatHistory();
-        } finally {
-            isBusy = false;
-            btn.disabled = false;
-            btn.textContent = 'إرسال ✦';
-        }
+        appData.messages.push({
+            role: 'ai',
+            text: 'تم تحديث السكربت مع إبقاء المميزات مطفأة (OFF) عند فتحه.',
+            code: buildLua()
+        });
+        saveData();
+        renderMessages();
     }
 
-    syncBypassInputs();
-    renderStateBar();
-    renderFeed();
+    function resetAll() {
+        localStorage.removeItem(STORAGE_KEY);
+        appData = loadData();
+        document.getElementById('single-url-input').value = '';
+        document.getElementById('final-key-input').value = '';
+        renderHistory();
+        renderMessages();
+        showToast('تمت إعادة التعيين');
+    }
+
+    function escapeHtml(s) {
+        return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    function copyBlock(idx) {
+        const txt = appData.messages[idx] && appData.messages[idx].code;
+        if (!txt) return;
+        navigator.clipboard?.writeText(txt);
+        showToast('تم النسخ');
+    }
+
+    function renderMessages() {
+        const feed = document.getElementById('chat-feed');
+        feed.innerHTML = appData.messages.map((m, i) => `
+            <div class="turn ${m.role}">
+                <div class="turn-role">${m.role === 'user' ? 'أنت' : '✦ Gemini Delta Studio'}</div>
+                ${m.text ? `<div class="turn-text">${escapeHtml(m.text)}</div>` : ''}
+                ${m.code ? `
+                    <div class="lua-box">
+                        <div class="lua-topbar">
+                            <span class="turn-role">Delta Luau</span>
+                            <button class="ghost-btn" type="button" onclick="copyBlock(${i})">📋 نسخ</button>
+                        </div>
+                        <pre class="lua-pre"><code>${escapeHtml(m.code)}</code></pre>
+                    </div>
+                ` : ''}
+            </div>
+        `).join('');
+        feed.scrollTop = feed.scrollHeight;
+    }
+
+    if (appData.key) document.getElementById('final-key-input').value = appData.key;
+    renderHistory();
+    renderMessages();
 </script>
 
 </body>
