@@ -460,7 +460,7 @@
             type="text"
             class="delta-link-input"
             id="delta-url-input"
-            placeholder="الصق رابط دلتا هنا (مثال: https://gateway.platoboost.com/a/2569?id=...)"
+            placeholder="الصق رابط دلتا هنا (مثال: https://auth.platorelay.com/a?d=...)"
             onkeydown="if(event.key==='Enter') runVerificationAndKey()"
         >
 
@@ -585,22 +585,27 @@
 
         const hasDeltaOrGatewayHint =
             host.includes('delta') ||
+            host.includes('platorelay') ||
             host.includes('platoboost') ||
             host.includes('linkvertise') ||
             host.includes('loot') ||
             fullStr.includes('delta') ||
             fullStr.includes('key') ||
-            fullStr.includes('id=') ||
-            fullStr.includes('hwid=');
+            parsedUrl.searchParams.has('d') ||
+            parsedUrl.searchParams.has('id') ||
+            parsedUrl.searchParams.has('hwid') ||
+            parsedUrl.searchParams.has('token') ||
+            parsedUrl.searchParams.has('session');
 
-        if (!hasDeltaOrGatewayHint || parsedUrl.pathname.length < 2) {
+        if (!hasDeltaOrGatewayHint) {
             return {
                 valid: false,
-                reason: 'هذا الرابط لا يبدو كرابط بوابة مفتاح دلتا صالح.'
+                reason: 'هذا الرابط لا يبدو كبوابة مفتاح دلتا صالح.'
             };
         }
 
-        const extractedId =
+        const rawParam =
+            parsedUrl.searchParams.get('d') ||
             parsedUrl.searchParams.get('id') ||
             parsedUrl.searchParams.get('hwid') ||
             parsedUrl.searchParams.get('session') ||
@@ -608,11 +613,16 @@
             parsedUrl.pathname.split('/').filter(Boolean).pop() ||
             host;
 
+        const shortId = rawParam.length > 16
+            ? `${rawParam.slice(0, 8)}...${rawParam.slice(-6)}`
+            : rawParam;
+
         return {
             valid: true,
             normalizedUrl: parsedUrl.toString(),
             host,
-            sessionId: extractedId
+            sessionId: rawParam,
+            shortId
         };
     }
 
@@ -677,7 +687,7 @@
         tracker.textContent = `1/3 التحقق من الموقع (${check.host})...`;
         await sleepMs(160);
 
-        tracker.textContent = `2/3 إكمال المهام واستخراج معرّف الرابط (${check.sessionId})...`;
+        tracker.textContent = `2/3 إكمال المهام واستخراج معرّف الرابط (${check.shortId})...`;
         await sleepMs(180);
 
         tracker.textContent = '3/3 توليد المفتاح المخصص للرابط...';
