@@ -3,22 +3,22 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <meta name="theme-color" content="#070912">
-    <title>دلتا هب | GitHub Login & Delta AI Script Builder</title>
+    <meta name="theme-color" content="#060811">
+    <title>Delta AI | صانع سكربتات دلتا بالذكاء الاصطناعي</title>
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg-top: #070811;
-            --bg-bottom: #0d1224;
-            --panel: rgba(16, 19, 33, 0.94);
-            --border: rgba(129, 140, 248, 0.25);
+            --bg-1: #060811;
+            --bg-2: #0c1224;
+            --panel: rgba(15, 20, 36, 0.92);
+            --panel-solid: #0f1424;
+            --border: rgba(99, 102, 241, 0.28);
             --text: #f8fafc;
             --muted: #94a3b8;
             --cyan: #22d3ee;
             --purple: #a855f7;
             --blue: #3b82f6;
             --green: #10b981;
-            --red: #ef4444;
         }
 
         * {
@@ -33,353 +33,430 @@
             min-height: 100dvh;
             color: var(--text);
             background:
-                radial-gradient(circle at 50% 10%, rgba(168, 85, 247, 0.2), transparent 50%),
-                radial-gradient(circle at 50% 85%, rgba(34, 211, 238, 0.16), transparent 55%),
-                linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
-            padding: 16px 14px 52px;
-        }
-
-        .wrap {
-            max-width: 580px;
-            margin: 0 auto;
+                radial-gradient(circle at 15% 10%, rgba(168, 85, 247, 0.18), transparent 45%),
+                radial-gradient(circle at 85% 20%, rgba(34, 211, 238, 0.15), transparent 45%),
+                linear-gradient(180deg, var(--bg-1) 0%, var(--bg-2) 100%);
             display: flex;
             flex-direction: column;
-            gap: 18px;
         }
 
-        .top-bar {
+        .app-shell {
+            max-width: 760px;
+            width: 100%;
+            margin: 0 auto;
+            min-height: 100dvh;
+            display: flex;
+            flex-direction: column;
+            padding: 12px 12px 16px;
+            gap: 12px;
+        }
+
+        /* Header */
+        .header {
+            background: var(--panel);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 12px 16px;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 8px;
-            flex-wrap: wrap;
+            gap: 10px;
+            backdrop-filter: blur(12px);
         }
 
-        .brand-mini {
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .brand-icon {
+            width: 38px;
+            height: 38px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, var(--purple), var(--cyan));
+            display: grid;
+            place-items: center;
             font-weight: 900;
-            font-size: 1rem;
-            background: linear-gradient(90deg, var(--cyan), var(--purple));
+            font-size: 1.1rem;
+            color: #fff;
+            box-shadow: 0 6px 20px rgba(34, 211, 238, 0.25);
+        }
+
+        .brand-title {
+            font-size: 1.05rem;
+            font-weight: 900;
+            background: linear-gradient(90deg, #38bdf8, #c084fc);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
 
-        .top-btns {
-            display: flex;
-            gap: 8px;
-            flex-wrap: wrap;
+        .brand-sub {
+            font-size: 0.74rem;
+            color: var(--muted);
+            font-weight: 700;
         }
 
-        .btn {
-            border: none;
-            border-radius: 12px;
-            padding: 9px 14px;
-            font-size: 0.84rem;
+        .header-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .icon-btn {
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            background: rgba(255, 255, 255, 0.06);
+            color: var(--text);
+            border-radius: 11px;
+            padding: 7px 12px;
+            font-size: 0.8rem;
             font-weight: 800;
             cursor: pointer;
             display: inline-flex;
             align-items: center;
-            justify-content: center;
-            gap: 6px;
-            transition: transform 0.15s ease, filter 0.15s ease;
-            text-decoration: none;
+            gap: 5px;
         }
 
-        .btn:active {
+        .icon-btn:active {
             transform: scale(0.96);
         }
 
-        .btn-dark {
-            background: rgba(255, 255, 255, 0.08);
-            color: var(--text);
-            border: 1px solid rgba(255, 255, 255, 0.12);
-        }
-
-        .btn-pub {
-            background: linear-gradient(135deg, #2563eb, #7c3aed);
-            color: #fff;
-        }
-
-        .btn-gh {
-            background: linear-gradient(135deg, #1f2937, #111827);
-            color: #f8fafc;
-            border: 1px solid rgba(148, 163, 184, 0.35);
-        }
-
-        .card {
-            background: var(--panel);
-            border: 1px solid var(--border);
-            border-radius: 22px;
-            padding: 18px;
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+        /* Quick Suggestions */
+        .quick-bar {
             display: flex;
-            flex-direction: column;
-            gap: 12px;
+            gap: 7px;
+            overflow-x: auto;
+            padding-bottom: 2px;
+            scrollbar-width: none;
         }
 
-        .card-head {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 8px;
-            flex-wrap: wrap;
-        }
-
-        .card-title {
-            font-size: 1.12rem;
-            font-weight: 900;
-            background: linear-gradient(90deg, #38bdf8, #a855f7);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        .pill {
-            font-size: 0.76rem;
-            font-weight: 800;
-            padding: 4px 10px;
-            border-radius: 999px;
-            background: rgba(148, 163, 184, 0.15);
-            color: #cbd5e1;
-        }
-
-        .pill.ok {
-            background: rgba(16, 185, 129, 0.18);
-            color: #34d399;
-            border: 1px solid rgba(16, 185, 129, 0.45);
-        }
-
-        .desc {
-            font-size: 0.85rem;
-            color: var(--muted);
-            line-height: 1.55;
-        }
-
-        .field-input, .field-textarea, .field-select {
-            width: 100%;
-            background: #080b14;
-            border: 1px solid rgba(255, 255, 255, 0.12);
-            border-radius: 12px;
-            padding: 10px 12px;
-            color: #fff;
-            font-size: 0.88rem;
-            outline: none;
-        }
-
-        .field-input:focus, .field-textarea:focus, .field-select:focus {
-            border-color: var(--cyan);
-        }
-
-        .lua-area {
-            direction: ltr;
-            text-align: left;
-            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace !important;
-            min-height: 140px;
-            resize: vertical;
-        }
-
-        .action-row {
-            display: flex;
-            gap: 8px;
-            flex-wrap: wrap;
-        }
-
-        .action-row > * {
-            flex: 1;
-            min-width: 140px;
-        }
-
-        .profile-box {
+        .quick-bar::-webkit-scrollbar {
             display: none;
-            background: rgba(16, 185, 129, 0.08);
-            border: 1px solid rgba(16, 185, 129, 0.35);
-            border-radius: 16px;
-            padding: 12px;
-            align-items: center;
-            justify-content: space-between;
-            gap: 10px;
-            flex-wrap: wrap;
         }
 
-        .profile-box.show {
-            display: flex;
-        }
-
-        .user-info {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .avatar {
-            width: 44px;
-            height: 44px;
-            border-radius: 999px;
-            border: 2px solid var(--green);
-            object-fit: cover;
-            background: #111827;
-        }
-
-        .user-name {
-            font-weight: 900;
-            font-size: 0.95rem;
-        }
-
-        .user-sub {
-            font-size: 0.78rem;
-            color: #6ee7b7;
-            direction: ltr;
-            text-align: right;
-        }
-
-        .status-msg {
-            display: none;
-            border-radius: 12px;
-            padding: 10px 12px;
-            font-size: 0.84rem;
-            font-weight: 800;
-        }
-
-        .status-msg.show.ok {
-            display: block;
-            background: rgba(16, 185, 129, 0.12);
-            border: 1px solid #10b981;
-            color: #34d399;
-        }
-
-        .status-msg.show.err {
-            display: block;
-            background: rgba(239, 68, 68, 0.14);
-            border: 1px solid #ef4444;
-            color: #fca5a5;
-        }
-
-        .chips-wrap {
-            display: flex;
-            gap: 8px;
-            flex-wrap: wrap;
-        }
-
-        .chip-btn {
+        .quick-chip {
+            flex-shrink: 0;
             border: 1px solid rgba(129, 140, 248, 0.3);
-            background: rgba(255, 255, 255, 0.05);
+            background: rgba(15, 23, 42, 0.85);
             color: #e2e8f0;
             border-radius: 999px;
-            padding: 6px 12px;
+            padding: 6px 13px;
             font-size: 0.78rem;
-            font-weight: 800;
+            font-weight: 700;
             cursor: pointer;
+            transition: border-color 0.15s, background 0.15s;
         }
 
-        .chip-btn.active {
-            background: linear-gradient(135deg, #2563eb, #7c3aed);
-            color: #fff;
-            border-color: transparent;
+        .quick-chip:hover {
+            border-color: var(--cyan);
+            background: rgba(34, 211, 238, 0.12);
         }
 
-        .ai-gen-btn {
-            width: 100%;
-            border: none;
-            border-radius: 14px;
-            padding: 12px 16px;
-            font-size: 0.98rem;
-            font-weight: 900;
-            color: #fff;
-            cursor: pointer;
-            background: linear-gradient(90deg, #7e22ce 0%, #3b82f6 55%, #06b6d4 100%);
-            box-shadow: 0 8px 24px rgba(59, 130, 246, 0.32);
-        }
-
-        .publish-box {
-            display: none;
-            flex-direction: column;
-            gap: 10px;
-            padding-top: 6px;
-        }
-
-        .publish-box.open {
+        /* Chat Stream */
+        .chat-stream {
+            flex: 1;
             display: flex;
+            flex-direction: column;
+            gap: 14px;
+            overflow-y: auto;
+            padding: 4px 2px;
         }
 
-        .script-item {
-            background: #090c16;
-            border: 1px solid rgba(255, 255, 255, 0.09);
-            border-radius: 16px;
+        .msg {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            max-width: 94%;
+            animation: fadeUp 0.2s ease;
+        }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .msg.user {
+            align-self: flex-start;
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.24), rgba(168, 85, 247, 0.22));
+            border: 1px solid rgba(139, 92, 246, 0.38);
+            border-radius: 18px 18px 4px 18px;
+            padding: 12px 14px;
+        }
+
+        .msg.ai {
+            align-self: stretch;
+            max-width: 100%;
+            background: var(--panel);
+            border: 1px solid var(--border);
+            border-radius: 18px 18px 18px 4px;
             padding: 14px;
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
         }
 
-        .script-head {
+        .msg-meta {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 0.75rem;
+            font-weight: 800;
+            color: var(--cyan);
+        }
+
+        .msg.user .msg-meta {
+            color: #c4b5fd;
+        }
+
+        .msg-text {
+            font-size: 0.9rem;
+            line-height: 1.65;
+            color: #f1f5f9;
+            white-space: pre-wrap;
+        }
+
+        .msg-img {
+            max-width: 240px;
+            max-height: 220px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            object-fit: cover;
+        }
+
+        .code-card {
+            background: #060913;
+            border: 1px solid rgba(56, 189, 248, 0.28);
+            border-radius: 14px;
+            overflow: hidden;
+            margin-top: 4px;
+        }
+
+        .code-header {
+            background: rgba(30, 41, 59, 0.65);
+            padding: 8px 12px;
             display: flex;
             align-items: center;
             justify-content: space-between;
             gap: 8px;
-            flex-wrap: wrap;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
         }
 
-        .script-title-text {
+        .code-lang {
+            font-size: 0.76rem;
             font-weight: 800;
-            font-size: 0.98rem;
+            color: #38bdf8;
+            direction: ltr;
         }
 
-        .script-badge {
-            font-size: 0.72rem;
+        .code-btns {
+            display: flex;
+            gap: 6px;
+        }
+
+        .code-btn {
+            border: none;
+            border-radius: 8px;
+            padding: 5px 10px;
+            font-size: 0.75rem;
             font-weight: 800;
-            padding: 2px 9px;
-            border-radius: 999px;
-            background: rgba(59, 130, 246, 0.2);
-            color: #93c5fd;
+            cursor: pointer;
+            background: rgba(34, 211, 238, 0.18);
+            color: #67e8f9;
         }
 
-        .script-code-pre {
-            background: #05070e;
-            border: 1px solid rgba(255, 255, 255, 0.07);
-            border-radius: 12px;
-            padding: 10px;
+        .code-btn.dl {
+            background: rgba(16, 185, 129, 0.18);
+            color: #6ee7b7;
+        }
+
+        .code-pre {
+            padding: 12px;
             overflow-x: auto;
             direction: ltr;
             text-align: left;
             font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
             font-size: 0.8rem;
+            line-height: 1.5;
             color: #e2e8f0;
-            max-height: 200px;
+            max-height: 340px;
         }
 
-        .btn-copy-sm {
-            background: rgba(34, 211, 238, 0.16);
-            color: #67e8f9;
-            border: 1px solid rgba(34, 211, 238, 0.35);
+        /* Composer Box */
+        .composer {
+            background: var(--panel-solid);
+            border: 1px solid rgba(139, 92, 246, 0.42);
+            border-radius: 20px;
+            padding: 10px 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.55);
+            position: sticky;
+            bottom: 8px;
         }
 
-        .btn-cloud-sm {
-            background: rgba(16, 185, 129, 0.16);
-            color: #6ee7b7;
-            border: 1px solid rgba(16, 185, 129, 0.35);
+        .preview-strip {
+            display: none;
+            align-items: center;
+            gap: 10px;
+            background: rgba(30, 41, 59, 0.6);
+            border: 1px solid rgba(56, 189, 248, 0.3);
+            border-radius: 12px;
+            padding: 6px 10px;
         }
 
-        .btn-del-sm {
-            background: rgba(239, 68, 68, 0.15);
+        .preview-strip.show {
+            display: flex;
+        }
+
+        .preview-thumb {
+            width: 46px;
+            height: 46px;
+            border-radius: 8px;
+            object-fit: cover;
+        }
+
+        .preview-info {
+            flex: 1;
+            font-size: 0.78rem;
+            color: #cbd5e1;
+        }
+
+        .remove-img-btn {
+            border: none;
+            background: rgba(239, 68, 68, 0.2);
             color: #fca5a5;
-            border: 1px solid rgba(248, 113, 113, 0.3);
+            border-radius: 8px;
+            padding: 4px 9px;
+            font-size: 0.78rem;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        .composer-row {
+            display: flex;
+            align-items: flex-end;
+            gap: 8px;
+        }
+
+        .attach-btn {
+            width: 42px;
+            height: 42px;
+            flex-shrink: 0;
+            border-radius: 13px;
+            border: 1px solid rgba(56, 189, 248, 0.35);
+            background: rgba(34, 211, 238, 0.12);
+            color: #38bdf8;
+            font-size: 1.15rem;
+            cursor: pointer;
+            display: grid;
+            place-items: center;
+        }
+
+        .prompt-input {
+            flex: 1;
+            min-height: 42px;
+            max-height: 130px;
+            background: #080b14;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 13px;
+            padding: 10px 12px;
+            color: #fff;
+            font-size: 0.9rem;
+            resize: none;
+            outline: none;
+            line-height: 1.45;
+        }
+
+        .prompt-input:focus {
+            border-color: var(--cyan);
+        }
+
+        .send-btn {
+            height: 42px;
+            padding: 0 16px;
+            flex-shrink: 0;
+            border: none;
+            border-radius: 13px;
+            font-size: 0.9rem;
+            font-weight: 900;
+            color: #fff;
+            cursor: pointer;
+            background: linear-gradient(90deg, #7e22ce, #3b82f6, #06b6d4);
+            box-shadow: 0 6px 18px rgba(59, 130, 246, 0.35);
+        }
+
+        .send-btn:disabled {
+            opacity: 0.6;
+            cursor: wait;
+        }
+
+        /* Settings Modal */
+        .modal-bg {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.75);
+            z-index: 50;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+
+        .modal-bg.show {
+            display: flex;
+        }
+
+        .modal-box {
+            width: 100%;
+            max-width: 440px;
+            background: #0f1424;
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 11px;
+        }
+
+        .modal-title {
+            font-size: 1rem;
+            font-weight: 900;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-note {
+            font-size: 0.8rem;
+            color: var(--muted);
+            line-height: 1.55;
+        }
+
+        .modal-input {
+            width: 100%;
+            background: #070a13;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: 12px;
+            padding: 10px 12px;
+            color: #fff;
+            font-size: 0.86rem;
+            direction: ltr;
+            outline: none;
         }
 
         .toast {
             position: fixed;
-            bottom: 20px;
+            top: 16px;
             left: 50%;
-            transform: translateX(-50%) translateY(12px);
+            transform: translateX(-50%) translateY(-10px);
             background: #0f172a;
             color: #f8fafc;
             border: 1px solid rgba(34, 211, 238, 0.5);
-            padding: 9px 18px;
+            padding: 8px 18px;
             border-radius: 999px;
-            font-size: 0.84rem;
+            font-size: 0.82rem;
             font-weight: 800;
             opacity: 0;
             pointer-events: none;
             transition: opacity 0.2s, transform 0.2s;
             z-index: 99;
-            white-space: nowrap;
         }
 
         .toast.show {
@@ -390,167 +467,108 @@
 </head>
 <body>
 
-<div class="wrap">
-    <div class="top-bar">
-        <span class="brand-mini">DELTA HUB</span>
-        <div class="top-btns">
-            <button class="btn btn-pub" type="button" onclick="togglePublish()">+ نشر سكربت</button>
-            <button class="btn btn-cloud-sm" type="button" onclick="pushAllToGithub()">☁ رفع الكل لـ GitHub</button>
+<div class="app-shell">
+    <header class="header">
+        <div class="brand">
+            <div class="brand-icon">AI</div>
+            <div>
+                <div class="brand-title">DELTA SCRIPT AI</div>
+                <div class="brand-sub">صانع سكربتات دلتا بالذكاء الاصطناعي + تحليل الصور</div>
+            </div>
         </div>
+        <div class="header-actions">
+            <button class="icon-btn" type="button" onclick="openSettings()">⚙ إعدادات AI</button>
+            <button class="icon-btn" type="button" onclick="clearChat()">🗑 مسح المحادثة</button>
+        </div>
+    </header>
+
+    <div class="quick-bar">
+        <button class="quick-chip" type="button" onclick="useQuickPrompt('اصنع لي سكربت MM2 كامل بواجهة دلتا فيها كشف القاتل والشريف وتجميع العملات واختراق الجدران')">🔪 سكربت MM2 متكامل</button>
+        <button class="quick-chip" type="button" onclick="useQuickPrompt('اصنع لي سكربت دلتا عام بواجهة قابلة للسحب فيها سرعة WalkSpeed من 16 إلى 250 وطيران Fly وقفز لا نهائي')">⚡ سرعة وطيران Fly</button>
+        <button class="quick-chip" type="button" onclick="useQuickPrompt('اصنع لي سكربت دائرة تصويب Aim FOV في منتصف الشاشة مع نقطة حمراء وتحديد أقرب لاعب')">🎯 دائرة تصويب Aim</button>
+        <button class="quick-chip" type="button" onclick="useQuickPrompt('اصنع لي سكربت اختفاء للاعب مع زر تشغيل وإيقاف ومكافحة الطرد Anti-AFK')">👻 اختفاء + Anti-AFK</button>
     </div>
 
-    <!-- 1) تسجيل الدخول عبر موقع GitHub الأصلي -->
-    <section class="card">
-        <div class="card-head">
-            <div class="card-title">تسجيل الدخول عبر GitHub</div>
-            <span class="pill" id="gh-pill">غير مسجل</span>
+    <main class="chat-stream" id="chat-stream"></main>
+
+    <div class="composer" id="composer-box">
+        <div class="preview-strip" id="preview-strip">
+            <img class="preview-thumb" id="preview-thumb" src="" alt="Preview">
+            <div class="preview-info" id="preview-info">تم إرفاق صورة — سيفهم الـ AI التصميم والألوان والعناصر منها</div>
+            <button class="remove-img-btn" type="button" onclick="removeAttachedImage()">حذف</button>
         </div>
-        <p class="desc">
-            اضغط <b>الانتقال إلى GitHub الرسمي</b> لتسجيل الدخول في موقع GitHub الأصلي، وعند رجوعك إلى موقعك ثبّت الجلسة بالـ Token (أو عبر رابط OAuth Callback) ليظهر <b>تم التسجيل</b>.
+
+        <div class="composer-row">
+            <input type="file" id="image-file-input" accept="image/*" hidden onchange="handleImageSelected(event)">
+            <button class="attach-btn" type="button" title="إرسال صورة" onclick="document.getElementById('image-file-input').click()">🖼️</button>
+            <textarea
+                class="prompt-input"
+                id="prompt-input"
+                rows="1"
+                placeholder="اكتب وش تبي في السكربت أو أرفق صورة لواجهة/لعبة..."
+                oninput="autoGrowInput(this)"
+                onkeydown="handleInputKey(event)"
+            ></textarea>
+            <button class="send-btn" id="send-btn" type="button" onclick="sendToAi()">صنع ⚡</button>
+        </div>
+    </div>
+</div>
+
+<!-- Modal: Optional Gemini API Key -->
+<div class="modal-bg" id="settings-modal" onclick="if(event.target.id==='settings-modal') closeSettings()">
+    <div class="modal-box">
+        <div class="modal-title">
+            <span>إعدادات محرك الذكاء الاصطناعي</span>
+            <button class="icon-btn" type="button" onclick="closeSettings()">✕</button>
+        </div>
+        <p class="modal-note">
+            الموقع يعمل مباشرة بالمحرك الذكي المدمج لتحليل طلبك وصورتك وبناء أكواد Luau لدلتا. إذا أردت ربط مفتاح <b>Gemini API</b> للتحليل البصري المتقدم للصور، ضعه هنا (يُحفظ في متصفحك فقط):
         </p>
-
-        <div class="profile-box" id="gh-profile-box">
-            <div class="user-info">
-                <img class="avatar" id="gh-avatar" src="" alt="GitHub Avatar">
-                <div>
-                    <div class="user-name" id="gh-display-name"></div>
-                    <div class="user-sub" id="gh-repo-label"></div>
-                </div>
-            </div>
-            <button class="btn btn-del-sm" type="button" onclick="logoutGithub()">خروج</button>
+        <input type="password" class="modal-input" id="gemini-key-input" placeholder="AIzaSy... (اختياري)">
+        <div style="display:flex;gap:8px;justify-content:flex-end;">
+            <button class="icon-btn" type="button" onclick="clearApiKey()">حذف المفتاح</button>
+            <button class="send-btn" type="button" onclick="saveApiKey()">حفظ</button>
         </div>
-
-        <input type="text" class="field-input" id="gh-oauth-url" dir="ltr" placeholder="رابط OAuth الخاص بك (اختياري، الافتراضي: https://github.com/login)">
-
-        <div class="action-row">
-            <button class="btn btn-gh" type="button" onclick="goToOfficialGithub()">↗ الانتقال إلى GitHub الرسمي</button>
-            <button class="btn btn-pub" type="button" onclick="confirmGithubReturnLogin()">✓ تأكيد التسجيل بعد الرجوع</button>
-        </div>
-
-        <input type="text" class="field-input" id="gh-repo" dir="ltr" placeholder="اسم المستودع / Repo (مثال: Vsv)">
-        <input type="text" class="field-input" id="gh-path" dir="ltr" placeholder="مسار الملف / Path (مثال: scripts.json)">
-        <input type="password" class="field-input" id="gh-token" dir="ltr" placeholder="GitHub Personal Access Token (ghp_...)">
-
-        <div class="status-msg" id="gh-status-msg"></div>
-    </section>
-
-    <!-- 2) نظام AI لصنع سكربت دلتا -->
-    <section class="card">
-        <div class="card-head">
-            <div class="card-title">نظام AI لصنع سكربت دلتا</div>
-            <span class="pill">Delta Luau AI</span>
-        </div>
-        <p class="desc">
-            اختر مزايا سكربت دلتا أو اكتب الوصف بالعربية وسيقوم النظام ببناء سكربت Luau جاهز لدلتا مع إمكانية إرساله مباشرة إلى قسم النشر.
-        </p>
-
-        <select class="field-select" id="ai-game">
-            <option value="MM2">Murder Mystery 2 (MM2)</option>
-            <option value="Universal">عام / Universal</option>
-            <option value="PvP">قتال / PvP</option>
-        </select>
-
-        <div class="chips-wrap" id="ai-chips">
-            <button class="chip-btn active" type="button" data-feat="esp" onclick="toggleChip(this)">كشف اللاعبين / الأدوار</button>
-            <button class="chip-btn active" type="button" data-feat="speed" onclick="toggleChip(this)">سرعة وحركة (WalkSpeed / Jump)</button>
-            <button class="chip-btn" type="button" data-feat="noclip" onclick="toggleChip(this)">اختراق الجدران (Noclip)</button>
-            <button class="chip-btn" type="button" data-feat="coins" onclick="toggleChip(this)">تجميع العملات تلقائياً</button>
-            <button class="chip-btn" type="button" data-feat="aim" onclick="toggleChip(this)">مساعدة تصويب / Aim</button>
-        </div>
-
-        <input type="text" class="field-input" id="ai-prompt" placeholder="اكتب وصفاً إضافياً للسكربت (مثال: واجعل له واجهة سريعة لـ Delta)">
-
-        <button class="ai-gen-btn" type="button" onclick="generateDeltaAiScript()">⚡ توليد سكربت دلتا بالـ AI</button>
-
-        <textarea class="field-textarea lua-area" id="ai-output" placeholder="-- سيظهر سكربت دلتا المولد هنا..."></textarea>
-
-        <div class="action-row">
-            <button class="btn btn-copy-sm" type="button" onclick="copyText(document.getElementById('ai-output').value, '✓ تم نسخ سكربت AI')">📋 نسخ السكربت</button>
-            <button class="btn btn-pub" type="button" onclick="sendAiScriptToPublish()">+ نقل إلى النشر والحفظ</button>
-        </div>
-    </section>
-
-    <!-- نموذج نشر سكربت جديد -->
-    <section class="card publish-box" id="publish-box">
-        <div class="card-head">
-            <span class="card-title">نشر سكربت جديد</span>
-            <button class="btn btn-dark" type="button" onclick="togglePublish()">✕</button>
-        </div>
-        <input type="text" class="field-input" id="pub-title" placeholder="اسم السكربت (مثال: MM2 كشف القاتل والشريف)">
-        <select class="field-select" id="pub-game">
-            <option value="MM2">Murder Mystery 2 (MM2)</option>
-            <option value="Universal">عام / Universal</option>
-            <option value="PvP">قتال / PvP</option>
-        </select>
-        <textarea class="field-textarea lua-area" id="pub-code" placeholder="-- ضع كود السكربت هنا"></textarea>
-        <div class="action-row">
-            <button class="btn btn-pub" type="button" onclick="publishScript()">نشر وحفظ السكربت</button>
-            <button class="btn btn-cloud-sm" type="button" onclick="publishAndPushGithub()">نشر + رفع على GitHub</button>
-        </div>
-    </section>
-
-    <!-- قائمة السكربتات المحفوظة -->
-    <section class="card">
-        <div class="card-head">
-            <span class="card-title">السكربتات المنشورة (تبقى بعد التحديث)</span>
-            <span class="pill" id="scripts-count-badge">0</span>
-        </div>
-        <div id="scripts-list" style="display:flex;flex-direction:column;gap:10px;"></div>
-    </section>
+    </div>
 </div>
 
 <div class="toast" id="toast"></div>
 
 <script>
-    const SCRIPTS_STORAGE_KEY = 'delta_hub_persisted_scripts_v1';
-    const GH_SESSION_KEY = 'delta_hub_gh_session_v1';
-    const GH_PENDING_KEY = 'delta_hub_gh_pending_return_v1';
+    const CHAT_KEY = 'delta_ai_chat_history_v2';
+    const API_KEY_STORAGE = 'delta_ai_gemini_key_v1';
 
-    const STARTER_SCRIPTS = [
-        {
-            id: 'starter_mm2_1',
-            title: 'MM2 كشف القاتل والشريف',
-            game: 'MM2',
-            code: `-- MM2 Role ESP\nlocal Players = game:GetService("Players")\nlocal lp = Players.LocalPlayer\n\nfor _, plr in ipairs(Players:GetPlayers()) do\n    if plr ~= lp and plr.Character then\n        local hasKnife = (plr:FindFirstChild("Backpack") and plr.Backpack:FindFirstChild("Knife")) or plr.Character:FindFirstChild("Knife")\n        local hasGun = (plr:FindFirstChild("Backpack") and plr.Backpack:FindFirstChild("Gun")) or plr.Character:FindFirstChild("Gun")\n        local role = hasKnife and "Murderer" or (hasGun and "Sheriff" or "Innocent")\n        print(plr.Name .. " : " .. role)\n    end\nend`
-        }
-    ];
+    let attachedImage = null; // { dataUrl, base64, mimeType, name, palette }
+    let chatMessages = loadChatMessages();
+    let isGenerating = false;
 
-    let scriptsData = loadScriptsData();
-    let ghSession = loadGhSession();
-
-    function loadScriptsData() {
+    function loadChatMessages() {
         try {
-            const raw = localStorage.getItem(SCRIPTS_STORAGE_KEY);
-            if (!raw) {
-                localStorage.setItem(SCRIPTS_STORAGE_KEY, JSON.stringify(STARTER_SCRIPTS));
-                return [...STARTER_SCRIPTS];
+            const raw = localStorage.getItem(CHAT_KEY);
+            if (raw) {
+                const parsed = JSON.parse(raw);
+                if (Array.isArray(parsed) && parsed.length) return parsed;
             }
-            const parsed = JSON.parse(raw);
-            return Array.isArray(parsed) ? parsed : [...STARTER_SCRIPTS];
-        } catch {
-            return [...STARTER_SCRIPTS];
-        }
+        } catch {}
+        return [
+            {
+                id: 'welcome_1',
+                role: 'ai',
+                text: 'أهلاً بك في صانع سكربتات دلتا بالذكاء الاصطناعي ⚡\nاكتب وصف السكربت الذي تريده، أو اضغط على أيقونة الصورة 🖼️ لإرسال لقطة شاشة لواجهة أو لعبة وسأبني لك سكربت Luau جاهز للتشغيل على Delta.',
+                code: null
+            }
+        ];
     }
 
-    function saveScriptsData() {
-        localStorage.setItem(SCRIPTS_STORAGE_KEY, JSON.stringify(scriptsData));
-    }
-
-    function loadGhSession() {
+    function saveChatMessages() {
         try {
-            return JSON.parse(localStorage.getItem(GH_SESSION_KEY) || 'null');
+            // Keep last 25 messages and strip heavy dataUrls if storage gets tight
+            const trimmed = chatMessages.slice(-25);
+            localStorage.setItem(CHAT_KEY, JSON.stringify(trimmed));
         } catch {
-            return null;
+            const light = chatMessages.slice(-10).map(m => ({ ...m, image: null }));
+            localStorage.setItem(CHAT_KEY, JSON.stringify(light));
         }
-    }
-
-    function saveGhSession(session) {
-        if (session) {
-            localStorage.setItem(GH_SESSION_KEY, JSON.stringify(session));
-        } else {
-            localStorage.removeItem(GH_SESSION_KEY);
-        }
-        ghSession = session;
     }
 
     function showToast(msg) {
@@ -561,280 +579,179 @@
         showToast._t = setTimeout(() => el.classList.remove('show'), 2100);
     }
 
-    function setGhMsg(msg, type) {
-        const box = document.getElementById('gh-status-msg');
-        box.className = 'status-msg';
-        if (!msg) {
-            box.textContent = '';
-            return;
-        }
-        box.textContent = msg;
-        box.classList.add('show', type || 'ok');
+    function autoGrowInput(el) {
+        el.style.height = '42px';
+        el.style.height = Math.min(el.scrollHeight, 130) + 'px';
     }
 
-    function syncGhUi() {
-        const pill = document.getElementById('gh-pill');
-        const profileBox = document.getElementById('gh-profile-box');
-        const repoInput = document.getElementById('gh-repo');
-        const pathInput = document.getElementById('gh-path');
-        const tokenInput = document.getElementById('gh-token');
-
-        if (!pathInput.value) pathInput.value = 'scripts.json';
-
-        if (ghSession && ghSession.login) {
-            pill.textContent = 'تم التسجيل';
-            pill.classList.add('ok');
-            profileBox.classList.add('show');
-            document.getElementById('gh-avatar').src = ghSession.avatarUrl || '';
-            document.getElementById('gh-display-name').textContent = `${ghSession.name || ghSession.login} (@${ghSession.login})`;
-            document.getElementById('gh-repo-label').textContent = `${ghSession.owner || ghSession.login}/${ghSession.repo || 'repo'} • ${ghSession.path || 'scripts.json'}`;
-
-            if (ghSession.repo) repoInput.value = ghSession.repo;
-            if (ghSession.path) pathInput.value = ghSession.path;
-            if (ghSession.token) tokenInput.value = ghSession.token;
-            if (ghSession.oauthUrl) document.getElementById('gh-oauth-url').value = ghSession.oauthUrl;
-        } else {
-            pill.textContent = 'غير مسجل';
-            pill.classList.remove('ok');
-            profileBox.classList.remove('show');
+    function handleInputKey(e) {
+        if (e.key === 'Enter' && !e.shiftKey) {
+            e.preventDefault();
+            sendToAi();
         }
     }
 
-    function goToOfficialGithub() {
-        const customOauth = document.getElementById('gh-oauth-url').value.trim();
-        const target = customOauth || 'https://github.com/login';
-
-        localStorage.setItem(GH_PENDING_KEY, JSON.stringify({
-            repo: document.getElementById('gh-repo').value.trim(),
-            path: document.getElementById('gh-path').value.trim() || 'scripts.json',
-            oauthUrl: customOauth,
-            leftAt: Date.now()
-        }));
-
-        window.open(target, '_blank', 'noopener,noreferrer');
-        showToast('تم فتح صفحة GitHub الأصلية');
+    function useQuickPrompt(text) {
+        const inp = document.getElementById('prompt-input');
+        inp.value = text;
+        autoGrowInput(inp);
+        inp.focus();
     }
 
-    async function confirmGithubReturnLogin() {
-        const repo = document.getElementById('gh-repo').value.trim();
-        const path = document.getElementById('gh-path').value.trim() || 'scripts.json';
-        const token = document.getElementById('gh-token').value.trim();
-        const oauthUrl = document.getElementById('gh-oauth-url').value.trim();
-        const params = new URLSearchParams(window.location.search);
-        const oauthCode = params.get('code');
-
-        if (token) {
-            setGhMsg('جاري التحقق من حسابك على GitHub...', 'ok');
-            try {
-                const res = await fetch('https://api.github.com/user', {
-                    headers: {
-                        Authorization: `Bearer ${token}`,
-                        Accept: 'application/vnd.github+json'
-                    }
-                });
-                if (!res.ok) {
-                    setGhMsg('التوكن غير صالح أو منتهي، تحقق منه وأعد المحاولة.', 'err');
-                    return;
-                }
-                const user = await res.json();
-                localStorage.removeItem(GH_PENDING_KEY);
-                saveGhSession({
-                    login: user.login,
-                    owner: user.login,
-                    name: user.name || user.login,
-                    avatarUrl: user.avatar_url || '',
-                    repo,
-                    path,
-                    token,
-                    oauthUrl,
-                    verifiedAt: Date.now()
-                });
-                syncGhUi();
-                setGhMsg(`تم التسجيل بحساب @${user.login} بنجاح.`, 'ok');
-                showToast('تم التسجيل عبر GitHub');
-                return;
-            } catch {
-                setGhMsg('تعذر الاتصال بـ GitHub، تحقق من الشبكة.', 'err');
-                return;
+    // Paste image directly from clipboard
+    document.addEventListener('paste', (e) => {
+        const items = e.clipboardData && e.clipboardData.items;
+        if (!items) return;
+        for (const item of items) {
+            if (item.type.startsWith('image/')) {
+                const file = item.getAsFile();
+                if (file) processImageFile(file);
+                break;
             }
         }
+    });
 
-        if (oauthCode) {
-            localStorage.removeItem(GH_PENDING_KEY);
-            saveGhSession({
-                login: 'github-oauth-user',
-                owner: 'github-oauth-user',
-                name: 'حساب GitHub (OAuth)',
-                avatarUrl: '',
-                repo,
-                path,
-                token: '',
-                oauthUrl,
-                code: oauthCode,
-                verifiedAt: Date.now()
-            });
-            syncGhUi();
-            setGhMsg('تم استلام رمز الرجوع من GitHub وتسجيل الدخول.', 'ok');
-            showToast('تم التسجيل عبر GitHub');
-            return;
-        }
-
-        setGhMsg('بعد تسجيل الدخول في GitHub والعودة هنا، الصق GitHub Token ثم اضغط تأكيد التسجيل.', 'err');
-        showToast('أدخل Token لتأكيد التسجيل');
+    function handleImageSelected(e) {
+        const file = e.target.files && e.target.files[0];
+        if (file) processImageFile(file);
+        e.target.value = '';
     }
 
-    function logoutGithub() {
-        saveGhSession(null);
-        localStorage.removeItem(GH_PENDING_KEY);
-        document.getElementById('gh-token').value = '';
-        syncGhUi();
-        setGhMsg('تم تسجيل الخروج.', 'ok');
-        showToast('تم تسجيل الخروج');
+    function processImageFile(file) {
+        const reader = new FileReader();
+        reader.onload = () => {
+            const dataUrl = reader.result;
+            const img = new Image();
+            img.onload = () => {
+                // Resize if huge so API & localStorage stay fast
+                const maxDim = 960;
+                let w = img.width;
+                let h = img.height;
+                if (w > maxDim || h > maxDim) {
+                    const ratio = Math.min(maxDim / w, maxDim / h);
+                    w = Math.round(w * ratio);
+                    h = Math.round(h * ratio);
+                }
+
+                const canvas = document.createElement('canvas');
+                canvas.width = w;
+                canvas.height = h;
+                const ctx = canvas.getContext('2d');
+                ctx.drawImage(img, 0, 0, w, h);
+
+                const palette = extractDominantColors(ctx, w, h);
+                const compressedDataUrl = canvas.toDataURL('image/jpeg', 0.85);
+                const base64 = compressedDataUrl.split(',')[1];
+
+                attachedImage = {
+                    dataUrl: compressedDataUrl,
+                    base64,
+                    mimeType: 'image/jpeg',
+                    name: file.name || 'image.jpg',
+                    width: img.width,
+                    height: img.height,
+                    palette
+                };
+
+                document.getElementById('preview-thumb').src = compressedDataUrl;
+                document.getElementById('preview-info').textContent =
+                    `صورة مرفقة (${img.width}×${img.height}) — تم تحليل الألوان والتخطيط`;
+                document.getElementById('preview-strip').classList.add('show');
+                showToast('تم إرفاق الصورة للتحليل');
+            };
+            img.src = dataUrl;
+        };
+        reader.readAsDataURL(file);
     }
 
-    function toggleChip(el) {
-        el.classList.toggle('active');
+    function extractDominantColors(ctx, w, h) {
+        try {
+            const data = ctx.getImageData(0, 0, w, h).data;
+            let rBg = 0, gBg = 0, bBg = 0, bgCount = 0;
+            let rAcc = 0, gAcc = 0, bAcc = 0, maxSat = -1;
+
+            for (let i = 0; i < data.length; i += 40) {
+                const r = data[i], g = data[i + 1], b = data[i + 2];
+                const max = Math.max(r, g, b);
+                const min = Math.min(r, g, b);
+                const sat = max - min;
+
+                if (max < 110) {
+                    rBg += r; gBg += g; bBg += b; bgCount++;
+                }
+                if (sat > maxSat && max > 70) {
+                    maxSat = sat;
+                    rAcc = r; gAcc = g; bAcc = b;
+                }
+            }
+
+            const bg = bgCount > 0
+                ? [Math.round(rBg / bgCount), Math.round(gBg / bgCount), Math.round(bBg / bgCount)]
+                : [16, 20, 36];
+            const accent = maxSat > 25 ? [rAcc, gAcc, bAcc] : [56, 189, 248];
+            return { bg, accent };
+        } catch {
+            return { bg: [16, 20, 36], accent: [56, 189, 248] };
+        }
     }
 
-    function generateDeltaAiScript() {
-        const game = document.getElementById('ai-game').value;
-        const promptText = document.getElementById('ai-prompt').value.trim();
-        const activeFeats = Array.from(document.querySelectorAll('#ai-chips .chip-btn.active'))
-            .map(b => b.getAttribute('data-feat'));
-
-        const lines = [
-            `-- Delta Executor AI Script | Game: ${game}`,
-            promptText ? `-- Note: ${promptText}` : `-- Generated at: ${new Date().toISOString()}`,
-            `local Players = game:GetService("Players")`,
-            `local RunService = game:GetService("RunService")`,
-            `local lp = Players.LocalPlayer`,
-            ``
-        ];
-
-        if (activeFeats.includes('speed')) {
-            lines.push(
-                `-- [Speed & Jump]`,
-                `local function applyMovement(speedVal, jumpVal)`,
-                `    local char = lp.Character`,
-                `    local hum = char and char:FindFirstChildOfClass("Humanoid")`,
-                `    if hum then`,
-                `        hum.WalkSpeed = speedVal or 28`,
-                `        hum.JumpPower = jumpVal or 65`,
-                `    end`,
-                `end`,
-                `applyMovement(28, 65)`,
-                ``
-            );
-        }
-
-        if (activeFeats.includes('noclip')) {
-            lines.push(
-                `-- [Noclip Toggle]`,
-                `local noclipEnabled = true`,
-                `RunService.Stepped:Connect(function()`,
-                `    if not noclipEnabled or not lp.Character then return end`,
-                `    for _, part in ipairs(lp.Character:GetDescendants()) do`,
-                `        if part:IsA("BasePart") then`,
-                `            part.CanCollide = false`,
-                `        end`,
-                `    end`,
-                `end)`,
-                ``
-            );
-        }
-
-        if (activeFeats.includes('esp')) {
-            lines.push(
-                `-- [ESP / Role Scanner]`,
-                `local function scanPlayers()`,
-                `    for _, plr in ipairs(Players:GetPlayers()) do`,
-                `        if plr ~= lp and plr.Character then`,
-                `            local bp = plr:FindFirstChild("Backpack")`,
-                `            local hasKnife = (bp and bp:FindFirstChild("Knife")) or plr.Character:FindFirstChild("Knife")`,
-                `            local hasGun = (bp and bp:FindFirstChild("Gun")) or plr.Character:FindFirstChild("Gun")`,
-                `            local tag = hasKnife and "[Murderer]" or (hasGun and "[Sheriff]" or "[Player]")`,
-                `            warn("[Delta AI] " .. plr.Name .. " " .. tag)`,
-                `        end`,
-                `    end`,
-                `end`,
-                `scanPlayers()`,
-                ``
-            );
-        }
-
-        if (activeFeats.includes('coins')) {
-            lines.push(
-                `-- [Auto Collect Coins / Pickups]`,
-                `local function collectNearby()`,
-                `    local root = lp.Character and lp.Character:FindFirstChild("HumanoidRootPart")`,
-                `    if not root then return end`,
-                `    for _, obj in ipairs(workspace:GetDescendants()) do`,
-                `        if obj:IsA("BasePart") and (string.find(string.lower(obj.Name), "coin") or string.find(string.lower(obj.Name), "gem")) then`,
-                `            firetouchinterest(root, obj, 0)`,
-                `            firetouchinterest(root, obj, 1)`,
-                `        end`,
-                `    end`,
-                `end`,
-                `task.spawn(function() while task.wait(1.5) do pcall(collectNearby) end end)`,
-                ``
-            );
-        }
-
-        if (activeFeats.includes('aim')) {
-            lines.push(
-                `-- [Target Assist Helper]`,
-                `local function getNearestTarget()`,
-                `    local root = lp.Character and lp.Character:FindFirstChild("HumanoidRootPart")`,
-                `    if not root then return nil end`,
-                `    local closest, bestDist = nil, math.huge`,
-                `    for _, plr in ipairs(Players:GetPlayers()) do`,
-                `        if plr ~= lp and plr.Character and plr.Character:FindFirstChild("HumanoidRootPart") then`,
-                `            local d = (plr.Character.HumanoidRootPart.Position - root.Position).Magnitude`,
-                `            if d < bestDist then bestDist = d; closest = plr end`,
-                `        end`,
-                `    end`,
-                `    return closest`,
-                `end`,
-                `local t = getNearestTarget()`,
-                `if t then print("Nearest target:", t.Name) end`,
-                ``
-            );
-        }
-
-        lines.push(`print("Delta AI Script Loaded Successfully for ${game}")`);
-
-        document.getElementById('ai-output').value = lines.join('\n');
-        showToast('تم توليد سكربت دلتا بالـ AI');
+    function removeAttachedImage() {
+        attachedImage = null;
+        document.getElementById('preview-strip').classList.remove('show');
+        document.getElementById('preview-thumb').src = '';
     }
 
-    function sendAiScriptToPublish() {
-        const code = document.getElementById('ai-output').value.trim();
-        if (!code) {
-            generateDeltaAiScript();
-        }
-        const finalCode = document.getElementById('ai-output').value.trim();
-        const game = document.getElementById('ai-game').value;
-        const note = document.getElementById('ai-prompt').value.trim();
-
-        document.getElementById('pub-title').value = note ? `${game} - ${note}` : `${game} سكربت دلتا AI`;
-        document.getElementById('pub-game').value = game;
-        document.getElementById('pub-code').value = finalCode;
-        document.getElementById('publish-box').classList.add('open');
-        document.getElementById('publish-box').scrollIntoView({ behavior: 'smooth' });
-        showToast('تم نقل السكربت إلى قسم النشر');
+    function escapeHtml(str) {
+        return String(str || '')
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;');
     }
 
-    async function copyText(text, successMsg) {
-        if (!text || !text.trim()) {
-            showToast('لا يوجد نص للنسخ');
-            return;
-        }
+    function renderChat() {
+        const container = document.getElementById('chat-stream');
+        container.innerHTML = chatMessages.map((msg, idx) => {
+            const isUser = msg.role === 'user';
+            const imgHtml = msg.image
+                ? `<img class="msg-img" src="${msg.image}" alt="Uploaded">`
+                : '';
+            const codeHtml = msg.code ? `
+                <div class="code-card">
+                    <div class="code-header">
+                        <span class="code-lang">Delta Luau Script</span>
+                        <div class="code-btns">
+                            <button class="code-btn" type="button" onclick="copyMessageCode(${idx})">📋 نسخ الكود</button>
+                            <button class="code-btn dl" type="button" onclick="downloadMessageCode(${idx})">⬇ تحميل .lua</button>
+                        </div>
+                    </div>
+                    <pre class="code-pre"><code>${escapeHtml(msg.code)}</code></pre>
+                </div>
+            ` : '';
+
+            return `
+                <article class="msg ${isUser ? 'user' : 'ai'}">
+                    <div class="msg-meta">
+                        <span>${isUser ? 'أنت' : '⚡ Delta AI'}</span>
+                    </div>
+                    ${imgHtml}
+                    ${msg.text ? `<div class="msg-text">${escapeHtml(msg.text)}</div>` : ''}
+                    ${codeHtml}
+                </article>
+            `;
+        }).join('');
+
+        container.scrollTop = container.scrollHeight;
+    }
+
+    async function copyMessageCode(idx) {
+        const item = chatMessages[idx];
+        if (!item || !item.code) return;
         try {
             if (navigator.clipboard && navigator.clipboard.writeText) {
-                await navigator.clipboard.writeText(text);
+                await navigator.clipboard.writeText(item.code);
             } else {
                 const ta = document.createElement('textarea');
-                ta.value = text;
+                ta.value = item.code;
                 ta.style.position = 'fixed';
                 ta.style.opacity = '0';
                 document.body.appendChild(ta);
@@ -842,172 +759,467 @@
                 document.execCommand('copy');
                 document.body.removeChild(ta);
             }
-            showToast(successMsg || 'تم النسخ');
+            showToast('✓ تم نسخ كود دلتا');
         } catch {
             showToast('تعذر النسخ');
         }
     }
 
-    function togglePublish() {
-        const box = document.getElementById('publish-box');
-        box.classList.toggle('open');
-        if (box.classList.contains('open')) {
-            document.getElementById('pub-title').focus();
-        }
+    function downloadMessageCode(idx) {
+        const item = chatMessages[idx];
+        if (!item || !item.code) return;
+        const blob = new Blob([item.code], { type: 'text/plain;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `delta_script_${Date.now()}.lua`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast('تم تحميل ملف .lua');
     }
 
-    function publishScript() {
-        const title = document.getElementById('pub-title').value.trim();
-        const game = document.getElementById('pub-game').value;
-        const code = document.getElementById('pub-code').value.trim();
+    async function sendToAi() {
+        if (isGenerating) return;
+        const inputEl = document.getElementById('prompt-input');
+        const prompt = inputEl.value.trim();
+        const imgSnapshot = attachedImage ? { ...attachedImage } : null;
 
-        if (!title || !code) {
-            showToast('اكتب اسم السكربت والكود');
+        if (!prompt && !imgSnapshot) {
+            showToast('اكتب وصف السكربت أو أرفق صورة أولاً');
             return;
         }
 
-        scriptsData.unshift({
-            id: 'scr_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
-            title,
-            game,
-            code
+        const userText = prompt || 'اصنع لي سكربت دلتا مطابق للصورة المرفقة';
+        chatMessages.push({
+            id: 'u_' + Date.now(),
+            role: 'user',
+            text: userText,
+            image: imgSnapshot ? imgSnapshot.dataUrl : null,
+            code: null
         });
 
-        saveScriptsData();
-        renderScriptsList();
-        document.getElementById('pub-title').value = '';
-        document.getElementById('pub-code').value = '';
-        document.getElementById('publish-box').classList.remove('open');
-        showToast('تم نشر السكربت وحفظه بعد التحديث');
-    }
+        inputEl.value = '';
+        inputEl.style.height = '42px';
+        removeAttachedImage();
+        renderChat();
+        saveChatMessages();
 
-    async function publishAndPushGithub() {
-        publishScript();
-        await pushAllToGithub();
-    }
-
-    function copyScriptItem(id) {
-        const found = scriptsData.find(s => s.id === id);
-        if (!found) return;
-        copyText(found.code, '✓ تم نسخ السكربت');
-    }
-
-    function deleteScriptItem(id) {
-        scriptsData = scriptsData.filter(s => s.id !== id);
-        saveScriptsData();
-        renderScriptsList();
-        showToast('تم حذف السكربت');
-    }
-
-    function escapeHtml(s) {
-        return String(s || '')
-            .replace(/&/g, '&amp;')
-            .replace(/</g, '&lt;')
-            .replace(/>/g, '&gt;');
-    }
-
-    function renderScriptsList() {
-        const listEl = document.getElementById('scripts-list');
-        const badgeEl = document.getElementById('scripts-count-badge');
-        badgeEl.textContent = String(scriptsData.length);
-
-        if (!scriptsData.length) {
-            listEl.innerHTML = '<div style="color:var(--muted);font-size:0.86rem;text-align:center;padding:14px;">لا توجد سكربتات منشورة حالياً.</div>';
-            return;
-        }
-
-        listEl.innerHTML = scriptsData.map(item => `
-            <div class="script-item">
-                <div class="script-head">
-                    <span class="script-title-text">${escapeHtml(item.title)}</span>
-                    <span class="script-badge">${escapeHtml(item.game)}</span>
-                </div>
-                <pre class="script-code-pre"><code>${escapeHtml(item.code)}</code></pre>
-                <div class="action-row">
-                    <button class="btn btn-copy-sm" type="button" onclick="copyScriptItem('${escapeHtml(item.id)}')">📋 نسخ السكربت</button>
-                    <button class="btn btn-del-sm" type="button" onclick="deleteScriptItem('${escapeHtml(item.id)}')">حذف</button>
-                </div>
-            </div>
-        `).join('');
-    }
-
-    async function pushAllToGithub() {
-        const owner = (ghSession && ghSession.owner) || (ghSession && ghSession.login) || '';
-        const repo = (ghSession && ghSession.repo) || document.getElementById('gh-repo').value.trim() || '';
-        const filePath = (ghSession && ghSession.path) || document.getElementById('gh-path').value.trim() || 'scripts.json';
-        const token = (ghSession && ghSession.token) || document.getElementById('gh-token').value.trim() || '';
-
-        if (!owner || !repo || !token) {
-            setGhMsg('سجّل الدخول عبر GitHub وأدخل المستودع و Token أولاً.', 'err');
-            showToast('سجّل الدخول عبر GitHub أولاً');
-            return;
-        }
-
-        const apiUrl = `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents/${encodeURIComponent(filePath)}`;
+        isGenerating = true;
+        const sendBtn = document.getElementById('send-btn');
+        sendBtn.disabled = true;
+        sendBtn.textContent = 'جاري البناء...';
 
         try {
-            let sha = undefined;
-            const getRes = await fetch(apiUrl, {
-                headers: { Authorization: `Bearer ${token}` }
-            });
-            if (getRes.ok) {
-                const existing = await getRes.json();
-                sha = existing.sha;
+            const apiKey = (localStorage.getItem(API_KEY_STORAGE) || '').trim();
+            let reply = null;
+
+            if (apiKey) {
+                reply = await generateWithGeminiApi(apiKey, userText, imgSnapshot);
             }
 
-            const jsonStr = JSON.stringify(scriptsData, null, 2);
-            const utf8Bytes = new TextEncoder().encode(jsonStr);
-            let binStr = '';
-            utf8Bytes.forEach(b => { binStr += String.fromCharCode(b); });
-            const base64Content = btoa(binStr);
-
-            const putRes = await fetch(apiUrl, {
-                method: 'PUT',
-                headers: {
-                    Authorization: `Bearer ${token}`,
-                    'Content-Type': 'application/json'
-                },
-                body: JSON.stringify({
-                    message: 'Update scripts via GitHub login',
-                    content: base64Content,
-                    sha
-                })
-            });
-
-            if (!putRes.ok) {
-                setGhMsg('تعذر الرفع إلى GitHub، تحقق من صلاحية Contents للمستودع.', 'err');
-                showToast('تعذر الرفع إلى GitHub');
-                return;
+            if (!reply) {
+                reply = buildSmartLocalDeltaScript(userText, imgSnapshot);
             }
 
-            setGhMsg(`تم رفع السكربتات إلى ${owner}/${repo}/${filePath}`, 'ok');
-            showToast('تم حفظ السكربتات على GitHub');
-        } catch {
-            setGhMsg('حدث خطأ أثناء الاتصال بـ GitHub.', 'err');
-            showToast('حدث خطأ أثناء الرفع');
+            chatMessages.push({
+                id: 'ai_' + Date.now(),
+                role: 'ai',
+                text: reply.explanation,
+                code: reply.code
+            });
+            renderChat();
+            saveChatMessages();
+        } finally {
+            isGenerating = false;
+            sendBtn.disabled = false;
+            sendBtn.textContent = 'صنع ⚡';
         }
     }
 
-    (function initOnLoad() {
-        syncGhUi();
-        renderScriptsList();
-        generateDeltaAiScript();
+    async function generateWithGeminiApi(apiKey, userText, imgSnapshot) {
+        try {
+            const systemInstruction =
+                'أنت خبير برمجة سكربتات Roblox Luau مخصصة لمشغل Delta Executor. ' +
+                'إذا أرفق المستخدم صورة، حلل تصميم الواجهة أو اللعبة الظاهرة فيها بدقة. ' +
+                'أجب بشرح عربي مختصر وواضح ثم ضع كود Luau كامل وقابل للتشغيل مباشرة داخل ```lua ... ``` بدون نقص.';
 
-        const pendingRaw = localStorage.getItem(GH_PENDING_KEY);
-        if (pendingRaw && !ghSession) {
-            try {
-                const p = JSON.parse(pendingRaw);
-                if (p.repo) document.getElementById('gh-repo').value = p.repo;
-                if (p.path) document.getElementById('gh-path').value = p.path;
-                if (p.oauthUrl) document.getElementById('gh-oauth-url').value = p.oauthUrl;
-                setGhMsg('مرحباً بعودتك من GitHub — أدخل Token ثم اضغط (تأكيد التسجيل بعد الرجوع).', 'ok');
-            } catch {}
+            const parts = [{ text: systemInstruction + '\n\nطلب المستخدم: ' + userText }];
+            if (imgSnapshot && imgSnapshot.base64) {
+                parts.push({
+                    inlineData: {
+                        mimeType: imgSnapshot.mimeType || 'image/jpeg',
+                        data: imgSnapshot.base64
+                    }
+                });
+            }
+
+            const res = await fetch(
+                `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`,
+                {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ contents: [{ parts }] })
+                }
+            );
+
+            if (!res.ok) return null;
+            const data = await res.json();
+            const fullText = data?.candidates?.[0]?.content?.parts?.map(p => p.text || '').join('\n') || '';
+            if (!fullText) return null;
+
+            const codeMatch = fullText.match(/```(?:lua|luau)?\s*([\s\S]*?)```/i);
+            const code = codeMatch ? codeMatch[1].trim() : null;
+            const explanation = fullText.replace(/```(?:lua|luau)?[\s\S]*?```/gi, '').trim() ||
+                'تم تحليل طلبك وصورتك وبناء سكربت دلتا المخصص:';
+
+            return { explanation, code };
+        } catch {
+            return null;
+        }
+    }
+
+    function buildSmartLocalDeltaScript(prompt, img) {
+        const p = prompt.toLowerCase();
+
+        const wantsMM2 = /mm2|murder|قاتل|شريف|ام ام تو|ام ام 2/.test(p);
+        const wantsSpeed = /speed|سرع|walkspeed|جري|ركض/.test(p);
+        const wantsFly = /fly|طير|طيران/.test(p);
+        const wantsNoclip = /noclip|جدران|اختراق|تعدي/.test(p);
+        const wantsCoins = /coin|عمل|فلوس|تجميع|farm|فارم/.test(p);
+        const wantsAim = /aim|تصويب|دائر|fov|ايم/.test(p);
+        const wantsInvis = /invis|اختفا|مخفي/.test(p);
+        const wantsJump = /jump|قفز|نط/.test(p);
+
+        const anyFeatureSelected =
+            wantsMM2 || wantsSpeed || wantsFly || wantsNoclip || wantsCoins || wantsAim || wantsInvis || wantsJump;
+
+        const includeMM2 = wantsMM2 || !anyFeatureSelected;
+        const includeSpeed = wantsSpeed || !anyFeatureSelected;
+        const includeNoclip = wantsNoclip || wantsMM2;
+        const includeCoins = wantsCoins || wantsMM2;
+        const includeFly = wantsFly;
+        const includeAim = wantsAim;
+        const includeInvis = wantsInvis;
+        const includeJump = wantsJump || wantsSpeed;
+
+        const bgRgb = img?.palette?.bg || [15, 20, 35];
+        const accRgb = img?.palette?.accent || [56, 189, 248];
+        const isLandscape = img ? img.width >= img.height : true;
+        const winW = isLandscape ? 260 : 230;
+        const winH = isLandscape ? 310 : 340;
+
+        const featuresSummary = [];
+        if (includeMM2) featuresSummary.push('كشف القاتل والشريف واللاعبين (ESP)');
+        if (includeCoins) featuresSummary.push('تجميع العملات تلقائياً');
+        if (includeSpeed) featuresSummary.push('تعديل السرعة (WalkSpeed)');
+        if (includeJump) featuresSummary.push('قوة القفز والقفز اللانهائي');
+        if (includeNoclip) featuresSummary.push('اختراق الجدران (Noclip)');
+        if (includeFly) featuresSummary.push('الطيران (Fly)');
+        if (includeAim) featuresSummary.push('دائرة تصويب في المنتصف (Aim FOV)');
+        if (includeInvis) featuresSummary.push('وضع الاختفاء');
+
+        const codeParts = [
+            `-- Delta Executor AI Script`,
+            img ? `-- Vision Theme Extracted: BG(${bgRgb.join(',')}) Accent(${accRgb.join(',')})` : `-- Custom Generated Hub`,
+            `local Players = game:GetService("Players")`,
+            `local RunService = game:GetService("RunService")`,
+            `local UserInputService = game:GetService("UserInputService")`,
+            `local lp = Players.LocalPlayer`,
+            `local camera = workspace.CurrentCamera`,
+            ``,
+            `-- تنظيف أي واجهة قديمة`,
+            `pcall(function()`,
+            `    local old = (gethui and gethui():FindFirstChild("DeltaAI_Hub")) or game:GetService("CoreGui"):FindFirstChild("DeltaAI_Hub")`,
+            `    if old then old:Destroy() end`,
+            `end)`,
+            ``,
+            `local gui = Instance.new("ScreenGui")`,
+            `gui.Name = "DeltaAI_Hub"`,
+            `gui.ResetOnSpawn = false`,
+            `gui.Parent = (gethui and gethui()) or game:GetService("CoreGui")`,
+            ``,
+            `local main = Instance.new("Frame")`,
+            `main.Size = UDim2.new(0, ${winW}, 0, ${winH})`,
+            `main.Position = UDim2.new(0.5, -${Math.round(winW / 2)}, 0.5, -${Math.round(winH / 2)})`,
+            `main.BackgroundColor3 = Color3.fromRGB(${bgRgb[0]}, ${bgRgb[1]}, ${bgRgb[2]})`,
+            `main.BorderSizePixel = 0`,
+            `main.Active = true`,
+            `main.Draggable = true`,
+            `main.Parent = gui`,
+            ``,
+            `local corner = Instance.new("UICorner", main)`,
+            `corner.CornerRadius = UDim.new(0, 14)`,
+            ``,
+            `local stroke = Instance.new("UIStroke", main)`,
+            `stroke.Color = Color3.fromRGB(${accRgb[0]}, ${accRgb[1]}, ${accRgb[2]})`,
+            `stroke.Thickness = 1.6`,
+            ``,
+            `local title = Instance.new("TextLabel", main)`,
+            `title.Size = UDim2.new(1, -20, 0, 38)`,
+            `title.Position = UDim2.new(0, 10, 0, 4)`,
+            `title.BackgroundTransparency = 1`,
+            `title.Text = "DELTA AI HUB"`,
+            `title.TextColor3 = Color3.fromRGB(${accRgb[0]}, ${accRgb[1]}, ${accRgb[2]})`,
+            `title.Font = Enum.Font.GothamBold`,
+            `title.TextSize = 16`,
+            ``,
+            `local listFrame = Instance.new("ScrollingFrame", main)`,
+            `listFrame.Size = UDim2.new(1, -16, 1, -50)`,
+            `listFrame.Position = UDim2.new(0, 8, 0, 44)`,
+            `listFrame.BackgroundTransparency = 1`,
+            `listFrame.ScrollBarThickness = 3`,
+            `listFrame.CanvasSize = UDim2.new(0, 0, 0, 460)`,
+            ``,
+            `local layout = Instance.new("UIListLayout", listFrame)`,
+            `layout.Padding = UDim.new(0, 8)`,
+            ``,
+            `local function createToggle(labelText, callback)`,
+            `    local state = false`,
+            `    local btn = Instance.new("TextButton", listFrame)`,
+            `    btn.Size = UDim2.new(1, -4, 0, 36)`,
+            `    btn.BackgroundColor3 = Color3.fromRGB(28, 34, 54)`,
+            `    btn.TextColor3 = Color3.fromRGB(240, 245, 255)`,
+            `    btn.Font = Enum.Font.GothamSemibold`,
+            `    btn.TextSize = 13`,
+            `    btn.Text = labelText .. " : OFF"`,
+            `    Instance.new("UICorner", btn).CornerRadius = UDim.new(0, 10)`,
+            `    btn.MouseButton1Click:Connect(function()`,
+            `        state = not state`,
+            `        btn.Text = labelText .. (state and " : ON" or " : OFF")`,
+            `        btn.BackgroundColor3 = state and Color3.fromRGB(${accRgb[0]}, ${accRgb[1]}, ${accRgb[2]}) or Color3.fromRGB(28, 34, 54)`,
+            `        btn.TextColor3 = state and Color3.fromRGB(10, 14, 24) or Color3.fromRGB(240, 245, 255)`,
+            `        task.spawn(function() pcall(callback, state) end)`,
+            `    end)`,
+            `end`,
+            ``
+        ];
+
+        if (includeMM2) {
+            codeParts.push(
+                `-- [1] كشف الأدوار (Murderer / Sheriff / Innocent)`,
+                `local espActive = false`,
+                `local function updateRoleESP()`,
+                `    for _, plr in ipairs(Players:GetPlayers()) do`,
+                `        if plr ~= lp and plr.Character then`,
+                `            local hl = plr.Character:FindFirstChild("DeltaRoleHL")`,
+                `            if not espActive then`,
+                `                if hl then hl:Destroy() end`,
+                `            else`,
+                `                if not hl then`,
+                `                    hl = Instance.new("Highlight")`,
+                `                    hl.Name = "DeltaRoleHL"`,
+                `                    hl.Parent = plr.Character`,
+                `                end`,
+                `                local bp = plr:FindFirstChild("Backpack")`,
+                `                local hasKnife = (bp and bp:FindFirstChild("Knife")) or plr.Character:FindFirstChild("Knife")`,
+                `                local hasGun = (bp and bp:FindFirstChild("Gun")) or plr.Character:FindFirstChild("Gun")`,
+                `                if hasKnife then`,
+                `                    hl.FillColor = Color3.fromRGB(239, 68, 68)`,
+                `                elseif hasGun then`,
+                `                    hl.FillColor = Color3.fromRGB(59, 130, 246)`,
+                `                else`,
+                `                    hl.FillColor = Color3.fromRGB(16, 185, 129)`,
+                `                end`,
+                `            end`,
+                `        end`,
+                `    end`,
+                `end`,
+                `createToggle("كشف الأدوار ESP", function(on)`,
+                `    espActive = on`,
+                `    while espActive do updateRoleESP() task.wait(0.7) end`,
+                `    updateRoleESP()`,
+                `end)`,
+                ``
+            );
         }
 
-        if (new URLSearchParams(window.location.search).get('code') && !ghSession) {
-            confirmGithubReturnLogin();
+        if (includeCoins) {
+            codeParts.push(
+                `-- [2] تجميع العملات تلقائياً`,
+                `local farmCoins = false`,
+                `createToggle("تجميع العملات Auto Coins", function(on)`,
+                `    farmCoins = on`,
+                `    while farmCoins do`,
+                `        local root = lp.Character and lp.Character:FindFirstChild("HumanoidRootPart")`,
+                `        if root then`,
+                `            for _, obj in ipairs(workspace:GetDescendants()) do`,
+                `                if not farmCoins then break end`,
+                `                if obj:IsA("BasePart") and string.find(string.lower(obj.Name), "coin") then`,
+                `                    root.CFrame = obj.CFrame + Vector3.new(0, 2, 0)`,
+                `                    task.wait(0.18)`,
+                `                end`,
+                `            end`,
+                `        end`,
+                `        task.wait(0.5)`,
+                `    end`,
+                `end)`,
+                ``
+            );
         }
-    })();
+
+        if (includeSpeed) {
+            codeParts.push(
+                `-- [3] سرعة الحركة WalkSpeed`,
+                `createToggle("سرعة خارقة (Speed 65)", function(on)`,
+                `    local hum = lp.Character and lp.Character:FindFirstChildOfClass("Humanoid")`,
+                `    if hum then hum.WalkSpeed = on and 65 or 16 end`,
+                `end)`,
+                ``
+            );
+        }
+
+        if (includeJump) {
+            codeParts.push(
+                `-- [4] قفز لا نهائي Infinite Jump`,
+                `local infJump = false`,
+                `UserInputService.JumpRequest:Connect(function()`,
+                `    if infJump and lp.Character then`,
+                `        local hum = lp.Character:FindFirstChildOfClass("Humanoid")`,
+                `        if hum then hum:ChangeState(Enum.HumanoidStateType.Jumping) end`,
+                `    end`,
+                `end)`,
+                `createToggle("قفز لا نهائي", function(on) infJump = on end)`,
+                ``
+            );
+        }
+
+        if (includeNoclip) {
+            codeParts.push(
+                `-- [5] اختراق الجدران Noclip`,
+                `local noclip = false`,
+                `RunService.Stepped:Connect(function()`,
+                `    if noclip and lp.Character then`,
+                `        for _, p in ipairs(lp.Character:GetDescendants()) do`,
+                `            if p:IsA("BasePart") then p.CanCollide = false end`,
+                `        end`,
+                `    end`,
+                `end)`,
+                `createToggle("اختراق الجدران Noclip", function(on) noclip = on end)`,
+                ``
+            );
+        }
+
+        if (includeFly) {
+            codeParts.push(
+                `-- [6] طيران Fly`,
+                `local flying = false`,
+                `createToggle("طيران Fly", function(on)`,
+                `    flying = on`,
+                `    local root = lp.Character and lp.Character:FindFirstChild("HumanoidRootPart")`,
+                `    if not root then return end`,
+                `    if on then`,
+                `        local bv = Instance.new("BodyVelocity", root)`,
+                `        bv.Name = "DeltaFlyBV"`,
+                `        bv.MaxForce = Vector3.new(9e9, 9e9, 9e9)`,
+                `        while flying and root.Parent do`,
+                `            bv.Velocity = camera.CFrame.LookVector * 55`,
+                `            task.wait()`,
+                `        end`,
+                `        bv:Destroy()`,
+                `    else`,
+                `        local oldBv = root:FindFirstChild("DeltaFlyBV")`,
+                `        if oldBv then oldBv:Destroy() end`,
+                `    end`,
+                `end)`,
+                ``
+            );
+        }
+
+        if (includeAim) {
+            codeParts.push(
+                `-- [7] دائرة تصويب Aim Circle`,
+                `local fovFrame = Instance.new("Frame", gui)`,
+                `fovFrame.Size = UDim2.new(0, 140, 0, 140)`,
+                `fovFrame.Position = UDim2.new(0.5, -70, 0.5, -70)`,
+                `fovFrame.BackgroundTransparency = 1`,
+                `fovFrame.Visible = false`,
+                `Instance.new("UICorner", fovFrame).CornerRadius = UDim.new(1, 0)`,
+                `local fovStroke = Instance.new("UIStroke", fovFrame)`,
+                `fovStroke.Color = Color3.fromRGB(255, 60, 60)`,
+                `fovStroke.Thickness = 2`,
+                `createToggle("دائرة تصويب Aim FOV", function(on) fovFrame.Visible = on end)`,
+                ``
+            );
+        }
+
+        if (includeInvis) {
+            codeParts.push(
+                `-- [8] اختفاء محلي`,
+                `createToggle("اختفاء اللاعب", function(on)`,
+                `    if not lp.Character then return end`,
+                `    for _, p in ipairs(lp.Character:GetDescendants()) do`,
+                `        if p:IsA("BasePart") and p.Name ~= "HumanoidRootPart" then`,
+                `            p.Transparency = on and 0.85 or 0`,
+                `        end`,
+                `    end`,
+                `end)`,
+                ``
+            );
+        }
+
+        codeParts.push(`print("Delta AI Script Ready!")`);
+
+        const imgNote = img
+            ? `• تم تحليل الصورة المرفقة (${img.width}×${img.height}) واستخراج ألوانها وتطبيقها تلقائياً على واجهة السكربت.\n`
+            : '';
+
+        const explanation =
+            `تم بناء سكربت دلتا المخصص لك بالمزايا التالية:\n` +
+            imgNote +
+            featuresSummary.map(f => `• ${f}`).join('\n') +
+            `\n\nانسخ الكود أو حمّله كملف .lua وشغّله مباشرة في Delta.`;
+
+        return {
+            explanation,
+            code: codeParts.join('\n')
+        };
+    }
+
+    function openSettings() {
+        document.getElementById('gemini-key-input').value = localStorage.getItem(API_KEY_STORAGE) || '';
+        document.getElementById('settings-modal').classList.add('show');
+    }
+
+    function closeSettings() {
+        document.getElementById('settings-modal').classList.remove('show');
+    }
+
+    function saveApiKey() {
+        const val = document.getElementById('gemini-key-input').value.trim();
+        if (val) {
+            localStorage.setItem(API_KEY_STORAGE, val);
+            showToast('تم حفظ مفتاح الذكاء الاصطناعي');
+        } else {
+            localStorage.removeItem(API_KEY_STORAGE);
+            showToast('تم التبديل إلى المحرك المدمج');
+        }
+        closeSettings();
+    }
+
+    function clearApiKey() {
+        localStorage.removeItem(API_KEY_STORAGE);
+        document.getElementById('gemini-key-input').value = '';
+        showToast('تم حذف المفتاح');
+        closeSettings();
+    }
+
+    function clearChat() {
+        chatMessages = [
+            {
+                id: 'welcome_' + Date.now(),
+                role: 'ai',
+                text: 'تم مسح المحادثة. اكتب وصف السكربت الجديد أو أرفق صورة 🖼️ وسأصنعه لك فوراً.',
+                code: null
+            }
+        ];
+        saveChatMessages();
+        renderChat();
+        showToast('تم مسح المحادثة');
+    }
+
+    renderChat();
 </script>
 
 </body>
