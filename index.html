@@ -81,6 +81,7 @@
             justify-content: center;
             gap: 6px;
             transition: transform 0.15s ease, filter 0.15s ease;
+            text-decoration: none;
         }
 
         .btn:active {
@@ -135,8 +136,16 @@
             margin-bottom: 2px;
         }
 
-        .delta-link-input {
+        .input-group-row {
             width: 100%;
+            display: flex;
+            gap: 8px;
+            align-items: stretch;
+        }
+
+        .delta-link-input {
+            flex: 1;
+            min-width: 0;
             background: #141625;
             border: 1.5px solid #7e22ce;
             border-radius: 14px;
@@ -152,6 +161,18 @@
         .delta-link-input:focus {
             border-color: var(--cyan);
             box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.18);
+        }
+
+        .paste-mini-btn {
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            background: #171b2e;
+            color: #e2e8f0;
+            border-radius: 14px;
+            padding: 0 12px;
+            font-size: 0.82rem;
+            font-weight: 800;
+            cursor: pointer;
+            flex-shrink: 0;
         }
 
         .start-key-btn {
@@ -236,9 +257,20 @@
             display: block;
         }
 
-        .copy-key-btn {
+        .key-actions-row {
             display: none;
             width: 100%;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .key-actions-row.show {
+            display: flex;
+        }
+
+        .copy-key-btn {
+            flex: 1;
+            min-width: 170px;
             border: none;
             border-radius: 14px;
             padding: 13px 16px;
@@ -251,12 +283,22 @@
             transition: transform 0.15s ease;
         }
 
-        .copy-key-btn.show {
-            display: block;
-        }
-
         .copy-key-btn:active {
             transform: scale(0.97);
+        }
+
+        .open-orig-btn {
+            border: 1px solid rgba(129, 140, 248, 0.35);
+            border-radius: 14px;
+            padding: 13px 14px;
+            font-size: 0.88rem;
+            font-weight: 800;
+            color: #e2e8f0;
+            background: rgba(255, 255, 255, 0.06);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
         }
 
         .section-card {
@@ -456,13 +498,16 @@
         <div class="key-brand-sub">Bypass</div>
         <div class="key-caption">تحقق من الرابط وإكمال المهام وتوليد مفتاح خاص بالرابط في ثوانٍ</div>
 
-        <input
-            type="text"
-            class="delta-link-input"
-            id="delta-url-input"
-            placeholder="الصق رابط دلتا هنا (مثال: https://auth.platorelay.com/a?d=...)"
-            onkeydown="if(event.key==='Enter') runVerificationAndKey()"
-        >
+        <div class="input-group-row">
+            <input
+                type="text"
+                class="delta-link-input"
+                id="delta-url-input"
+                placeholder="الصق رابط دلتا هنا (مثال: https://auth.platorelay.com/a?d=...)"
+                onkeydown="if(event.key==='Enter') runVerificationAndKey()"
+            >
+            <button class="paste-mini-btn" type="button" onclick="pasteLinkInput()">لصق</button>
+        </div>
 
         <button class="start-key-btn" id="start-key-btn" type="button" onclick="runVerificationAndKey()">ابدأ عمل المفتاح</button>
 
@@ -472,7 +517,10 @@
 
         <div class="generated-key-box" id="generated-key-box"></div>
 
-        <button class="copy-key-btn" id="copy-key-btn" type="button" onclick="copyGeneratedKey()">📋 نسخ المفتاح</button>
+        <div class="key-actions-row" id="key-actions-row">
+            <button class="copy-key-btn" id="copy-key-btn" type="button" onclick="copyGeneratedKey()">📋 نسخ المفتاح</button>
+            <a class="open-orig-btn" id="open-orig-btn" href="#" target="_blank" rel="noopener noreferrer">↗ فتح الرابط الأصلي</a>
+        </div>
     </section>
 
     <section class="section-card publish-box" id="publish-box">
@@ -567,6 +615,30 @@
         showToast._t = setTimeout(() => el.classList.remove('show'), 2100);
     }
 
+    async function pasteLinkInput() {
+        try {
+            const text = await navigator.clipboard.readText();
+            if (text && text.trim()) {
+                document.getElementById('delta-url-input').value = text.trim();
+                showToast('تم لصق الرابط');
+            } else {
+                showToast('الحافظة فارغة');
+            }
+        } catch {
+            showToast('الصق الرابط يدوياً في الحقل');
+        }
+    }
+
+    function tryDecodeBase64Url(val) {
+        try {
+            const norm = val.replace(/-/g, '+').replace(/_/g, '/');
+            const pad = norm + '='.repeat((4 - (norm.length % 4)) % 4);
+            const dec = atob(pad);
+            if (/^https?:\/\//i.test(dec)) return dec;
+        } catch {}
+        return '';
+    }
+
     function validateAndParseDeltaUrl(raw) {
         const clean = raw.trim();
         if (!clean) {
@@ -604,6 +676,24 @@
             };
         }
 
+        const redirectKeys = ['url', 'redirect', 'r', 'to', 'dest', 'destination', 'target', 'link'];
+        let embeddedTarget = '';
+        for (const k of redirectKeys) {
+            const p = parsedUrl.searchParams.get(k);
+            if (p) {
+                const decodedUri = decodeURIComponent(p);
+                if (/^https?:\/\//i.test(decodedUri)) {
+                    embeddedTarget = decodedUri;
+                    break;
+                }
+                const b64 = tryDecodeBase64Url(decodedUri);
+                if (b64) {
+                    embeddedTarget = b64;
+                    break;
+                }
+            }
+        }
+
         const rawParam =
             parsedUrl.searchParams.get('d') ||
             parsedUrl.searchParams.get('id') ||
@@ -620,6 +710,8 @@
         return {
             valid: true,
             normalizedUrl: parsedUrl.toString(),
+            openUrl: embeddedTarget || parsedUrl.toString(),
+            hasEmbeddedTarget: Boolean(embeddedTarget),
             host,
             sessionId: rawParam,
             shortId
@@ -661,13 +753,14 @@
         const tracker = document.getElementById('step-tracker');
         const badge = document.getElementById('bypass-badge');
         const keyBox = document.getElementById('generated-key-box');
-        const copyBtn = document.getElementById('copy-key-btn');
+        const actionsRow = document.getElementById('key-actions-row');
+        const openOrigBtn = document.getElementById('open-orig-btn');
         const startBtn = document.getElementById('start-key-btn');
 
         badge.className = 'bypass-status-badge';
         badge.textContent = '';
         keyBox.classList.remove('show');
-        copyBtn.classList.remove('show');
+        actionsRow.classList.remove('show');
         currentGeneratedKey = '';
 
         const check = validateAndParseDeltaUrl(raw);
@@ -687,7 +780,9 @@
         tracker.textContent = `1/3 التحقق من الموقع (${check.host})...`;
         await sleepMs(160);
 
-        tracker.textContent = `2/3 إكمال المهام واستخراج معرّف الرابط (${check.shortId})...`;
+        tracker.textContent = check.hasEmbeddedTarget
+            ? '2/3 استخراج الوجهة المضمنة ومعرّف الرابط...'
+            : `2/3 إكمال المهام واستخراج معرّف الرابط (${check.shortId})...`;
         await sleepMs(180);
 
         tracker.textContent = '3/3 توليد المفتاح المخصص للرابط...';
@@ -703,7 +798,8 @@
         keyBox.textContent = currentGeneratedKey;
         keyBox.classList.add('show');
 
-        copyBtn.classList.add('show');
+        openOrigBtn.href = check.openUrl;
+        actionsRow.classList.add('show');
         startBtn.disabled = false;
         isRunningTask = false;
         showToast('تم إنشاء المفتاح الخاص بالرابط');
