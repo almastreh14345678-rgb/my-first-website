@@ -9,7 +9,6 @@
     <style>
         :root {
             --bg-main: #070910;
-            --bg-elevated: #0f1320;
             --bg-surface: #161c2e;
             --bg-input: #111625;
             --border-subtle: rgba(255, 255, 255, 0.09);
@@ -52,8 +51,8 @@
 
         .auth-card {
             width: 100%;
-            max-width: 420px;
-            background: rgba(15, 19, 32, 0.94);
+            max-width: 410px;
+            background: rgba(15, 19, 32, 0.95);
             backdrop-filter: blur(18px);
             border: 1px solid rgba(138, 180, 248, 0.25);
             border-radius: 24px;
@@ -127,58 +126,10 @@
             padding: 12px;
             background: linear-gradient(135deg, #38bdf8, #c084fc);
             color: #050914;
-            font-size: 0.9rem;
+            font-size: 0.92rem;
             font-weight: 900;
             cursor: pointer;
             margin-top: 4px;
-        }
-
-        .gmail-app-btn {
-            width: 100%;
-            border: 1px solid rgba(52, 211, 153, 0.45);
-            border-radius: 13px;
-            padding: 11px;
-            background: rgba(52, 211, 153, 0.14);
-            color: var(--gem-green);
-            font-size: 0.86rem;
-            font-weight: 900;
-            cursor: pointer;
-            text-decoration: none;
-            text-align: center;
-            display: block;
-        }
-
-        .auth-links {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 8px;
-            margin-top: 4px;
-        }
-
-        .link-btn {
-            background: none;
-            border: none;
-            color: var(--gem-blue);
-            font-size: 0.8rem;
-            font-weight: 800;
-            cursor: pointer;
-            text-decoration: underline;
-        }
-
-        .link-btn.secondary {
-            color: var(--gem-violet);
-            text-decoration: none;
-        }
-
-        .otp-box {
-            background: rgba(34, 211, 238, 0.08);
-            border: 1px solid rgba(34, 211, 238, 0.3);
-            border-radius: 13px;
-            padding: 11px 12px;
-            font-size: 0.8rem;
-            color: #e2e8f0;
-            line-height: 1.65;
         }
 
         .studio-shell {
@@ -203,7 +154,7 @@
             flex-wrap: wrap;
             padding: 9px 13px;
             border-radius: 17px;
-            background: rgba(15, 19, 32, 0.9);
+            background: rgba(15, 19, 32, 0.92);
             border: 1px solid var(--border-subtle);
             flex-shrink: 0;
         }
@@ -512,69 +463,23 @@
 </head>
 <body>
 
+<!-- شاشة دخول مباشرة بأي بريد إلكتروني وكلمة سر -->
 <section class="auth-screen" id="auth-screen">
     <div class="auth-card">
         <div class="auth-logo">✦</div>
-        <h1 class="auth-title" id="auth-heading">تسجيل الدخول</h1>
-        <p class="auth-sub" id="auth-subheading">سجّل دخولك لحفظ مشاريعك والرجوع إليها في أي وقت</p>
+        <h1 class="auth-title">تسجيل الدخول</h1>
+        <p class="auth-sub">اكتب أي بريد إلكتروني وكلمة سر للدخول وحفظ مشاريعك</p>
 
-        <form id="login-form" onsubmit="handleLogin(event)" style="display:flex;flex-direction:column;gap:12px;">
+        <form id="login-form" onsubmit="handleDirectLogin(event)" style="display:flex;flex-direction:column;gap:12px;">
             <div class="auth-field">
                 <label>البريد الإلكتروني</label>
-                <input type="email" class="auth-input" id="login-email" placeholder="example@gmail.com" required>
+                <input type="text" class="auth-input" id="login-email" placeholder="example@gmail.com" required>
             </div>
             <div class="auth-field">
                 <label>كلمة السر</label>
                 <input type="password" class="auth-input" id="login-pass" placeholder="••••••••" required>
             </div>
-            <button type="submit" class="auth-submit">تسجيل الدخول</button>
-            <div class="auth-links">
-                <button type="button" class="link-btn" onclick="switchAuthView('forgot')">هل نسيت كلمة السر؟</button>
-                <button type="button" class="link-btn secondary" onclick="switchAuthView('register')">ليس لديك حساب؟ أنشئ حساب</button>
-            </div>
-        </form>
-
-        <form id="register-form" onsubmit="handleRegisterStart(event)" style="display:none;flex-direction:column;gap:12px;">
-            <div class="auth-field">
-                <label>البريد الإلكتروني الخاص بك (Gmail)</label>
-                <input type="email" class="auth-input" id="reg-email" placeholder="yourname@gmail.com" required>
-            </div>
-            <div class="auth-field">
-                <label>كلمة السر الجديدة</label>
-                <input type="password" class="auth-input" id="reg-pass" placeholder="اختر كلمة سر قوية" minlength="4" required>
-            </div>
-            <button type="submit" class="auth-submit" id="send-otp-btn">إرسال رمز التحقق إلى Gmail</button>
-            <div class="auth-links">
-                <button type="button" class="link-btn secondary" onclick="switchAuthView('login')">لديك حساب بالفعل؟ تسجيل الدخول</button>
-            </div>
-        </form>
-
-        <form id="verify-form" onsubmit="handleVerifyCode(event)" style="display:none;flex-direction:column;gap:12px;">
-            <div class="otp-box" id="otp-delivery-status"></div>
-            <a class="gmail-app-btn" id="open-gmail-link" href="googlegmail://" target="_blank" rel="noopener">📩 فتح تطبيق Gmail</a>
-            <div class="auth-field">
-                <label>أدخل رمز التحقق (6 أرقام)</label>
-                <input type="text" class="auth-input" id="verify-code-input" placeholder="123456" maxlength="6" required>
-            </div>
-            <button type="submit" class="auth-submit">تأكيد الرمز ودخول الموقع</button>
-            <div class="auth-links">
-                <button type="button" class="link-btn secondary" onclick="switchAuthView('register')">تغيير البريد الإلكتروني</button>
-            </div>
-        </form>
-
-        <form id="forgot-form" onsubmit="handleForgotPassword(event)" style="display:none;flex-direction:column;gap:12px;">
-            <div class="auth-field">
-                <label>أدخل بريدك الإلكتروني المسجّل</label>
-                <input type="email" class="auth-input" id="forgot-email" placeholder="yourname@gmail.com" required>
-            </div>
-            <div class="auth-field">
-                <label>كلمة السر الجديدة</label>
-                <input type="password" class="auth-input" id="forgot-new-pass" placeholder="••••••••" minlength="4" required>
-            </div>
-            <button type="submit" class="auth-submit">تحديث كلمة السر</button>
-            <div class="auth-links">
-                <button type="button" class="link-btn secondary" onclick="switchAuthView('login')">العودة لتسجيل الدخول</button>
-            </div>
+            <button type="submit" class="auth-submit">دخول</button>
         </form>
     </div>
 </section>
@@ -644,14 +549,9 @@
 <div class="toast" id="toast"></div>
 
 <script>
-    const EMAILJS_PUBLIC_KEY = '';
-    const EMAILJS_SERVICE_ID = '';
-    const EMAILJS_TEMPLATE_ID = '';
+    const USERS_DB_KEY = 'ai_studio_users_v6';
+    const SESSION_KEY = 'ai_studio_session_v6';
 
-    const USERS_DB_KEY = 'ai_studio_users_v5';
-    const SESSION_KEY = 'ai_studio_session_v5';
-
-    let pendingRegistration = null;
     let currentUserEmail = null;
     let currentProjectId = null;
     let pendingImage = null;
@@ -694,116 +594,18 @@
         showToast._timer = setTimeout(() => t.classList.remove('show'), 2300);
     }
 
-    function switchAuthView(view) {
-        document.getElementById('login-form').style.display = view === 'login' ? 'flex' : 'none';
-        document.getElementById('register-form').style.display = view === 'register' ? 'flex' : 'none';
-        document.getElementById('verify-form').style.display = view === 'verify' ? 'flex' : 'none';
-        document.getElementById('forgot-form').style.display = view === 'forgot' ? 'flex' : 'none';
-
-        const titles = {
-            login: ['تسجيل الدخول', 'سجّل دخولك لحفظ مشاريعك والرجوع إليها في أي وقت'],
-            register: ['إنشاء حساب جديد', 'أدخل بريدك في Gmail لإرسال رمز التحقق'],
-            verify: ['التحقق من Gmail', 'افتح تطبيق Gmail وأدخل رمز التحقق المكون من 6 أرقام'],
-            forgot: ['استعادة كلمة السر', 'أدخل بريدك المسجّل لتعيين كلمة سر جديدة']
-        };
-        document.getElementById('auth-heading').textContent = titles[view][0];
-        document.getElementById('auth-subheading').textContent = titles[view][1];
-    }
-
-    function handleLogin(e) {
+    function handleDirectLogin(e) {
         e.preventDefault();
         const email = document.getElementById('login-email').value.trim().toLowerCase();
         const pass = document.getElementById('login-pass').value;
+        if (!email) return;
+
         const db = getUsersDB();
         if (!db[email]) {
-            showToast('هذا البريد غير مسجّل، اضغط «أنشئ حساب»');
-            return;
-        }
-        if (db[email].password !== pass) {
-            showToast('كلمة السر غير صحيحة');
-            return;
+            db[email] = { password: pass, projects: [] };
+            saveUsersDB(db);
         }
         enterStudioForUser(email);
-    }
-
-    async function handleRegisterStart(e) {
-        e.preventDefault();
-        const email = document.getElementById('reg-email').value.trim().toLowerCase();
-        const pass = document.getElementById('reg-pass').value;
-        const code = String(Math.floor(100000 + Math.random() * 900000));
-        const btn = document.getElementById('send-otp-btn');
-
-        pendingRegistration = { email, password: pass, code };
-        document.getElementById('open-gmail-link').href = 'googlegmail://';
-
-        let sentViaApi = false;
-        if (EMAILJS_PUBLIC_KEY && EMAILJS_SERVICE_ID && EMAILJS_TEMPLATE_ID) {
-            btn.disabled = true;
-            btn.textContent = 'جاري الإرسال إلى Gmail...';
-            try {
-                const res = await fetch('https://api.emailjs.com/api/v1.0/email/send', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({
-                        lib_version: '4.4.1',
-                        user_id: EMAILJS_PUBLIC_KEY,
-                        service_id: EMAILJS_SERVICE_ID,
-                        template_id: EMAILJS_TEMPLATE_ID,
-                        template_params: { to_email: email, otp_code: code }
-                    })
-                });
-                sentViaApi = res.ok;
-            } catch {}
-            btn.disabled = false;
-            btn.textContent = 'إرسال رمز التحقق إلى Gmail';
-        }
-
-        const statusBox = document.getElementById('otp-delivery-status');
-        if (sentViaApi) {
-            statusBox.innerHTML = `تم إرسال رسالة الرمز إلى تطبيق <strong>Gmail</strong> على البريد: <strong dir="ltr">${escapeHtml(email)}</strong>. افتح التطبيق وأدخل الرمز هنا.`;
-        } else {
-            statusBox.innerHTML = `
-                لإرسال الرمز تلقائياً لصندوق وارد تطبيق <strong>Gmail</strong>، اربط مفاتيح <strong>EmailJS</strong> في الكود.<br>
-                رمز التحقق لهذه الجلسة: <strong style="color:#22d3ee;font-family:monospace;letter-spacing:2px;">${code}</strong>
-            `;
-        }
-
-        switchAuthView('verify');
-    }
-
-    function handleVerifyCode(e) {
-        e.preventDefault();
-        if (!pendingRegistration) return;
-        const entered = document.getElementById('verify-code-input').value.trim();
-        if (entered !== pendingRegistration.code) {
-            showToast('رمز التحقق غير صحيح');
-            return;
-        }
-        const db = getUsersDB();
-        db[pendingRegistration.email] = {
-            password: pendingRegistration.password,
-            projects: db[pendingRegistration.email]?.projects || []
-        };
-        saveUsersDB(db);
-        const email = pendingRegistration.email;
-        pendingRegistration = null;
-        showToast('✓ تم تأكيد الحساب بنجاح');
-        enterStudioForUser(email);
-    }
-
-    function handleForgotPassword(e) {
-        e.preventDefault();
-        const email = document.getElementById('forgot-email').value.trim().toLowerCase();
-        const newPass = document.getElementById('forgot-new-pass').value;
-        const db = getUsersDB();
-        if (!db[email]) {
-            showToast('هذا البريد غير مسجّل لدينا');
-            return;
-        }
-        db[email].password = newPass;
-        saveUsersDB(db);
-        showToast('✓ تم تحديث كلمة السر');
-        switchAuthView('login');
     }
 
     function enterStudioForUser(email) {
@@ -826,7 +628,6 @@
         currentProjectId = null;
         document.getElementById('studio-shell').classList.remove('active');
         document.getElementById('auth-screen').style.display = 'flex';
-        switchAuthView('login');
     }
 
     function saveCurrentProject() {
@@ -1014,6 +815,11 @@
             .replace(/"/g, '&quot;');
     }
 
+    function isQuestionOrComplaint(text) {
+        const t = text.trim();
+        return /(\?|؟)$/.test(t) || /^(ليه|ليش|كيف|وش|شو|ما|ماذا|متى|وين|أين|صلح|اصلح|ما يشتغل|ما يتكتب|مشكلة)/.test(t);
+    }
+
     function applySmartPrompt(prompt, imgObj) {
         const p = prompt.trim();
         const low = p.toLowerCase();
@@ -1039,7 +845,7 @@
             s.badge = '🤖 سؤال وجواب';
             s.primaryBtnText = 'اكتب سؤالك الآن ↓';
             s.features = [];
-            changes.push('إنشاء موقع سؤال وجواب مباشر بدون بطاقات زائدة');
+            changes.push('إنشاء موقع سؤال وجواب مباشر');
         } else if (isScripts && isNewStart) {
             s.mode = 'scripts';
             s.title = 'مركز السكربتات';
@@ -1075,9 +881,10 @@
             changes.push(`تعيين العنوان إلى «${s.title}»`);
         }
 
-        if (!changes.length) {
+        // عدم تحويل الأسئلة أو الاستفسارات إلى بطاقة داخل الموقع
+        if (!changes.length && !isQuestionOrComplaint(p)) {
             s.features.push({ icon: '✨', title: p.slice(0, 28), desc: p });
-            changes.push('إضافة المحتوى المطلوب');
+            changes.push('إضافة القسم المطلوب إلى الموقع');
         }
 
         return changes;
@@ -1099,7 +906,7 @@
                     <div class="msg ai">أهلاً بك! اكتب سؤالك أو مسألتك الحسابية في الأسفل وسأجيبك فوراً.</div>
                 </div>
                 <form class="qa-form" onsubmit="askSiteQuestion(event)">
-                    <input type="text" id="qa-input" placeholder="مثال: 100+100 كم؟ أو ما فائدة HTML؟" required>
+                    <input type="text" id="qa-input" placeholder="مثال: 100+100 كم؟" required>
                     <button type="submit">إرسال ✦</button>
                 </form>
             </section>
@@ -1208,7 +1015,6 @@ function askSiteQuestion(e){
 }
 
 function solveQuestion(rawQ){
-    // تحويل الأرقام العربية إلى إنجليزية واستخراج العملية الحسابية
     var expr = rawQ
         .replace(/[٠-٩]/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'.indexOf(d); })
         .replace(/×/g, '*')
@@ -1257,10 +1063,14 @@ function solveQuestion(rawQ){
         clearAttachedImage();
 
         const changes = applySmartPrompt(effectivePrompt, imgSnap);
+        const replyText = changes.length
+            ? 'تم تحديث الموقع:\n• ' + changes.join('\n• ')
+            : 'تم استلام سؤالك؛ اكتب أمراً مثل «أضف قسم...» أو «غير العنوان إلى...» لتعديل الموقع.';
+
         state.messages.push({
             role: 'ai',
-            text: 'تم تحديث الموقع:\n• ' + changes.join('\n• '),
-            hasSite: true,
+            text: replyText,
+            hasSite: state.site.created,
             image: null
         });
 
