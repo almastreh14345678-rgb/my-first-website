@@ -3,23 +3,24 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <meta name="theme-color" content="#0b0d14">
-    <title>AI Website Builder | صانع المواقع الذكي</title>
-    <meta name="description" content="أنشئ موقعك بالذكاء الاصطناعي وادخله لمعاينته وفحصه قبل النشر.">
+    <meta name="theme-color" content="#070910">
+    <title>AI Legendary Site Studio | صانع المواقع الأسطوري بالصور</title>
+    <meta name="description" content="أنشئ موقعاً أسطورياً بالذكاء الاصطناعي من وصفك أو من صورة مرجعية وادخله لفحصه قبل النشر.">
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg-main: #0b0d14;
-            --bg-elevated: #131722;
-            --bg-surface: #1a1f2e;
-            --bg-input: #141824;
-            --border-subtle: rgba(255, 255, 255, 0.08);
-            --border-glow: rgba(138, 180, 248, 0.3);
-            --text-primary: #e8eaed;
-            --text-secondary: #9aa0a6;
-            --gem-blue: #8ab4f8;
-            --gem-violet: #c58af9;
-            --gem-green: #81c995;
+            --bg-main: #070910;
+            --bg-elevated: #0f1320;
+            --bg-surface: #161c2e;
+            --bg-input: #111625;
+            --border-subtle: rgba(255, 255, 255, 0.09);
+            --border-glow: rgba(138, 180, 248, 0.35);
+            --text-primary: #f1f5f9;
+            --text-secondary: #94a3b8;
+            --gem-blue: #60a5fa;
+            --gem-violet: #c084fc;
+            --gem-cyan: #22d3ee;
+            --gem-green: #34d399;
         }
 
         * {
@@ -33,8 +34,9 @@
         body {
             min-height: 100dvh;
             background:
-                radial-gradient(ellipse 80% 45% at 50% -5%, rgba(197, 138, 249, 0.14), transparent 65%),
-                radial-gradient(ellipse 65% 35% at 85% 15%, rgba(138, 180, 248, 0.11), transparent 60%),
+                radial-gradient(ellipse 85% 45% at 50% -10%, rgba(192, 132, 252, 0.2), transparent 65%),
+                radial-gradient(ellipse 70% 40% at 90% 15%, rgba(34, 211, 238, 0.14), transparent 60%),
+                radial-gradient(ellipse 60% 35% at 10% 85%, rgba(96, 165, 250, 0.12), transparent 60%),
                 var(--bg-main);
             color: var(--text-primary);
             display: flex;
@@ -42,7 +44,7 @@
         }
 
         .studio-shell {
-            max-width: 880px;
+            max-width: 900px;
             width: 100%;
             margin: 0 auto;
             height: 100dvh;
@@ -58,72 +60,87 @@
             align-items: center;
             justify-content: space-between;
             gap: 8px;
-            padding: 9px 13px;
-            border-radius: 16px;
-            background: rgba(19, 23, 34, 0.9);
+            padding: 10px 14px;
+            border-radius: 18px;
+            background: rgba(15, 19, 32, 0.85);
+            backdrop-filter: blur(14px);
             border: 1px solid var(--border-subtle);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
             flex-shrink: 0;
         }
 
         .brand-group {
             display: flex;
             align-items: center;
-            gap: 9px;
+            gap: 10px;
         }
 
         .gem-spark {
-            width: 34px;
-            height: 34px;
-            border-radius: 11px;
-            background: linear-gradient(135deg, #4285f4, #9b72cb, #d96570);
+            width: 36px;
+            height: 36px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #3b82f6, #a855f7, #ec4899);
             display: grid;
             place-items: center;
-            font-size: 1.05rem;
+            font-size: 1.1rem;
             font-weight: 900;
             color: #fff;
+            box-shadow: 0 0 20px rgba(168, 85, 247, 0.45);
         }
 
         .brand-name {
-            font-size: 0.98rem;
+            font-size: 1.02rem;
             font-weight: 900;
-            background: linear-gradient(90deg, #8ab4f8, #c58af9, #f28b82);
+            background: linear-gradient(90deg, #93c5fd, #d8b4fe, #67e8f9);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
 
         .brand-tag {
-            font-size: 0.69rem;
+            font-size: 0.7rem;
             color: var(--text-secondary);
             font-weight: 700;
         }
 
         .nav-actions {
             display: flex;
-            gap: 6px;
+            gap: 7px;
             flex-wrap: wrap;
         }
 
         .ghost-btn {
             border: 1px solid var(--border-subtle);
-            background: rgba(255, 255, 255, 0.04);
+            background: rgba(255, 255, 255, 0.05);
             color: var(--text-primary);
-            border-radius: 11px;
-            padding: 6px 10px;
-            font-size: 0.74rem;
+            border-radius: 12px;
+            padding: 6px 11px;
+            font-size: 0.75rem;
             font-weight: 800;
             cursor: pointer;
+            transition: transform 0.15s, border-color 0.15s;
+        }
+
+        .ghost-btn:hover {
+            border-color: var(--border-glow);
+            transform: translateY(-1px);
         }
 
         .enter-site-btn {
             border: none;
-            background: linear-gradient(135deg, #81c995, #4fd1c5);
-            color: #07130d;
-            border-radius: 11px;
-            padding: 6px 13px;
-            font-size: 0.76rem;
+            background: linear-gradient(135deg, #34d399, #22d3ee, #60a5fa);
+            color: #041019;
+            border-radius: 12px;
+            padding: 7px 14px;
+            font-size: 0.78rem;
             font-weight: 900;
             cursor: pointer;
-            box-shadow: 0 4px 14px rgba(129, 201, 149, 0.25);
+            box-shadow: 0 4px 18px rgba(34, 211, 238, 0.35);
+            transition: transform 0.15s, box-shadow 0.15s;
+        }
+
+        .enter-site-btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 6px 24px rgba(34, 211, 238, 0.5);
         }
 
         .site-status-bar {
@@ -132,11 +149,11 @@
             justify-content: space-between;
             gap: 8px;
             flex-wrap: wrap;
-            padding: 8px 12px;
-            border-radius: 13px;
-            background: rgba(138, 180, 248, 0.08);
-            border: 1px solid rgba(138, 180, 248, 0.22);
-            font-size: 0.75rem;
+            padding: 8px 13px;
+            border-radius: 14px;
+            background: linear-gradient(90deg, rgba(96, 165, 250, 0.12), rgba(192, 132, 252, 0.12));
+            border: 1px solid rgba(138, 180, 248, 0.28);
+            font-size: 0.76rem;
             flex-shrink: 0;
         }
 
@@ -147,10 +164,17 @@
         .status-info {
             color: var(--text-primary);
             font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 8px;
         }
 
-        .status-info strong {
-            color: var(--gem-blue);
+        .color-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            display: inline-block;
+            border: 1px solid #fff;
         }
 
         .chat-feed {
@@ -158,7 +182,7 @@
             min-height: 0;
             display: flex;
             flex-direction: column;
-            gap: 11px;
+            gap: 12px;
             overflow-y: auto;
             padding: 4px 2px 8px;
         }
@@ -167,33 +191,34 @@
             display: flex;
             flex-direction: column;
             gap: 8px;
-            animation: gemFade 0.2s ease;
+            animation: gemFade 0.22s ease;
         }
 
         @keyframes gemFade {
-            from { opacity: 0; transform: translateY(6px); }
+            from { opacity: 0; transform: translateY(7px); }
             to { opacity: 1; transform: translateY(0); }
         }
 
         .turn.user {
             align-self: flex-start;
             max-width: 90%;
-            background: var(--bg-surface);
-            border: 1px solid rgba(197, 138, 249, 0.25);
+            background: linear-gradient(145deg, rgba(26, 33, 54, 0.95), rgba(19, 25, 42, 0.95));
+            border: 1px solid rgba(192, 132, 252, 0.3);
             border-radius: 18px 18px 6px 18px;
-            padding: 10px 13px;
+            padding: 11px 14px;
         }
 
         .turn.ai {
             align-self: stretch;
-            background: rgba(19, 23, 34, 0.94);
+            background: rgba(15, 19, 32, 0.92);
             border: 1px solid var(--border-subtle);
             border-radius: 18px;
-            padding: 12px 14px;
+            padding: 13px 15px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
         }
 
         .turn-role {
-            font-size: 0.74rem;
+            font-size: 0.75rem;
             font-weight: 900;
         }
 
@@ -202,13 +227,21 @@
         }
 
         .turn.ai .turn-role {
-            background: linear-gradient(90deg, #8ab4f8, #c58af9);
+            background: linear-gradient(90deg, #60a5fa, #c084fc, #22d3ee);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
 
+        .turn-img {
+            max-width: 240px;
+            max-height: 170px;
+            border-radius: 13px;
+            border: 1px solid var(--border-glow);
+            object-fit: cover;
+        }
+
         .turn-text {
-            font-size: 0.85rem;
+            font-size: 0.86rem;
             line-height: 1.65;
             color: var(--text-primary);
             white-space: pre-wrap;
@@ -225,21 +258,22 @@
         .btn-launch {
             border: none;
             border-radius: 12px;
-            padding: 9px 16px;
-            background: linear-gradient(135deg, #81c995, #38bdf8);
-            color: #06131a;
-            font-size: 0.82rem;
+            padding: 9px 17px;
+            background: linear-gradient(135deg, #34d399, #22d3ee, #60a5fa);
+            color: #041019;
+            font-size: 0.83rem;
             font-weight: 900;
             cursor: pointer;
             display: inline-flex;
             align-items: center;
             gap: 6px;
+            box-shadow: 0 4px 16px rgba(34, 211, 238, 0.28);
         }
 
         .btn-secondary {
-            border: 1px solid rgba(138, 180, 248, 0.28);
-            background: rgba(138, 180, 248, 0.1);
-            color: var(--gem-blue);
+            border: 1px solid rgba(96, 165, 250, 0.3);
+            background: rgba(96, 165, 250, 0.1);
+            color: #93c5fd;
             border-radius: 12px;
             padding: 8px 13px;
             font-size: 0.76rem;
@@ -251,8 +285,8 @@
             display: none;
             margin-top: 6px;
             border-radius: 13px;
-            background: #090b12;
-            border: 1px solid rgba(138, 180, 248, 0.22);
+            background: #06080f;
+            border: 1px solid rgba(96, 165, 250, 0.25);
             overflow: hidden;
         }
 
@@ -268,7 +302,7 @@
             font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
             font-size: 0.73rem;
             line-height: 1.45;
-            color: #e8eaed;
+            color: #e2e8f0;
             max-height: 220px;
         }
 
@@ -286,7 +320,7 @@
             background: rgba(255, 255, 255, 0.04);
             color: var(--text-secondary);
             border-radius: 999px;
-            padding: 5px 11px;
+            padding: 5px 12px;
             font-size: 0.73rem;
             font-weight: 700;
             cursor: pointer;
@@ -300,47 +334,114 @@
         .prompt-dock {
             background: var(--bg-input);
             border: 1px solid var(--border-glow);
-            border-radius: 20px;
+            border-radius: 22px;
             padding: 8px 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+            box-shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
+            flex-shrink: 0;
+        }
+
+        .img-strip {
+            display: none;
+            align-items: center;
+            gap: 9px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(192, 132, 252, 0.28);
+            border-radius: 13px;
+            padding: 6px 9px;
+        }
+
+        .img-strip.show {
+            display: flex;
+        }
+
+        .img-thumb {
+            width: 42px;
+            height: 42px;
+            border-radius: 9px;
+            object-fit: cover;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .img-caption {
+            flex: 1;
+            font-size: 0.76rem;
+            color: #e2e8f0;
+            font-weight: 700;
+        }
+
+        .remove-img-btn {
+            border: none;
+            background: rgba(248, 113, 113, 0.18);
+            color: #fca5a5;
+            border-radius: 8px;
+            padding: 4px 9px;
+            font-size: 0.72rem;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        .dock-row {
             display: flex;
             align-items: flex-end;
             gap: 8px;
+        }
+
+        .img-pick-btn {
+            width: 42px;
+            height: 42px;
             flex-shrink: 0;
+            border-radius: 999px;
+            border: 1px solid rgba(138, 180, 248, 0.3);
+            background: rgba(96, 165, 250, 0.12);
+            color: #93c5fd;
+            font-size: 1.08rem;
+            cursor: pointer;
+            display: grid;
+            place-items: center;
+            transition: transform 0.15s;
+        }
+
+        .img-pick-btn:hover {
+            transform: scale(1.05);
         }
 
         .gem-textarea {
             flex: 1;
-            min-height: 40px;
+            min-height: 42px;
             max-height: 92px;
             overflow-y: auto;
             background: transparent;
             border: none;
             color: var(--text-primary);
-            font-size: 0.85rem;
+            font-size: 0.86rem;
             line-height: 1.42;
             resize: none;
             outline: none;
-            padding: 8px 4px;
+            padding: 9px 4px;
         }
 
         .gem-send-btn {
-            height: 40px;
-            padding: 0 16px;
+            height: 42px;
+            padding: 0 18px;
             flex-shrink: 0;
             border: none;
             border-radius: 999px;
-            font-size: 0.84rem;
+            font-size: 0.85rem;
             font-weight: 900;
-            color: #0b0d14;
+            color: #060913;
             cursor: pointer;
-            background: linear-gradient(135deg, #8ab4f8, #c58af9);
+            background: linear-gradient(135deg, #60a5fa, #c084fc, #22d3ee);
+            box-shadow: 0 4px 16px rgba(192, 132, 252, 0.3);
         }
 
-        /* نافذة المعاينة الكاملة قبل النشر */
+        /* شاشة المعاينة الحية قبل النشر */
         .preview-overlay {
             position: fixed;
             inset: 0;
-            background: #06080d;
+            background: #05070c;
             z-index: 200;
             display: none;
             flex-direction: column;
@@ -357,7 +458,7 @@
             gap: 8px;
             flex-wrap: wrap;
             padding: 9px 14px;
-            background: #111623;
+            background: #0d121f;
             border-bottom: 1px solid rgba(255, 255, 255, 0.1);
         }
 
@@ -389,9 +490,9 @@
         }
 
         .device-btn.active {
-            border-color: var(--gem-blue);
-            color: var(--gem-blue);
-            background: rgba(138, 180, 248, 0.14);
+            border-color: var(--gem-cyan);
+            color: var(--gem-cyan);
+            background: rgba(34, 211, 238, 0.14);
         }
 
         .close-preview-btn {
@@ -410,8 +511,7 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            background: #090c13;
-            padding: 0;
+            background: #070a11;
             overflow: hidden;
         }
 
@@ -423,17 +523,17 @@
             width: 100%;
             height: 100%;
             border: none;
-            background: #0b0d14;
-            transition: width 0.25s ease, height 0.25s ease, border-radius 0.25s ease;
+            background: #070910;
+            transition: width 0.25s ease, border-radius 0.25s ease;
         }
 
         .preview-stage.mobile-mode .preview-frame {
-            width: 390px;
+            width: 395px;
             max-width: 100%;
             height: 100%;
-            border-radius: 24px;
-            border: 2px solid rgba(138, 180, 248, 0.35);
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+            border-radius: 26px;
+            border: 2px solid rgba(34, 211, 238, 0.4);
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
         }
 
         .toast {
@@ -467,8 +567,8 @@
         <div class="brand-group">
             <div class="gem-spark">✦</div>
             <div>
-                <div class="brand-name">AI صانع المواقع</div>
-                <div class="brand-tag">ابنِ موقعك وعدّله وادخله لفحصه قبل النشر</div>
+                <div class="brand-name">AI صانع المواقع الأسطوري</div>
+                <div class="brand-tag">ارفع صورة أو اكتب فكرتك وادخل الموقع لفحصه قبل النشر</div>
             </div>
         </div>
         <div class="nav-actions">
@@ -485,23 +585,32 @@
     <main class="chat-feed" id="chat-feed"></main>
 
     <div class="quick-ideas">
-        <button class="idea-chip" type="button" onclick="fillPrompt('سوي موقع لسكربتاتي في روبلوكس مع زر نسخ السكربت')">🎮 موقع سكربتات</button>
-        <button class="idea-chip" type="button" onclick="fillPrompt('سوي موقع شخصي احترافي يعرض حساباتي ومشاريعي')">👤 موقع شخصي</button>
-        <button class="idea-chip" type="button" onclick="fillPrompt('أضف قسم المميزات والأسئلة الشائعة في الموقع')">➕ إضافة قسم</button>
-        <button class="idea-chip" type="button" onclick="fillPrompt('غيّر ألوان الموقع إلى الأزرق السماوي والبنفسجي')">🎨 تغيير الألوان</button>
-        <button class="idea-chip" type="button" onclick="fillPrompt('أضف زر تواصل تيك توك وواتساب في الموقع')">📱 أزرار تواصل</button>
+        <button class="idea-chip" type="button" onclick="fillPrompt('سوي موقع أسطوري لسكربتاتي في روبلوكس مع زر نسخ السكربت')">🔥 موقع سكربتات أسطوري</button>
+        <button class="idea-chip" type="button" onclick="fillPrompt('سوي الموقع زي الصورة المرفقة وبألوانها')">🖼️ تقليد تصميم الصورة</button>
+        <button class="idea-chip" type="button" onclick="fillPrompt('خلي شكل الموقع أسطوري مع إضاءات نيون وتأثيرات حركة')">✨ شكل أسطوري نيون</button>
+        <button class="idea-chip" type="button" onclick="fillPrompt('أضف أزرار تيك توك وديسكورد وقسم مميزات احترافي')">📱 أزرار وأقسام</button>
     </div>
 
     <div class="prompt-dock">
-        <textarea
-            class="gem-textarea"
-            id="prompt-box"
-            rows="1"
-            placeholder="اكتب فكرة الموقع أو أي تعديل تريده (مثلاً: سوي موقع لسكربتاتي وأضف زر نسخ)..."
-            oninput="resizeBox(this)"
-            onkeydown="onPromptKey(event)"
-        ></textarea>
-        <button class="gem-send-btn" type="button" onclick="handleUserRequest()">إنشاء ✦</button>
+        <div class="img-strip" id="img-strip">
+            <img class="img-thumb" id="img-thumb" src="" alt="صورة مرجعية">
+            <div class="img-caption" id="img-caption">تم إرفاق صورة مرجعية لاستخراج الألوان والتصميم</div>
+            <button class="remove-img-btn" type="button" onclick="clearAttachedImage()">إزالة</button>
+        </div>
+
+        <div class="dock-row">
+            <input type="file" id="img-file-input" accept="image/*" hidden onchange="onImageSelected(event)">
+            <button class="img-pick-btn" type="button" title="رفع صورة مرجعية للتصميم" onclick="document.getElementById('img-file-input').click()">🖼️</button>
+            <textarea
+                class="gem-textarea"
+                id="prompt-box"
+                rows="1"
+                placeholder="ارفع صورة وقل: سوي الموقع زي كذا، أو اكتب أي تعديل تريده..."
+                oninput="resizeBox(this)"
+                onkeydown="onPromptKey(event)"
+            ></textarea>
+            <button class="gem-send-btn" type="button" onclick="handleUserRequest()">بناء ✦</button>
+        </div>
     </div>
 </div>
 
@@ -509,7 +618,7 @@
 <div class="preview-overlay" id="preview-overlay">
     <div class="preview-bar">
         <div class="preview-title">
-            <span>🟢 معاينة الموقع الحية (قبل النشر)</span>
+            <span>🟢 معاينة الموقع الأسطوري الحية (قبل النشر)</span>
         </div>
         <div class="preview-controls">
             <button class="device-btn active" id="btn-desktop" type="button" onclick="setPreviewDevice('desktop')">💻 شاشة كاملة</button>
@@ -526,24 +635,31 @@
 <div class="toast" id="toast"></div>
 
 <script>
-    const STORAGE_KEY = 'ai_site_builder_v1';
+    const STORAGE_KEY = 'ai_legendary_site_builder_v2';
 
     const DEFAULT_SITE = {
         created: false,
-        title: 'موقعي الجديد',
-        subtitle: 'منصة حديثة مصممة خصيصاً لعرض خدماتك ومشاريعك بأسلوب احترافي وسريع.',
-        badge: 'الإصدار الرسمي 2026',
-        accent: '#8ab4f8',
-        accent2: '#c58af9',
-        bg: '#0b0d14',
-        cardBg: '#141926',
-        primaryBtnText: 'ابدأ الآن',
-        primaryBtnAction: 'alert("أهلاً بك في الموقع!")',
+        title: 'SENA HUB | المنصة الأسطورية',
+        subtitle: 'تصميم زجاجي متوهج بأحدث المؤثرات البصرية والأداء الفائق على جميع الأجهزة.',
+        badge: '✨ إصدار النخبة 2026',
+        accent: '#38bdf8',
+        accent2: '#c084fc',
+        accent3: '#34d399',
+        bg: '#060811',
+        cardBg: 'rgba(17, 24, 39, 0.72)',
+        heroImage: '',
+        legendaryMode: true,
+        primaryBtnText: 'استكشف الآن ⚡',
         scriptBox: '',
+        stats: [
+            { num: '+15K', label: 'مستخدم نشط' },
+            { num: '99.9%', label: 'استقرار وسرعة' },
+            { num: '24/7', label: 'تحديث مستمر' }
+        ],
         features: [
-            { icon: '⚡', title: 'سرعة وأداء عالي', desc: 'تصميم خفيف ومتجاوب يعمل بسلاسة على الجوال والكمبيوتر.' },
-            { icon: '🛡️', title: 'حماية واستقرار', desc: 'هيكل برمجي نظيف وجاهز للنشر المباشر بدون تعقيد.' },
-            { icon: '✨', title: 'واجهة عصرية', desc: 'تناسق ألوان مريح للعين مع أزرار تفاعلية واضحة.' }
+            { icon: '⚡', title: 'أداء فائق السرعة', desc: 'واجهة خفيفة بتأثيرات حركة ناعمة وإضاءة نيون متناسقة.' },
+            { icon: '🛡️', title: 'حماية واستقرار كامل', desc: 'بنية برمجية حديثة متوافقة مع الجوال والكمبيوتر.' },
+            { icon: '💎', title: 'تصميم زجاجي متوهج', desc: 'بطاقات ثلاثية الأبعاد مع تدرجات لونية احترافية.' }
         ],
         socials: [],
         faq: [],
@@ -552,6 +668,7 @@
     };
 
     let state = loadState();
+    let pendingImage = null; // { dataUrl, palette: [c1, c2] }
 
     function loadState() {
         try {
@@ -574,8 +691,9 @@
         return [
             {
                 role: 'ai',
-                text: 'أهلاً بك في صانع المواقع بالذكاء الاصطناعي ✦\nاكتب لي نوع الموقع الذي تريده أو أي ميزة تريد إضافتها، وسأبنيه لك فوراً ويظهر لك زر «دخول الموقع» لتفحصه وتجربه قبل النشر.',
-                hasSite: false
+                text: 'أهلاً بك في صانع المواقع الأسطوري ✦\nيمكنك رفع أو لصق أي صورة تصميم (🖼️ أو Ctrl+V) والقول لي «سوي الموقع زي كذا» وسأستخرج ألوانها وأبني لك موقعاً بتصميم زجاجي متوهج مع زر «🚀 دخول الموقع» لفحصه قبل النشر.',
+                hasSite: false,
+                image: null
             }
         ];
     }
@@ -584,9 +702,16 @@
         try {
             localStorage.setItem(STORAGE_KEY, JSON.stringify({
                 site: state.site,
-                messages: state.messages.slice(-25)
+                messages: state.messages.slice(-20)
             }));
-        } catch {}
+        } catch {
+            // في حال امتلأت المساحة بسبب حجم الصور، نحذف الصور القديمة من الرسائل ونبقي صورة الموقع
+            const trimmedMsgs = state.messages.slice(-10).map(m => ({ ...m, image: null }));
+            localStorage.setItem(STORAGE_KEY, JSON.stringify({
+                site: state.site,
+                messages: trimmedMsgs
+            }));
+        }
         updateTopBars();
     }
 
@@ -599,7 +724,7 @@
     }
 
     function resizeBox(el) {
-        el.style.height = '40px';
+        el.style.height = '42px';
         el.style.height = Math.min(el.scrollHeight, 92) + 'px';
     }
 
@@ -617,6 +742,94 @@
         }
     }
 
+    // دعم لصق الصور مباشرة عبر Ctrl+V
+    document.addEventListener('paste', (e) => {
+        const items = e.clipboardData && e.clipboardData.items;
+        if (!items) return;
+        for (const it of items) {
+            if (it.type.startsWith('image/')) {
+                const file = it.getAsFile();
+                if (file) processReferenceImage(file);
+                break;
+            }
+        }
+    });
+
+    function onImageSelected(e) {
+        const file = e.target.files && e.target.files[0];
+        if (file) processReferenceImage(file);
+        e.target.value = '';
+    }
+
+    function processReferenceImage(file) {
+        const reader = new FileReader();
+        reader.onload = () => {
+            const img = new Image();
+            img.onload = () => {
+                // ضغط الصورة واستخراج الألوان البارزة منها
+                const maxSide = 720;
+                let w = img.width, h = img.height;
+                if (w > maxSide || h > maxSide) {
+                    const k = Math.min(maxSide / w, maxSide / h);
+                    w = Math.round(w * k);
+                    h = Math.round(h * k);
+                }
+                const canvas = document.createElement('canvas');
+                canvas.width = w;
+                canvas.height = h;
+                const ctx = canvas.getContext('2d');
+                ctx.drawImage(img, 0, 0, w, h);
+
+                const palette = extractVibrantColors(ctx, w, h);
+                const dataUrl = canvas.toDataURL('image/jpeg', 0.84);
+
+                pendingImage = { dataUrl, palette };
+                document.getElementById('img-thumb').src = dataUrl;
+                document.getElementById('img-caption').textContent = `صورة جاهزة (${img.width}×${img.height}) • ألوان مستخرجة تلقائياً`;
+                document.getElementById('img-strip').classList.add('show');
+                showToast('✓ تم إرفاق الصورة واستخراج ألوانها');
+            };
+            img.src = reader.result;
+        };
+        reader.readAsDataURL(file);
+    }
+
+    function extractVibrantColors(ctx, w, h) {
+        try {
+            const data = ctx.getImageData(0, 0, w, h).data;
+            const buckets = {};
+            const step = Math.max(4, Math.floor((w * h) / 2500)) * 4;
+            for (let i = 0; i < data.length; i += step) {
+                const r = data[i], g = data[i + 1], b = data[i + 2], a = data[i + 3];
+                if (a < 150) continue;
+                const max = Math.max(r, g, b), min = Math.min(r, g, b);
+                const sat = max === 0 ? 0 : (max - min) / max;
+                if (max < 45 || (max > 235 && sat < 0.15)) continue;
+                const qr = Math.round(r / 32) * 32;
+                const qg = Math.round(g / 32) * 32;
+                const qb = Math.round(b / 32) * 32;
+                const key = `${qr},${qg},${qb}`;
+                buckets[key] = (buckets[key] || 0) + (1 + sat * 3);
+            }
+            const sorted = Object.entries(buckets).sort((a, b) => b[1] - a[1]);
+            const toHex = (rgbStr) => {
+                const [r, g, b] = rgbStr.split(',').map(n => Math.min(255, Math.max(60, parseInt(n, 10))));
+                return '#' + [r, g, b].map(x => x.toString(16).padStart(2, '0')).join('');
+            };
+            const c1 = sorted[0] ? toHex(sorted[0][0]) : '#38bdf8';
+            const c2 = sorted[1] ? toHex(sorted[1][0]) : '#c084fc';
+            return [c1, c2];
+        } catch {
+            return ['#38bdf8', '#c084fc'];
+        }
+    }
+
+    function clearAttachedImage() {
+        pendingImage = null;
+        document.getElementById('img-strip').classList.remove('show');
+        document.getElementById('img-thumb').src = '';
+    }
+
     function updateTopBars() {
         const topBtn = document.getElementById('top-enter-btn');
         const bar = document.getElementById('site-status-bar');
@@ -625,7 +838,7 @@
         if (state.site.created) {
             topBtn.style.display = 'inline-block';
             bar.classList.add('show');
-            txt.innerHTML = `الموقع الجاهز للفحص: <strong>${escapeHtml(state.site.title)}</strong> (${state.site.features.length} أقسام)`;
+            txt.innerHTML = `<span class="color-dot" style="background:${state.site.accent}"></span> الموقع الجاهز للفحص: <strong>${escapeHtml(state.site.title)}</strong>`;
         } else {
             topBtn.style.display = 'none';
             bar.classList.remove('show');
@@ -640,7 +853,7 @@
             .replace(/"/g, '&quot;');
     }
 
-    function applyPromptToSite(prompt) {
+    function applyPromptToSite(prompt, imgObj) {
         const p = prompt.trim();
         const low = p.toLowerCase();
         const s = state.site;
@@ -650,50 +863,57 @@
         if (isNewStart) {
             Object.assign(s, JSON.parse(JSON.stringify(DEFAULT_SITE)));
             s.created = true;
-            changes.push('إنشاء هيكل الموقع الأساسي');
+            changes.push('بناء هيكل الموقع الأسطوري المتوهج');
         } else {
             s.created = true;
         }
 
-        // استخراج اسم/عنوان مخصص إذا ذكره المستخدم
+        // تطبيق الصورة المرفقة وألوانها تلقائياً
+        if (imgObj) {
+            s.heroImage = imgObj.dataUrl;
+            s.accent = imgObj.palette[0];
+            s.accent2 = imgObj.palette[1];
+            changes.push(`استخراج ألوان الصورة المرفقة (${s.accent} و ${s.accent2}) وتطبيقها على تصميم الموقع`);
+            changes.push('عرض الصورة داخل بطاقة العرض الرئيسية في الموقع');
+        }
+
         const nameMatch = p.match(/(?:اسمه|بعنوان|عنوانه|اسم الموقع)\s+["«]?([^"»\n،.]{2,35})["»]?/);
         if (nameMatch) {
             s.title = nameMatch[1].trim();
             changes.push(`تعيين عنوان الموقع إلى «${s.title}»`);
         } else if (isNewStart) {
             if (/سكربت|روبلوكس|delta|دلتا|mm2|هاك/.test(low)) {
-                s.title = 'مركز سكربتات ماهر';
-                s.subtitle = 'أقوى السكربتات المحدثة لروبلوكس ودلتا مع نسخ فوري بضغطة زر.';
-                s.badge = 'سكربتات محدثة 2026';
-                s.primaryBtnText = 'نسخ السكربت الرئيسي';
+                s.title = 'SENA DELTA | مركز السكربتات';
+                s.subtitle = 'أقوى سكربتات روبلوكس ودلتا بتصميم زجاجي متوهج ونسخ فوري بضغطة واحدة.';
+                s.badge = '🔥 محدث 2026 • Delta Ready';
+                s.primaryBtnText = 'نسخ السكربت الآن 📋';
                 s.scriptBox = 'loadstring(game:HttpGet("https://raw.githubusercontent.com/almastreh14345678-rgb/Vsv/refs/heads/main/Dhh"))()';
                 s.features = [
-                    { icon: '⚡', title: 'تشغيل فوري على دلتا', desc: 'متوافق بالكامل مع منفذ Delta بدون تقطيع.' },
-                    { icon: '📋', title: 'نسخ بضغطة واحدة', desc: 'انسخ كود Loadstring مباشرة من الموقع.' },
-                    { icon: '🔄', title: 'تحديثات مستمرة', desc: 'تحديث تلقائي للسكربتات والمميزات الجديدة.' }
+                    { icon: '⚡', title: 'تشغيل فوري على دلتا', desc: 'متوافق بالكامل مع منفذ Delta بدون لاق أو أخطاء.' },
+                    { icon: '📋', title: 'نسخ بضغطة واحدة', desc: 'انسخ كود Loadstring مباشرة من الواجهة المتوهجة.' },
+                    { icon: '🛡️', title: 'حماية وتحديث مستمر', desc: 'تحديث تلقائي مستمر للسكربتات والمميزات الجديدة.' }
                 ];
-                changes.push('تجهيز قالب موقع سكربتات روبلوكس مع صندوق نسخ السكربت');
+                changes.push('تجهيز تصميم موقع سكربتات روبلوكس مع صندوق نسخ السكربت');
             } else if (/متجر|بيع|منتج|shop|store/.test(low)) {
-                s.title = 'المتجر الرقمي';
-                s.subtitle = 'تصفح أحدث المنتجات والباقات الرقمية واطلبها مباشرة.';
-                s.badge = 'عروض حصرية';
-                s.primaryBtnText = 'تصفح المنتجات';
-                s.features = [
-                    { icon: '💎', title: 'باقة VIP الاحترافية', desc: 'وصول كامل لجميع المميزات الحصرية والدعم السريع.' },
-                    { icon: '🚀', title: 'تسليم فوري', desc: 'استلم طلبك مباشرة بعد إتمام العملية.' },
-                    { icon: '🔒', title: 'دفع آمن ومضمون', desc: 'حماية كاملة لبياناتك وطلباتك.' }
-                ];
-                changes.push('تجهيز قالب متجر رقمي متكامل');
+                s.title = 'المتجر الأسطوري VIP';
+                s.subtitle = 'اكتشف أحدث المنتجات والباقات الرقمية بتجربة تسوق عصرية وسريعة.';
+                s.badge = '💎 عروض حصرية 2026';
+                s.primaryBtnText = 'استعراض الباقات';
+                changes.push('تجهيز قالب المتجر الرقمي الأسطوري');
             } else if (/شخصي|بورتفوليو|حسابات|تعريف|portfolio/.test(low)) {
-                s.title = 'ماهر | الصفحة الرسمية';
-                s.subtitle = 'مطور سكربتات ومحتوى رقمي — هنا تجد جميع حساباتي ومشاريعي.';
-                s.badge = 'الحساب الرسمي';
+                s.title = 'ماهر | الموقع الرسمي';
+                s.subtitle = 'مطور سكربتات ومصمم تجارب رقمية — تصفح أعمالي وحساباتي الرسمية.';
+                s.badge = '✦ الحساب الرسمي الموثق';
                 s.primaryBtnText = 'تواصل معي';
-                changes.push('تجهيز موقع تعريفي شخصي');
+                changes.push('تجهيز الموقع الشخصي الاحترافي');
             }
         }
 
-        // إذا أرسل كود Lua يضعه داخل صندوق السكربت في الموقع
+        if (/أسطوري|اسطوري|فخم|نيون|خرافي/.test(low)) {
+            s.legendaryMode = true;
+            changes.push('تفعيل المؤثرات البصرية المتوهجة والإطار المتحرك');
+        }
+
         if (/loadstring|game:httpget|local\s+\w+\s*=/.test(low)) {
             const codeOnly = p.match(/(loadstring[\s\S]*|local[\s\S]*)/i);
             if (codeOnly) {
@@ -705,26 +925,24 @@
             changes.push('إضافة صندوق نسخ السكربت داخل الموقع');
         }
 
-        // إضافة قسم / ميزة
         if (/أضف قسم|اضف قسم|ميزة|مميزات|بطاقة/.test(low)) {
             const customFeature = p.match(/(?:قسم|ميزة|بطاقة)\s+["«]?([^"»\n،.]{2,30})["»]?/);
-            const fTitle = customFeature ? customFeature[1].trim() : `ميزة إضافية #${s.features.length + 1}`;
+            const fTitle = customFeature ? customFeature[1].trim() : `ميزة متقدمة #${s.features.length + 1}`;
             s.features.push({
-                icon: '🌟',
+                icon: '🚀',
                 title: fTitle,
-                desc: 'تمت إضافة هذا القسم بناءً على طلبك ويمكنك معاينته مباشرة.'
+                desc: 'قسم مصمم بتأثير زجاجي متوهج متناسق مع بقية الموقع.'
             });
-            changes.push(`إضافة قسم «${fTitle}» إلى الموقع`);
+            changes.push(`إضافة قسم «${fTitle}»`);
         }
 
-        // أزرار تواصل
         if (/تيك توك|tiktok/.test(low) && !s.socials.some(x => x.name === 'TikTok')) {
             s.socials.push({ name: 'TikTok', icon: '🎵', url: 'https://www.tiktok.com/@mala19868' });
-            changes.push('إضافة زر حساب TikTok');
+            changes.push('إضافة زر TikTok المتوهج');
         }
         if (/واتساب|whatsapp/.test(low) && !s.socials.some(x => x.name === 'WhatsApp')) {
             s.socials.push({ name: 'WhatsApp', icon: '💬', url: 'https://wa.me/' });
-            changes.push('إضافة زر تواصل WhatsApp');
+            changes.push('إضافة زر WhatsApp');
         }
         if (/ديسكورد|discord/.test(low) && !s.socials.some(x => x.name === 'Discord')) {
             s.socials.push({ name: 'Discord', icon: '🎮', url: 'https://discord.com' });
@@ -732,35 +950,34 @@
         }
         if (/تواصل|نموذج|رسالة|contact/.test(low) && !s.contactForm) {
             s.contactForm = true;
-            changes.push('إضافة نموذج تواصل مباشر داخل الموقع');
+            changes.push('إضافة نموذج تواصل مباشر');
         }
-
-        // الأسئلة الشائعة
         if (/أسئلة|اسئلة|faq/.test(low) && !s.faq.length) {
             s.faq = [
-                { q: 'كيف أبدأ الاستخدام؟', a: 'اضغط على الزر الرئيسي في أعلى الصفحة أو انسخ الكود مباشرة.' },
-                { q: 'هل الموقع يعمل على الجوال؟', a: 'نعم، الموقع متجاوب بالكامل مع شاشات الجوال والكمبيوتر.' }
+                { q: 'كيف أستخدم الموقع أو السكربت؟', a: 'اضغط على الزر الرئيسي المتوهج في الأعلى أو انسخ الكود مباشرة.' },
+                { q: 'هل التصميم متجاوب مع الجوال؟', a: 'نعم، يعمل بكامل المؤثرات على الجوال والكمبيوتر.' }
             ];
             changes.push('إضافة قسم الأسئلة الشائعة');
         }
 
-        // تغيير الألوان
-        if (/أحمر|احمر|red/.test(low)) {
-            s.accent = '#f87171';
-            s.accent2 = '#fb923c';
-            changes.push('تغيير ألوان الموقع إلى الأحمر والبرتقالي');
-        } else if (/أخضر|اخضر|green/.test(low)) {
-            s.accent = '#4ade80';
-            s.accent2 = '#2dd4bf';
-            changes.push('تغيير ألوان الموقع إلى الأخضر الفيروزي');
-        } else if (/ذهبي|أصفر|اصفر|gold/.test(low)) {
-            s.accent = '#facc15';
-            s.accent2 = '#fb923c';
-            changes.push('تغيير ألوان الموقع إلى الذهبي');
-        } else if (/أزرق|ازرق|بنفسجي|blue|purple/.test(low)) {
-            s.accent = '#8ab4f8';
-            s.accent2 = '#c58af9';
-            changes.push('تحديث ألوان الموقع إلى الأزرق السماوي والبنفسجي');
+        if (!imgObj) {
+            if (/أحمر|احمر|red/.test(low)) {
+                s.accent = '#f43f5e';
+                s.accent2 = '#fb923c';
+                changes.push('تغيير الإضاءة إلى الأحمر الناري والبرتقالي');
+            } else if (/أخضر|اخضر|green/.test(low)) {
+                s.accent = '#10b981';
+                s.accent2 = '#22d3ee';
+                changes.push('تغيير الإضاءة إلى الأخضر الزمردي والفيروزي');
+            } else if (/ذهبي|أصفر|اصفر|gold/.test(low)) {
+                s.accent = '#f59e0b';
+                s.accent2 = '#fde047';
+                changes.push('تغيير الإضاءة إلى الذهبي الملكي');
+            } else if (/أزرق|ازرق|بنفسجي|blue|purple/.test(low)) {
+                s.accent = '#38bdf8';
+                s.accent2 = '#c084fc';
+                changes.push('تحديث الإضاءة إلى الأزرق السماوي والبنفسجي');
+            }
         }
 
         if (!changes.length) {
@@ -769,7 +986,7 @@
                 title: p.slice(0, 28),
                 desc: p
             });
-            changes.push(`إضافة المحتوى المطلوب إلى الموقع`);
+            changes.push('إضافة التعديل المطلوب إلى الموقع');
         }
 
         return changes;
@@ -777,8 +994,22 @@
 
     function buildSiteHTML() {
         const s = state.site;
+        const heroMediaHtml = s.heroImage ? `
+            <div class="hero-media">
+                <img src="${s.heroImage}" alt="${escapeHtml(s.title)}">
+            </div>
+        ` : '';
+
+        const statsHtml = s.stats.map(st => `
+            <div class="stat-pill">
+                <strong>${escapeHtml(st.num)}</strong>
+                <span>${escapeHtml(st.label)}</span>
+            </div>
+        `).join('');
+
         const featuresHtml = s.features.map(f => `
             <div class="card">
+                <div class="card-glow"></div>
                 <div class="icon">${escapeHtml(f.icon)}</div>
                 <h3>${escapeHtml(f.title)}</h3>
                 <p>${escapeHtml(f.desc)}</p>
@@ -788,7 +1019,7 @@
         const scriptSection = s.scriptBox ? `
             <section class="script-box">
                 <div class="script-head">
-                    <span>كود السكربت الجاهز</span>
+                    <span>⚡ كود السكربت الجاهز</span>
                     <button type="button" onclick="copyMainScript()">📋 نسخ الكود</button>
                 </div>
                 <pre id="main-script-code">${escapeHtml(s.scriptBox)}</pre>
@@ -833,38 +1064,95 @@
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:'Cairo',sans-serif}
-body{background:${s.bg};color:#f1f5f9;min-height:100vh;padding:20px 16px 40px;background-image:radial-gradient(circle at 50% 0%, ${s.accent}22, transparent 55%)}
-.wrap{max-width:920px;margin:0 auto;display:flex;flex-direction:column;gap:22px}
-header{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-radius:16px;background:${s.cardBg};border:1px solid rgba(255,255,255,.08)}
-.logo{font-weight:900;font-size:1.05rem;background:linear-gradient(90deg,${s.accent},${s.accent2});-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-.badge{font-size:.75rem;font-weight:800;padding:4px 11px;border-radius:999px;background:${s.accent}22;color:${s.accent};border:1px solid ${s.accent}44}
-.hero{text-align:center;padding:34px 18px;border-radius:22px;background:${s.cardBg};border:1px solid rgba(255,255,255,.08)}
-.hero h1{font-size:clamp(1.6rem,4vw,2.35rem);font-weight:900;margin-bottom:10px;background:linear-gradient(90deg,#fff,${s.accent});-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-.hero p{color:#94a3b8;max-width:580px;margin:0 auto 20px;line-height:1.7;font-size:.95rem}
-.cta{border:none;border-radius:13px;padding:11px 24px;font-size:.92rem;font-weight:900;cursor:pointer;background:linear-gradient(135deg,${s.accent},${s.accent2});color:#080c14}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
-.card{background:${s.cardBg};border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:18px}
-.card .icon{font-size:1.5rem;margin-bottom:8px}
-.card h3{font-size:1rem;font-weight:800;margin-bottom:6px;color:#fff}
-.card p{font-size:.85rem;color:#94a3b8;line-height:1.6}
-.script-box{background:#090d16;border:1px solid ${s.accent}44;border-radius:16px;overflow:hidden}
-.script-head{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:rgba(255,255,255,.03);border-bottom:1px solid rgba(255,255,255,.08);font-size:.82rem;font-weight:800;color:${s.accent}}
-.script-head button{border:none;border-radius:9px;padding:5px 12px;background:${s.accent};color:#080c14;font-weight:900;cursor:pointer;font-size:.76rem}
-pre{padding:12px 14px;direction:ltr;text-align:left;overflow-x:auto;font-family:monospace;font-size:.8rem;color:#e2e8f0}
-.socials{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
-.soc-btn{text-decoration:none;padding:10px 18px;border-radius:12px;background:${s.cardBg};border:1px solid ${s.accent}44;color:#fff;font-weight:800;font-size:.86rem}
-.faq-sec,.contact-sec{background:${s.cardBg};border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:18px}
-.faq-sec h2,.contact-sec h2{font-size:1.05rem;margin-bottom:12px;color:${s.accent}}
-.faq-item{border-bottom:1px solid rgba(255,255,255,.07);padding:9px 0}
-.faq-item summary{cursor:pointer;font-weight:800;font-size:.9rem}
-.faq-item p{color:#94a3b8;font-size:.84rem;margin-top:6px;line-height:1.6}
+@keyframes floatGlow{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-14px) scale(1.04)}}
+@keyframes borderSpin{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+body{
+    background:${s.bg};
+    color:#f8fafc;
+    min-height:100vh;
+    padding:22px 16px 48px;
+    overflow-x:hidden;
+    background-image:
+        radial-gradient(circle at 18% 12%, ${s.accent}33, transparent 42%),
+        radial-gradient(circle at 82% 20%, ${s.accent2}33, transparent 45%),
+        radial-gradient(circle at 50% 90%, ${s.accent}1f, transparent 50%);
+}
+.orb{position:fixed;width:300px;height:300px;border-radius:50%;filter:blur(85px);opacity:.32;pointer-events:none;z-index:0;animation:floatGlow 7s ease-in-out infinite}
+.orb.one{background:${s.accent};top:-80px;right:-60px}
+.orb.two{background:${s.accent2};bottom:-90px;left:-60px;animation-delay:3s}
+.wrap{position:relative;z-index:1;max-width:960px;margin:0 auto;display:flex;flex-direction:column;gap:24px}
+header{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:13px 18px;border-radius:18px;
+    background:${s.cardBg};backdrop-filter:blur(16px);
+    border:1px solid rgba(255,255,255,.12);
+    box-shadow:0 12px 32px rgba(0,0,0,.35);
+}
+.logo{font-weight:900;font-size:1.1rem;background:linear-gradient(90deg,#fff,${s.accent},${s.accent2});-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.badge{font-size:.76rem;font-weight:900;padding:5px 13px;border-radius:999px;background:${s.accent}24;color:${s.accent};border:1px solid ${s.accent}55;box-shadow:0 0 18px ${s.accent}33}
+.hero{
+    position:relative;text-align:center;padding:38px 20px;border-radius:26px;
+    background:linear-gradient(160deg, rgba(22,30,49,.86), rgba(11,15,28,.92));
+    backdrop-filter:blur(18px);
+    border:1px solid rgba(255,255,255,.14);
+    box-shadow:0 24px 60px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.15);
+}
+.hero h1{
+    font-size:clamp(1.75rem,4.5vw,2.65rem);font-weight:900;margin-bottom:12px;line-height:1.25;
+    background:linear-gradient(90deg,#ffffff,${s.accent},${s.accent2});
+    background-size:200% auto;animation:borderSpin 6s linear infinite;
+    -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+.hero p{color:#cbd5e1;max-width:610px;margin:0 auto 22px;line-height:1.75;font-size:.98rem}
+.hero-media{max-width:520px;margin:0 auto 22px;border-radius:18px;padding:4px;background:linear-gradient(135deg,${s.accent},${s.accent2});box-shadow:0 16px 40px ${s.accent}33}
+.hero-media img{width:100%;max-height:260px;object-fit:cover;border-radius:15px;display:block}
+.cta{
+    border:none;border-radius:15px;padding:13px 28px;font-size:.96rem;font-weight:900;cursor:pointer;
+    background:linear-gradient(135deg,${s.accent},${s.accent2});color:#040812;
+    box-shadow:0 10px 28px ${s.accent}55;transition:transform .18s,box-shadow .18s;
+}
+.cta:hover{transform:translateY(-2px) scale(1.02);box-shadow:0 14px 36px ${s.accent}77}
+.stats-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:560px;margin:24px auto 0}
+.stat-pill{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);border-radius:14px;padding:10px 8px}
+.stat-pill strong{display:block;font-size:1.1rem;font-weight:900;color:${s.accent}}
+.stat-pill span{font-size:.73rem;color:#94a3b8;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.card{
+    position:relative;overflow:hidden;
+    background:${s.cardBg};backdrop-filter:blur(14px);
+    border:1px solid rgba(255,255,255,.11);border-radius:20px;padding:22px;
+    transition:transform .2s,border-color .2s,box-shadow .2s;
+}
+.card:hover{transform:translateY(-4px);border-color:${s.accent}88;box-shadow:0 16px 36px rgba(0,0,0,.45),0 0 24px ${s.accent}22}
+.card .icon{
+    width:46px;height:46px;border-radius:14px;display:grid;place-items:center;
+    font-size:1.45rem;margin-bottom:12px;
+    background:linear-gradient(135deg,${s.accent}28,${s.accent2}28);
+    border:1px solid ${s.accent}44;
+}
+.card h3{font-size:1.05rem;font-weight:900;margin-bottom:7px;color:#fff}
+.card p{font-size:.86rem;color:#94a3b8;line-height:1.65}
+.script-box{background:#070a14;border:1px solid ${s.accent}55;border-radius:18px;overflow:hidden;box-shadow:0 14px 34px rgba(0,0,0,.4)}
+.script-head{display:flex;justify-content:space-between;align-items:center;padding:11px 16px;background:rgba(255,255,255,.04);border-bottom:1px solid rgba(255,255,255,.09);font-size:.85rem;font-weight:900;color:${s.accent}}
+.script-head button{border:none;border-radius:10px;padding:6px 14px;background:linear-gradient(135deg,${s.accent},${s.accent2});color:#040812;font-weight:900;cursor:pointer;font-size:.78rem}
+pre{padding:14px 16px;direction:ltr;text-align:left;overflow-x:auto;font-family:monospace;font-size:.82rem;color:#e2e8f0}
+.socials{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.soc-btn{text-decoration:none;padding:11px 20px;border-radius:14px;background:${s.cardBg};border:1px solid ${s.accent}55;color:#fff;font-weight:900;font-size:.88rem;box-shadow:0 8px 20px rgba(0,0,0,.3);transition:transform .15s}
+.soc-btn:hover{transform:translateY(-2px);border-color:${s.accent}}
+.faq-sec,.contact-sec{background:${s.cardBg};backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.11);border-radius:20px;padding:20px}
+.faq-sec h2,.contact-sec h2{font-size:1.08rem;margin-bottom:12px;color:${s.accent};font-weight:900}
+.faq-item{border-bottom:1px solid rgba(255,255,255,.08);padding:10px 0}
+.faq-item summary{cursor:pointer;font-weight:800;font-size:.92rem}
+.faq-item p{color:#94a3b8;font-size:.85rem;margin-top:6px;line-height:1.6}
 form{display:flex;flex-direction:column;gap:10px}
-input,textarea{background:#0b0f19;border:1px solid rgba(255,255,255,.12);border-radius:11px;padding:10px 12px;color:#fff;outline:none}
-form button{border:none;border-radius:11px;padding:10px;background:linear-gradient(135deg,${s.accent},${s.accent2});color:#080c14;font-weight:900;cursor:pointer}
-footer{text-align:center;color:#64748b;font-size:.8rem;padding-top:8px}
+input,textarea{background:#080c17;border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:11px 13px;color:#fff;outline:none}
+form button{border:none;border-radius:12px;padding:11px;background:linear-gradient(135deg,${s.accent},${s.accent2});color:#040812;font-weight:900;cursor:pointer}
+footer{text-align:center;color:#64748b;font-size:.8rem;padding-top:10px}
 </style>
 </head>
 <body>
+<div class="orb one"></div>
+<div class="orb two"></div>
 <div class="wrap">
     <header>
         <div class="logo">${escapeHtml(s.title)}</div>
@@ -873,7 +1161,9 @@ footer{text-align:center;color:#64748b;font-size:.8rem;padding-top:8px}
     <section class="hero">
         <h1>${escapeHtml(s.title)}</h1>
         <p>${escapeHtml(s.subtitle)}</p>
-        <button class="cta" type="button" onclick="${s.scriptBox ? 'copyMainScript()' : "alert('مرحباً بك في الموقع!')"}">${escapeHtml(s.primaryBtnText)}</button>
+        ${heroMediaHtml}
+        <button class="cta" type="button" onclick="${s.scriptBox ? 'copyMainScript()' : "alert('أهلاً بك في الموقع الأسطوري!')"}">${escapeHtml(s.primaryBtnText)}</button>
+        <div class="stats-row">${statsHtml}</div>
     </section>
     <section class="grid">${featuresHtml}</section>
     ${scriptSection}
@@ -887,7 +1177,7 @@ function copyMainScript(){
     var el = document.getElementById('main-script-code');
     if(!el) return;
     navigator.clipboard && navigator.clipboard.writeText(el.textContent);
-    alert('تم نسخ كود السكربت!');
+    alert('تم نسخ كود السكربت بنجاح!');
 }
 <\/script>
 </body>
@@ -897,22 +1187,34 @@ function copyMainScript(){
     function handleUserRequest() {
         const box = document.getElementById('prompt-box');
         const text = box.value.trim();
-        if (!text) {
-            showToast('اكتب وصف الموقع أو التعديل المطلوب');
+        const imgSnap = pendingImage ? { ...pendingImage } : null;
+
+        if (!text && !imgSnap) {
+            showToast('اكتب وصفاً أو ارفع صورة أولاً');
             return;
         }
 
-        state.messages.push({ role: 'user', text, hasSite: false });
-        box.value = '';
-        box.style.height = '40px';
+        const effectivePrompt = text || 'سوي الموقع زي الصورة المرفقة وخلي شكله أسطوري';
 
-        const changes = applyPromptToSite(text);
-        const reply = 'تم تحديث موقعك بنجاح:\n• ' + changes.join('\n• ') + '\n\nاضغط على زر «دخول الموقع» بالأسفل لفحصه وتجربته قبل النشر.';
+        state.messages.push({
+            role: 'user',
+            text: effectivePrompt,
+            hasSite: false,
+            image: imgSnap ? imgSnap.dataUrl : null
+        });
+
+        box.value = '';
+        box.style.height = '42px';
+        clearAttachedImage();
+
+        const changes = applyPromptToSite(effectivePrompt, imgSnap);
+        const reply = 'تم بناء وتحديث الموقع بتصميم أسطوري:\n• ' + changes.join('\n• ') + '\n\nاضغط على زر «🚀 دخول الموقع» لفحصه وتجربته قبل النشر.';
 
         state.messages.push({
             role: 'ai',
             text: reply,
-            hasSite: true
+            hasSite: true,
+            image: null
         });
 
         saveState();
@@ -974,6 +1276,7 @@ function copyMainScript(){
 
     function resetBuilder() {
         localStorage.removeItem(STORAGE_KEY);
+        clearAttachedImage();
         state = {
             site: { ...DEFAULT_SITE },
             messages: getWelcomeMessages()
@@ -987,6 +1290,7 @@ function copyMainScript(){
         const feed = document.getElementById('chat-feed');
         feed.innerHTML = state.messages.map((m, i) => {
             const isUser = m.role === 'user';
+            const imgHtml = m.image ? `<img class="turn-img" src="${m.image}" alt="صورة مرفقة">` : '';
             const actions = m.hasSite ? `
                 <div class="site-card-actions">
                     <button class="btn-launch" type="button" onclick="enterSitePreview()">🚀 دخول الموقع</button>
@@ -1001,7 +1305,8 @@ function copyMainScript(){
 
             return `
                 <div class="turn ${isUser ? 'user' : 'ai'}">
-                    <div class="turn-role">${isUser ? 'أنت' : '✦ AI صانع المواقع'}</div>
+                    <div class="turn-role">${isUser ? 'أنت' : '✦ AI صانع المواقع الأسطوري'}</div>
+                    ${imgHtml}
                     <div class="turn-text">${escapeHtml(m.text)}</div>
                     ${actions}
                 </div>
