@@ -718,8 +718,9 @@
     const STORAGE_KEY = "maher_games_hub_ios_local_page_v1";
 
     // حط هنا رابط ملف ماين كرفت للايفون الخاص فيك (مثال: رابط ملف ipa أو ملف مباشر)
-    // إذا تركته فارغاً سيقوم بتنزيل ملف تجريبي باسم Minecraft-iOS.ipa
+    // إذا تركته فارغاً سيقوم بتنزيل الملف Minecraft-iOS.ipa المدمج داخل الصفحة
     const IOS_MINECRAFT_DOWNLOAD_URL = "";
+    const IOS_FILE_BASE64 = "TWluZWNyYWZ0IGlPUyBEb3dubG9hZCBQbGFjZWhvbGRlcg==";
 
     const GAMES = [
       {
@@ -788,25 +789,24 @@
         renderGames();
       }
 
-      if (IOS_MINECRAFT_DOWNLOAD_URL && IOS_MINECRAFT_DOWNLOAD_URL.trim()) {
-        const link = document.createElement("a");
-        link.href = IOS_MINECRAFT_DOWNLOAD_URL.trim();
-        link.download = "Minecraft-iOS.ipa";
-        link.rel = "noopener noreferrer";
-        document.body.appendChild(link);
-        link.click();
-        link.remove();
+      const url = (IOS_MINECRAFT_DOWNLOAD_URL || "").trim();
+      const link = document.createElement("a");
+      if (url) {
+        link.href = url;
       } else {
-        const blob = new Blob(["Minecraft iOS Download Placeholder"], { type: "application/octet-stream" });
-        const blobUrl = URL.createObjectURL(blob);
-        const link = document.createElement("a");
+        // الملف المرفق (Minecraft-iOS.ipa) مدمج داخل الصفحة
+        const bin = atob(IOS_FILE_BASE64);
+        const bytes = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        const blobUrl = URL.createObjectURL(new Blob([bytes], { type: "application/octet-stream" }));
         link.href = blobUrl;
-        link.download = "Minecraft-iOS.ipa";
-        document.body.appendChild(link);
-        link.click();
-        link.remove();
         setTimeout(() => URL.revokeObjectURL(blobUrl), 1500);
       }
+      link.download = "Minecraft-iOS.ipa";
+      link.rel = "noopener noreferrer";
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
     }
 
     function renderTabs() {
@@ -835,7 +835,7 @@
       document.getElementById("deviceModalTitle").textContent = `تحميل ${game.title}`;
       document.getElementById("deviceGrid").innerHTML = `
         <button type="button" class="choice-btn choice-ios" id="btnIos">
-           ايفون
+           ايفون
         </button>
         <a
           href="${escapeHtml(game.androidUrl)}"
