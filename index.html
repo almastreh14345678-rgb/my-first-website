@@ -114,7 +114,7 @@
 
     .hero {
       text-align: center;
-      padding: 36px 0 22px;
+      padding: 32px 0 18px;
     }
 
     .hero h1 {
@@ -131,8 +131,89 @@
       font-size: 0.98rem;
     }
 
+    /* Clean Ad Banner */
+    .ad-banner {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin: 18px 0;
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .ad-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .ad-badge {
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 7px;
+      flex-shrink: 0;
+    }
+
+    .ad-text-wrap {
+      min-width: 0;
+    }
+
+    .ad-title {
+      font-size: 0.96rem;
+      font-weight: 800;
+    }
+
+    .ad-desc {
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .ad-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .ad-cta {
+      background: var(--primary);
+      color: #ffffff;
+      text-decoration: none;
+      padding: 8px 14px;
+      border-radius: 11px;
+      font-size: 0.86rem;
+      font-weight: 800;
+      border: none;
+      cursor: pointer;
+    }
+
+    .ad-cta:hover {
+      background: var(--primary-dark);
+    }
+
+    .ad-next {
+      background: var(--surface-soft);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 8px 11px;
+      border-radius: 11px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
     .search-box {
-      margin: 22px 0 18px;
+      margin: 18px 0;
       position: relative;
     }
 
@@ -169,7 +250,7 @@
       scrollbar-width: none;
       border-bottom: 1px solid var(--border);
       padding-bottom: 2px;
-      margin-bottom: 28px;
+      margin-bottom: 26px;
     }
 
     .tabs-wrap::-webkit-scrollbar {
@@ -223,7 +304,7 @@
     .items-list {
       display: grid;
       gap: 14px;
-      padding-bottom: 54px;
+      padding-bottom: 28px;
     }
 
     .item-card {
@@ -246,7 +327,6 @@
       min-width: 0;
     }
 
-    /* Minecraft grass + dirt pixelated badge */
     .mc-thumb {
       width: 72px;
       height: 72px;
@@ -378,6 +458,10 @@
       padding: 40px 20px;
       text-align: center;
       color: var(--muted);
+    }
+
+    footer {
+      padding: 10px 0 46px;
     }
 
     .drawer-backdrop {
@@ -550,6 +634,9 @@
       <p>تصفّح الألعاب الجاهزة واختر نوع جوالك للتحميل.</p>
     </section>
 
+    <!-- إعلان علوي نظيف -->
+    <div class="ad-banner" id="topAdBox"></div>
+
     <div class="search-box">
       <span class="search-icon">🔍</span>
       <input
@@ -568,6 +655,11 @@
     </div>
 
     <div class="items-list" id="gamesList"></div>
+
+    <!-- إعلان سفلي نظيف -->
+    <footer>
+      <div class="ad-banner" id="bottomAdBox" style="margin: 0;"></div>
+    </footer>
   </main>
 
   <div class="drawer-backdrop" id="drawerBackdrop">
@@ -594,7 +686,32 @@
   </div>
 
   <script>
-    const STORAGE_KEY = "maher_games_hub_iosboom_style_v2";
+    const STORAGE_KEY = "maher_games_hub_iosboom_style_v3";
+
+    // إعلانات نظيفة ومناسبة — تقدر تعدل نصوصها وروابطها بسهولة
+    const CLEAN_ADS = [
+      {
+        tag: "إعلان",
+        title: "تابع حسابنا على تيك توك @mala19868",
+        desc: "شروحات وتحديثات الألعاب أول بأول وبشكل مبسط.",
+        cta: "متابعة",
+        url: "https://www.tiktok.com/@mala19868"
+      },
+      {
+        tag: "إعلان",
+        title: "مشاريع وإضافات ماهر على GitHub",
+        desc: "تصفّح التحديثات الجديدة وصفحات الويب المنشورة.",
+        cta: "زيارة",
+        url: "https://almastreh14345678-rgb.github.io/my-first-website/"
+      },
+      {
+        tag: "تنبيه",
+        title: "اختر نظام جهازك بدقة قبل التحميل",
+        desc: "زر ايفون يفتح صفحة iOS وزر أندرويد يفتح صفحة Android.",
+        cta: "فهمت",
+        url: "#gamesList"
+      }
+    ];
 
     const GAMES = [
       {
@@ -617,7 +734,8 @@
     let state = {
       games: loadGames(),
       activeTab: "الكل",
-      search: ""
+      search: "",
+      topAdIndex: 0
     };
 
     function loadGames() {
@@ -643,6 +761,53 @@
         .replace(/</g, "&lt;")
         .replace(/>/g, "&gt;")
         .replace(/"/g, "&quot;");
+    }
+
+    function renderAds() {
+      const ad = CLEAN_ADS[state.topAdIndex % CLEAN_ADS.length];
+      const isExternal = ad.url.startsWith("http");
+
+      document.getElementById("topAdBox").innerHTML = `
+        <div class="ad-info">
+          <span class="ad-badge">${escapeHtml(ad.tag)}</span>
+          <div class="ad-text-wrap">
+            <div class="ad-title">${escapeHtml(ad.title)}</div>
+            <div class="ad-desc">${escapeHtml(ad.desc)}</div>
+          </div>
+        </div>
+        <div class="ad-actions">
+          <a
+            href="${escapeHtml(ad.url)}"
+            ${isExternal ? 'target="_blank" rel="noopener noreferrer"' : ""}
+            class="ad-cta"
+          >${escapeHtml(ad.cta)}</a>
+          <button type="button" class="ad-next" id="nextAdBtn" title="إعلان آخر">↻</button>
+        </div>
+      `;
+
+      document.getElementById("nextAdBtn").addEventListener("click", () => {
+        state.topAdIndex = (state.topAdIndex + 1) % CLEAN_ADS.length;
+        renderAds();
+      });
+
+      const bottomAd = CLEAN_ADS[1];
+      document.getElementById("bottomAdBox").innerHTML = `
+        <div class="ad-info">
+          <span class="ad-badge">${escapeHtml(bottomAd.tag)}</span>
+          <div class="ad-text-wrap">
+            <div class="ad-title">${escapeHtml(bottomAd.title)}</div>
+            <div class="ad-desc">${escapeHtml(bottomAd.desc)}</div>
+          </div>
+        </div>
+        <div class="ad-actions">
+          <a
+            href="${escapeHtml(bottomAd.url)}"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="ad-cta"
+          >${escapeHtml(bottomAd.cta)}</a>
+        </div>
+      `;
     }
 
     function renderTabs() {
@@ -807,6 +972,7 @@
       renderGames();
     });
 
+    renderAds();
     renderTabs();
     renderGames();
   </script>
