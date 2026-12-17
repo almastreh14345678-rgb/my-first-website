@@ -53,7 +53,6 @@
       margin: 0 auto;
     }
 
-    /* Header */
     header {
       position: sticky;
       top: 0;
@@ -113,7 +112,6 @@
       font-size: 1.05rem;
     }
 
-    /* Hero */
     .hero {
       text-align: center;
       padding: 36px 0 22px;
@@ -133,7 +131,6 @@
       font-size: 0.98rem;
     }
 
-    /* Search */
     .search-box {
       margin: 22px 0 18px;
       position: relative;
@@ -165,7 +162,6 @@
       pointer-events: none;
     }
 
-    /* Category Tabs */
     .tabs-wrap {
       display: flex;
       gap: 20px;
@@ -207,7 +203,6 @@
       background: var(--primary);
     }
 
-    /* Section Title */
     .section-head {
       text-align: center;
       margin-bottom: 20px;
@@ -225,7 +220,6 @@
       margin-top: 2px;
     }
 
-    /* App / Game List Cards */
     .items-list {
       display: grid;
       gap: 14px;
@@ -252,16 +246,45 @@
       min-width: 0;
     }
 
-    .item-thumb {
-      width: 66px;
-      height: 66px;
+    /* Minecraft grass + dirt pixelated badge */
+    .mc-thumb {
+      width: 72px;
+      height: 72px;
       border-radius: 16px;
+      flex-shrink: 0;
+      position: relative;
+      overflow: hidden;
+      border: 1px solid rgba(0, 0, 0, 0.25);
+      background:
+        linear-gradient(180deg, #55a630 0%, #55a630 28%, #9c6644 28%, #9c6644 100%);
       display: grid;
       place-items: center;
-      font-size: 2rem;
-      flex-shrink: 0;
-      background: linear-gradient(135deg, #10b981, #059669);
-      color: #fff;
+    }
+
+    .mc-thumb::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(90deg, rgba(255,255,255,0.08) 25%, transparent 25%),
+        linear-gradient(rgba(0,0,0,0.08) 25%, transparent 25%);
+      background-size: 12px 12px;
+      pointer-events: none;
+    }
+
+    .mc-logo-text {
+      position: relative;
+      z-index: 2;
+      font-family: Impact, "Arial Black", sans-serif;
+      font-size: 0.68rem;
+      letter-spacing: 0.5px;
+      color: #e2e8f0;
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 3px 5px;
+      border-radius: 4px;
+      text-shadow: 0 2px 0 #000;
+      line-height: 1;
     }
 
     .item-info {
@@ -357,7 +380,6 @@
       color: var(--muted);
     }
 
-    /* Drawer Menu */
     .drawer-backdrop {
       position: fixed;
       inset: 0;
@@ -413,7 +435,6 @@
       cursor: pointer;
     }
 
-    /* Device Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -491,11 +512,6 @@
       color: #052e16;
     }
 
-    .choice-disabled {
-      opacity: 0.42;
-      pointer-events: none;
-    }
-
     @media (max-width: 540px) {
       .item-card {
         flex-direction: column;
@@ -548,13 +564,12 @@
 
     <div class="section-head">
       <h2>الأكثر شعبية</h2>
-      <span id="itemsCountLabel">1 لعبة</span>
+      <span id="itemsCountLabel">لعبة واحدة</span>
     </div>
 
     <div class="items-list" id="gamesList"></div>
   </main>
 
-  <!-- Drawer -->
   <div class="drawer-backdrop" id="drawerBackdrop">
     <aside class="drawer">
       <div class="drawer-head">
@@ -567,7 +582,6 @@
     </aside>
   </div>
 
-  <!-- Device Selection Modal -->
   <div class="modal-backdrop" id="deviceModal">
     <div class="modal">
       <div class="modal-head">
@@ -580,7 +594,7 @@
   </div>
 
   <script>
-    const STORAGE_KEY = "maher_games_hub_iosboom_style_v1";
+    const STORAGE_KEY = "maher_games_hub_iosboom_style_v2";
 
     const GAMES = [
       {
@@ -590,10 +604,10 @@
         category: "ألعاب",
         size: "حسب الجهاز",
         version: "Mobile",
-        icon: "🧱",
+        logoLabel: "MINECRAFT",
         downloads: 0,
         iosUrl: "https://iosboom.com/ar/app/minecraftpe-minecraft",
-        androidUrl: "",
+        androidUrl: "https://apkbaba.com/minecraft",
         desc: "لعبة بناء واستكشاف العوالم المفتوحة مع دعم اختيار ايفون أو أندرويد."
       }
     ];
@@ -654,46 +668,39 @@
       const game = state.games.find((g) => g.id === gameId);
       if (!game) return;
 
-      const hasIos = Boolean(game.iosUrl && game.iosUrl.trim());
-      const hasAndroid = Boolean(game.androidUrl && game.androidUrl.trim());
-
       document.getElementById("deviceModalTitle").textContent = `تحميل ${game.title}`;
       document.getElementById("deviceGrid").innerHTML = `
         <a
-          href="${hasIos ? escapeHtml(game.iosUrl) : "#"}"
+          href="${escapeHtml(game.iosUrl)}"
           target="_blank"
           rel="noopener noreferrer"
-          class="choice-btn choice-ios ${hasIos ? "" : "choice-disabled"}"
+          class="choice-btn choice-ios"
           id="btnIos"
         >
            ايفون
         </a>
         <a
-          href="${hasAndroid ? escapeHtml(game.androidUrl) : "#"}"
+          href="${escapeHtml(game.androidUrl)}"
           target="_blank"
           rel="noopener noreferrer"
-          class="choice-btn choice-android ${hasAndroid ? "" : "choice-disabled"}"
+          class="choice-btn choice-android"
           id="btnAndroid"
         >
           🤖 أندرويد
         </a>
       `;
 
-      if (hasIos) {
-        document.getElementById("btnIos").addEventListener("click", () => {
-          game.downloads = (Number(game.downloads) || 0) + 1;
-          saveGames();
-          renderGames();
-        });
-      }
+      document.getElementById("btnIos").addEventListener("click", () => {
+        game.downloads = (Number(game.downloads) || 0) + 1;
+        saveGames();
+        renderGames();
+      });
 
-      if (hasAndroid) {
-        document.getElementById("btnAndroid").addEventListener("click", () => {
-          game.downloads = (Number(game.downloads) || 0) + 1;
-          saveGames();
-          renderGames();
-        });
-      }
+      document.getElementById("btnAndroid").addEventListener("click", () => {
+        game.downloads = (Number(game.downloads) || 0) + 1;
+        saveGames();
+        renderGames();
+      });
 
       document.getElementById("deviceModal").classList.add("open");
     }
@@ -728,7 +735,9 @@
           (game, idx) => `
           <article class="item-card">
             <div class="item-main">
-              <div class="item-thumb">${escapeHtml(game.icon)}</div>
+              <div class="mc-thumb" aria-hidden="true">
+                <span class="mc-logo-text">${escapeHtml(game.logoLabel || "MINECRAFT")}</span>
+              </div>
               <div class="item-info">
                 <div class="item-title-row">
                   <span class="item-title">${escapeHtml(game.title)}</span>
@@ -755,7 +764,6 @@
       });
     }
 
-    // Theme toggle
     function toggleTheme() {
       const html = document.documentElement;
       const next = html.getAttribute("data-theme") === "dark" ? "light" : "dark";
@@ -769,7 +777,6 @@
       document.getElementById("drawerBackdrop").classList.remove("open");
     });
 
-    // Drawer controls
     document.getElementById("menuBtn").addEventListener("click", () => {
       document.getElementById("drawerBackdrop").classList.add("open");
     });
@@ -788,7 +795,6 @@
       });
     });
 
-    // Device modal close
     document.getElementById("closeDeviceModal").addEventListener("click", () => {
       document.getElementById("deviceModal").classList.remove("open");
     });
@@ -796,7 +802,6 @@
       if (e.target.id === "deviceModal") e.target.classList.remove("open");
     });
 
-    // Search
     document.getElementById("searchInput").addEventListener("input", (e) => {
       state.search = e.target.value;
       renderGames();
