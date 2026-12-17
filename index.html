@@ -14,7 +14,6 @@
       --muted: #94a3b8;
       --accent: #7c3aed;
       --accent-2: #06b6d4;
-      --danger: #ef4444;
       --success: #10b981;
       --border: rgba(255, 255, 255, 0.09);
       --radius: 16px;
@@ -81,12 +80,6 @@
       box-shadow: 0 8px 20px rgba(124, 58, 237, 0.35);
     }
 
-    .nav-actions {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
     button,
     .btn {
       border: 1px solid var(--border);
@@ -122,18 +115,22 @@
       background: linear-gradient(135deg, #8b5cf6, #6d28d9);
     }
 
-    .btn-success {
-      background: linear-gradient(135deg, #10b981, #059669);
+    .btn-ios {
+      background: linear-gradient(135deg, #0ea5e9, #2563eb);
       border-color: transparent;
-      color: #041912;
+      color: #fff;
+      padding: 14px 16px;
+      font-size: 1rem;
       font-weight: 700;
     }
 
-    .btn-download {
-      background: linear-gradient(135deg, var(--accent-2), #0284c7);
+    .btn-android {
+      background: linear-gradient(135deg, #10b981, #059669);
       border-color: transparent;
-      color: #04131c;
-      font-weight: 700;
+      color: #041912;
+      padding: 14px 16px;
+      font-size: 1rem;
+      font-weight: 800;
     }
 
     .hero {
@@ -193,9 +190,7 @@
     }
 
     .search-input,
-    select,
-    input,
-    textarea {
+    select {
       width: 100%;
       background: var(--bg-elev);
       color: var(--text);
@@ -207,9 +202,7 @@
     }
 
     .search-input:focus,
-    select:focus,
-    input:focus,
-    textarea:focus {
+    select:focus {
       border-color: var(--accent-2);
     }
 
@@ -243,7 +236,7 @@
 
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
       gap: 18px;
       padding-bottom: 54px;
     }
@@ -265,11 +258,11 @@
     }
 
     .thumb {
-      height: 148px;
+      height: 152px;
       display: grid;
       place-items: center;
       position: relative;
-      font-size: 3rem;
+      font-size: 3.2rem;
       user-select: none;
     }
 
@@ -309,7 +302,7 @@
     }
 
     .card-title {
-      font-size: 1.08rem;
+      font-size: 1.12rem;
       font-weight: 700;
     }
 
@@ -367,7 +360,7 @@
     }
 
     .modal {
-      width: min(560px, 100%);
+      width: min(500px, 100%);
       background: var(--bg-elev);
       border: 1px solid var(--border);
       border-radius: 20px;
@@ -393,49 +386,17 @@
       border-radius: 9px;
     }
 
-    .form-grid {
-      display: grid;
-      gap: 12px;
+    .device-question {
+      text-align: center;
+      font-size: 1.25rem;
+      font-weight: 800;
+      margin: 8px 0 18px;
     }
 
-    .form-row-2 {
+    .device-buttons {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 12px;
-    }
-
-    label {
-      display: block;
-      font-size: 0.85rem;
-      color: var(--muted);
-      margin-bottom: 5px;
-    }
-
-    .download-menu-box {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px;
-      margin: 12px 0 16px;
-      display: grid;
-      gap: 10px;
-    }
-
-    .link-preview {
-      background: #090d16;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 9px 12px;
-      font-size: 0.82rem;
-      color: var(--accent-2);
-      word-break: break-all;
-      direction: ltr;
-      text-align: left;
-    }
-
-    .action-stack {
-      display: grid;
-      gap: 10px;
     }
 
     .detail-banner {
@@ -468,28 +429,6 @@
       font-size: 0.76rem;
     }
 
-    .toast {
-      position: fixed;
-      bottom: 20px;
-      left: 50%;
-      transform: translateX(-50%) translateY(20px);
-      background: #10b981;
-      color: #041912;
-      font-weight: 700;
-      padding: 10px 18px;
-      border-radius: 999px;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.2s ease, transform 0.2s ease;
-      z-index: 90;
-      font-size: 0.9rem;
-    }
-
-    .toast.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-    }
-
     footer {
       border-top: 1px solid var(--border);
       padding: 22px 0;
@@ -498,8 +437,8 @@
       text-align: center;
     }
 
-    @media (max-width: 560px) {
-      .form-row-2,
+    @media (max-width: 480px) {
+      .device-buttons,
       .detail-list {
         grid-template-columns: 1fr;
       }
@@ -513,10 +452,6 @@
         <div class="brand-badge">🎮</div>
         <span>Maher Games Hub</span>
       </div>
-      <div class="nav-actions">
-        <button class="btn-primary" id="openAddModal">+ إضافة لعبة</button>
-        <button class="btn-download" id="downloadHtmlBtn">⬇ تحميل index.html</button>
-      </div>
     </div>
   </header>
 
@@ -526,7 +461,7 @@
         <div>
           <h1>مكتبة ألعاب جاهزة للتحميل والنشر على GitHub</h1>
           <p>
-            اضغط على زر <strong>تحميل اللعبة</strong> لفتح قائمة التحميل الخاصة باللعبة، ونسخ الرابط أو فتح صفحة التحميل الرسمية بسهولة.
+            اضغط على زر <strong>تحميل اللعبة</strong> واختر نوع جوالك (ايفون أو أندرويد) للانتقال إلى صفحة التحميل الرسمية لماين كرفت.
           </p>
         </div>
         <div class="stats">
@@ -551,7 +486,6 @@
           <select id="sortSelect">
             <option value="popular">الأكثر تحميلاً</option>
             <option value="name">الترتيب أبجدياً (أ - ي)</option>
-            <option value="newest">الأحدث إضافة</option>
           </select>
         </div>
       </div>
@@ -561,65 +495,15 @@
     <section class="grid" id="gamesGrid"></section>
   </main>
 
-  <!-- Modal: Download Menu -->
-  <div class="modal-backdrop" id="downloadModal">
+  <!-- Modal: Device Choice -->
+  <div class="modal-backdrop" id="deviceModal">
     <div class="modal">
       <div class="modal-head">
-        <h2 id="dlModalTitle">قائمة تحميل اللعبة</h2>
-        <button class="close-btn" data-close="downloadModal">✕</button>
+        <h2 id="deviceModalTitle">تحميل اللعبة</h2>
+        <button type="button" class="close-btn" data-close="deviceModal">✕</button>
       </div>
-      <div id="dlModalContent"></div>
-    </div>
-  </div>
-
-  <!-- Modal: Add Game -->
-  <div class="modal-backdrop" id="addModal">
-    <div class="modal">
-      <div class="modal-head">
-        <h2>إضافة لعبة جديدة</h2>
-        <button class="close-btn" data-close="addModal">✕</button>
-      </div>
-      <form id="addGameForm" class="form-grid">
-        <div>
-          <label for="gameTitle">اسم اللعبة *</label>
-          <input id="gameTitle" type="text" required placeholder="مثال: Super Drift 3D" />
-        </div>
-        <div class="form-row-2">
-          <div>
-            <label for="gameCategory">التصنيف *</label>
-            <select id="gameCategory" required>
-              <option value="أكشن">أكشن</option>
-              <option value="سباقات">سباقات</option>
-              <option value="ألغاز">ألغاز</option>
-              <option value="مغامرات">مغامرات</option>
-              <option value="رياضة">رياضة</option>
-            </select>
-          </div>
-          <div>
-            <label for="gameSize">الحجم *</label>
-            <input id="gameSize" type="text" required placeholder="مثال: 420 MB" />
-          </div>
-        </div>
-        <div class="form-row-2">
-          <div>
-            <label for="gamePlatform">المنصة *</label>
-            <input id="gamePlatform" type="text" required value="Windows / Android" />
-          </div>
-          <div>
-            <label for="gameIcon">أيقونة (Emoji)</label>
-            <input id="gameIcon" type="text" value="🕹️" maxlength="4" />
-          </div>
-        </div>
-        <div>
-          <label for="gameUrl">رابط التحميل أو الصفحة *</label>
-          <input id="gameUrl" type="url" required placeholder="https://example.com/game" />
-        </div>
-        <div>
-          <label for="gameDesc">وصف مختصر *</label>
-          <textarea id="gameDesc" rows="3" required placeholder="اكتب وصفاً قصيراً ومشوقاً للعبة..."></textarea>
-        </div>
-        <button type="submit" class="btn-primary">حفظ اللعبة في القائمة</button>
-      </form>
+      <div class="device-question">ايش هو جوالك؟</div>
+      <div class="device-buttons" id="deviceButtonsBox"></div>
     </div>
   </div>
 
@@ -628,13 +512,11 @@
     <div class="modal">
       <div class="modal-head">
         <h2 id="detailTitle">تفاصيل اللعبة</h2>
-        <button class="close-btn" data-close="detailModal">✕</button>
+        <button type="button" class="close-btn" data-close="detailModal">✕</button>
       </div>
       <div id="detailContent"></div>
     </div>
   </div>
-
-  <div class="toast" id="toast">تم النسخ بنجاح</div>
 
   <footer>
     <div class="container">
@@ -643,132 +525,25 @@
   </footer>
 
   <script>
-    const STORAGE_KEY = "maher_games_hub_v2";
+    const STORAGE_KEY = "maher_games_hub_minecraft_v1";
 
     const DEFAULT_GAMES = [
       {
-        id: "g-1",
-        title: "0 A.D. Empires Ascendant",
+        id: "minecraft-mobile",
+        title: "ماين كرفت (Minecraft)",
         category: "مغامرات",
-        size: "1.4 GB",
-        platform: "Windows / macOS / Linux",
-        icon: "⚔️",
-        gradient: "linear-gradient(135deg, #7c3aed, #2563eb)",
-        downloads: 1480,
-        url: "https://play0ad.com/",
-        desc: "لعبة استراتيجية تاريخية مجانية مفتوحة المصدر لبناء الحضارات وخوض المعارك البرية والبحرية."
-      },
-      {
-        id: "g-2",
-        title: "SuperTuxKart",
-        category: "سباقات",
-        size: "680 MB",
-        platform: "Windows / Android / Linux",
-        icon: "🏎️",
-        gradient: "linear-gradient(135deg, #06b6d4, #10b981)",
-        downloads: 2310,
-        url: "https://supertuxkart.net/",
-        desc: "سباق سيارات كارت سريع وممتع يضم حلبات متنوعة وأطوار لعب فردية وجماعية."
-      },
-      {
-        id: "g-3",
-        title: "Mindustry",
-        category: "أكشن",
-        size: "95 MB",
-        platform: "Windows / Android / Web",
-        icon: "🏭",
-        gradient: "linear-gradient(135deg, #f59e0b, #ef4444)",
-        downloads: 1920,
-        url: "https://anuke.itch.io/mindustry",
-        desc: "لعبة دفاع عن الأبراج وإدارة خطوط الإنتاج والموارد مع موجات هجوم متصاعدة."
-      },
-      {
-        id: "g-4",
-        title: "2048 Classic Edition",
-        category: "ألغاز",
-        size: "12 MB",
-        platform: "Web / Mobile",
-        icon: "🧩",
-        gradient: "linear-gradient(135deg, #8b5cf6, #ec4899)",
-        downloads: 3450,
-        url: "https://play2048.co/",
-        desc: "لعبة ذكاء وأرقام تعتمد على دمج البلاطات للوصول إلى الرقم 2048 بأقل عدد من الحركات."
-      },
-      {
-        id: "g-5",
-        title: "Battle for Wesnoth",
-        category: "مغامرات",
-        size: "520 MB",
-        platform: "Windows / macOS / Linux",
-        icon: "🛡️",
-        gradient: "linear-gradient(135deg, #14b8a6, #3b82f6)",
-        downloads: 980,
-        url: "https://www.wesnoth.org/",
-        desc: "لعبة استراتيجية وتكتيك قائمة على الأدوار في عالم خيالي مليء بالحملات والوحدات المتنوعة."
-      },
-      {
-        id: "g-6",
-        title: "Veloren",
-        category: "مغامرات",
-        size: "1.9 GB",
-        platform: "Windows / macOS / Linux",
-        icon: "🌲",
-        gradient: "linear-gradient(135deg, #10b981, #047857)",
-        downloads: 1275,
-        url: "https://veloren.net/",
-        desc: "عالم مفتوح ثلاثي الأبعاد بأسلوب RPG لاستكشاف الكهوف والغابات وخوض المغامرات."
-      },
-      {
-        id: "g-7",
-        title: "Xonotic",
-        category: "أكشن",
-        size: "1.1 GB",
-        platform: "Windows / macOS / Linux",
-        icon: "🎯",
-        gradient: "linear-gradient(135deg, #ef4444, #9333ea)",
-        downloads: 1640,
-        url: "https://www.xonotic.org/",
-        desc: "لعبة تصويب سريعة الإيقاع تعتمد على الحركة الرشيقة والأسلحة المتنوعة في ساحات تنافسية."
-      },
-      {
-        id: "g-8",
-        title: "Shattered Pixel Dungeon",
-        category: "ألغاز",
-        size: "48 MB",
-        platform: "Android / Windows / iOS",
-        icon: "🗝️",
-        gradient: "linear-gradient(135deg, #d97706, #7c2d12)",
-        downloads: 2790,
-        url: "https://shatteredpixel.com/",
-        desc: "مغامرة استكشاف زنزانات بأسلوب Roguelike مع مستويات متجددة واختيارات استراتيجية عميقة."
-      },
-      {
-        id: "g-9",
-        title: "Hedgewars",
-        category: "رياضة",
-        size: "240 MB",
-        platform: "Windows / macOS / Linux",
-        icon: "🦔",
-        gradient: "linear-gradient(135deg, #22c55e, #06b6d4)",
-        downloads: 860,
-        url: "https://www.hedgewars.org/",
-        desc: "معارك قنافذ ممتعة تعتمد على زاوية التصويب وقوة الرياح والأدوات الطريفة."
-      },
-      {
-        id: "g-10",
-        title: "Endless Sky",
-        category: "مغامرات",
-        size: "175 MB",
-        platform: "Windows / macOS / Linux",
-        icon: "🚀",
-        gradient: "linear-gradient(135deg, #3b82f6, #6366f1)",
-        downloads: 1130,
-        url: "https://endless-sky.github.io/",
-        desc: "استكشاف الفضاء والتجارة والقتال بين النجوم مع إمكانية تطوير أسطول سفنك الخاص."
+        size: "حسب الجهاز",
+        platform: "ايفون / أندرويد",
+        icon: "🧱",
+        gradient: "linear-gradient(135deg, #16a34a, #0d9488)",
+        downloads: 0,
+        iosUrl: "https://apps.apple.com/app/minecraft/id479516143",
+        androidUrl: "https://play.google.com/store/apps/details?id=com.mojang.minecraftpe",
+        desc: "استكشف العوالم وابنِ إبداعاتك وابقَ على قيد الحياة في ماين كرفت للآيفون والأندرويد من المتاجر الرسمية."
       }
     ];
 
-    const CATEGORIES = ["الكل", "أكشن", "سباقات", "ألغاز", "مغامرات", "رياضة"];
+    const CATEGORIES = ["الكل", "مغامرات"];
 
     let state = {
       games: loadGames(),
@@ -776,13 +551,6 @@
       search: "",
       sort: "popular"
     };
-
-    function showToast(msg = "تم النسخ بنجاح") {
-      const toast = document.getElementById("toast");
-      toast.textContent = msg;
-      toast.classList.add("show");
-      setTimeout(() => toast.classList.remove("show"), 2000);
-    }
 
     function loadGames() {
       try {
@@ -836,12 +604,10 @@
         return matchCat && matchText;
       });
 
-      if (state.sort === "popular") {
-        list.sort((a, b) => b.downloads - a.downloads);
-      } else if (state.sort === "name") {
+      if (state.sort === "name") {
         list.sort((a, b) => a.title.localeCompare(b.title, "ar"));
-      } else if (state.sort === "newest") {
-        list = [...list].reverse();
+      } else {
+        list.sort((a, b) => b.downloads - a.downloads);
       }
 
       return list;
@@ -861,51 +627,48 @@
         .replace(/"/g, "&quot;");
     }
 
-    function openDownloadModal(id) {
+    function recordDownload(game) {
+      game.downloads = (Number(game.downloads) || 0) + 1;
+      saveGames();
+      updateStats();
+      renderGames();
+    }
+
+    function openDeviceModal(id) {
       const game = state.games.find((g) => g.id === id);
       if (!game) return;
 
-      document.getElementById("dlModalTitle").textContent = `تحميل: ${game.title}`;
-      document.getElementById("dlModalContent").innerHTML = `
-        <div class="download-menu-box">
-          <div style="display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap; font-size:0.88rem;">
-            <span><strong>الحجم:</strong> ${escapeHtml(game.size)}</span>
-            <span><strong>المنصة:</strong> ${escapeHtml(game.platform)}</span>
-            <span><strong>التحميلات:</strong> ${Number(game.downloads || 0).toLocaleString("en-US")}</span>
-          </div>
-          <div class="link-preview">${escapeHtml(game.url)}</div>
-        </div>
-        <div class="action-stack">
-          <a
-            href="${escapeHtml(game.url)}"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="btn btn-success"
-            id="confirmDownloadLink"
-          >
-            ⬇ فتح رابط التحميل الآن
-          </a>
-          <button type="button" id="copyGameUrlBtn">📋 نسخ رابط التحميل</button>
-        </div>
+      document.getElementById("deviceModalTitle").textContent = `تحميل ${game.title}`;
+      document.getElementById("deviceButtonsBox").innerHTML = `
+        <a
+          href="${escapeHtml(game.iosUrl)}"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-ios"
+          id="iosChoiceBtn"
+        >
+           ايفون
+        </a>
+        <a
+          href="${escapeHtml(game.androidUrl)}"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-android"
+          id="androidChoiceBtn"
+        >
+          🤖 أندرويد
+        </a>
       `;
 
-      document.getElementById("confirmDownloadLink").addEventListener("click", () => {
-        game.downloads = (Number(game.downloads) || 0) + 1;
-        saveGames();
-        updateStats();
-        renderGames();
+      document.getElementById("iosChoiceBtn").addEventListener("click", () => {
+        recordDownload(game);
       });
 
-      document.getElementById("copyGameUrlBtn").addEventListener("click", async () => {
-        try {
-          await navigator.clipboard.writeText(game.url);
-          showToast("تم نسخ رابط اللعبة");
-        } catch {
-          showToast("الرابط جاهز للنسخ");
-        }
+      document.getElementById("androidChoiceBtn").addEventListener("click", () => {
+        recordDownload(game);
       });
 
-      openModal("downloadModal");
+      openModal("deviceModal");
     }
 
     function renderGames() {
@@ -927,7 +690,7 @@
         .map(
           (game) => `
           <article class="card">
-            <div class="thumb" style="background: ${game.gradient || "linear-gradient(135deg, #7c3aed, #06b6d4)"}">
+            <div class="thumb" style="background: ${game.gradient || "linear-gradient(135deg, #16a34a, #0d9488)"}">
               <span class="badge-cat">${escapeHtml(game.category)}</span>
               <span class="badge-size">${escapeHtml(game.size)}</span>
               <span>${escapeHtml(game.icon || "🎮")}</span>
@@ -940,7 +703,7 @@
                 <span>⬇ ${Number(game.downloads || 0).toLocaleString("en-US")}</span>
               </div>
               <div class="card-actions">
-                <button type="button" class="btn-primary" data-dl-menu="${game.id}">
+                <button type="button" class="btn-primary" data-choose-device="${game.id}">
                   تحميل اللعبة
                 </button>
                 <button type="button" data-detail="${game.id}" title="التفاصيل">التفاصيل</button>
@@ -951,8 +714,8 @@
         )
         .join("");
 
-      grid.querySelectorAll("[data-dl-menu]").forEach((btn) => {
-        btn.addEventListener("click", () => openDownloadModal(btn.dataset.dlMenu));
+      grid.querySelectorAll("[data-choose-device]").forEach((btn) => {
+        btn.addEventListener("click", () => openDeviceModal(btn.dataset.choose-device));
       });
 
       grid.querySelectorAll("[data-detail]").forEach((btn) => {
@@ -974,7 +737,7 @@
 
       document.getElementById("detailTitle").textContent = game.title;
       document.getElementById("detailContent").innerHTML = `
-        <div class="detail-banner" style="background: ${game.gradient || "linear-gradient(135deg, #7c3aed, #06b6d4)"}">
+        <div class="detail-banner" style="background: ${game.gradient || "linear-gradient(135deg, #16a34a, #0d9488)"}">
           ${escapeHtml(game.icon || "🎮")}
         </div>
         <p style="color: var(--muted); margin-bottom: 12px;">${escapeHtml(game.desc)}</p>
@@ -984,20 +747,18 @@
           <div class="detail-item"><span>المنصة</span><strong>${escapeHtml(game.platform)}</strong></div>
           <div class="detail-item"><span>التحميلات</span><strong>${Number(game.downloads || 0).toLocaleString("en-US")}</strong></div>
         </div>
-        <button type="button" class="btn-primary" style="width: 100%;" id="detailOpenDlBtn">
-          فتح قائمة التحميل
+        <button type="button" class="btn-primary" style="width: 100%;" id="detailOpenDeviceBtn">
+          تحميل اللعبة
         </button>
       `;
 
-      document.getElementById("detailOpenDlBtn").addEventListener("click", () => {
+      document.getElementById("detailOpenDeviceBtn").addEventListener("click", () => {
         closeModal("detailModal");
-        openDownloadModal(game.id);
+        openDeviceModal(game.id);
       });
 
       openModal("detailModal");
     }
-
-    document.getElementById("openAddModal").addEventListener("click", () => openModal("addModal"));
 
     document.querySelectorAll("[data-close]").forEach((btn) => {
       btn.addEventListener("click", () => closeModal(btn.dataset.close));
@@ -1009,36 +770,6 @@
       });
     });
 
-    document.getElementById("addGameForm").addEventListener("submit", (e) => {
-      e.preventDefault();
-      const gradients = [
-        "linear-gradient(135deg, #7c3aed, #06b6d4)",
-        "linear-gradient(135deg, #ec4899, #8b5cf6)",
-        "linear-gradient(135deg, #10b981, #3b82f6)",
-        "linear-gradient(135deg, #f59e0b, #ec4899)"
-      ];
-
-      const newGame = {
-        id: "g-" + Date.now(),
-        title: document.getElementById("gameTitle").value.trim(),
-        category: document.getElementById("gameCategory").value,
-        size: document.getElementById("gameSize").value.trim(),
-        platform: document.getElementById("gamePlatform").value.trim(),
-        icon: document.getElementById("gameIcon").value.trim() || "🎮",
-        gradient: gradients[state.games.length % gradients.length],
-        downloads: 0,
-        url: document.getElementById("gameUrl").value.trim(),
-        desc: document.getElementById("gameDesc").value.trim()
-      };
-
-      state.games.push(newGame);
-      saveGames();
-      renderGames();
-      e.target.reset();
-      closeModal("addModal");
-      showToast("تمت إضافة اللعبة");
-    });
-
     document.getElementById("searchInput").addEventListener("input", (e) => {
       state.search = e.target.value;
       renderGames();
@@ -1047,20 +778,6 @@
     document.getElementById("sortSelect").addEventListener("change", (e) => {
       state.sort = e.target.value;
       renderGames();
-    });
-
-    document.getElementById("downloadHtmlBtn").addEventListener("click", () => {
-      const htmlContent = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
-      const blob = new Blob([htmlContent], { type: "text/html;charset=utf-8" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = "index.html";
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      URL.revokeObjectURL(url);
-      showToast("تم تنزيل index.html");
     });
 
     renderCategories();
