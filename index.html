@@ -14,7 +14,6 @@
       --muted: #94a3b8;
       --accent: #7c3aed;
       --accent-2: #06b6d4;
-      --success: #10b981;
       --border: rgba(255, 255, 255, 0.09);
       --radius: 16px;
       --shadow: 0 14px 34px rgba(0, 0, 0, 0.42);
@@ -131,6 +130,11 @@
       padding: 14px 16px;
       font-size: 1rem;
       font-weight: 800;
+    }
+
+    .btn-disabled {
+      opacity: 0.45;
+      pointer-events: none;
     }
 
     .hero {
@@ -461,7 +465,7 @@
         <div>
           <h1>مكتبة ألعاب جاهزة للتحميل والنشر على GitHub</h1>
           <p>
-            اضغط على زر <strong>تحميل اللعبة</strong> واختر نوع جوالك (ايفون أو أندرويد) للانتقال إلى صفحة التحميل الرسمية لماين كرفت.
+            اضغط على زر <strong>تحميل اللعبة</strong> واختر نوع جوالك (ايفون أو أندرويد) للانتقال إلى صفحة التحميل.
           </p>
         </div>
         <div class="stats">
@@ -525,7 +529,7 @@
   </footer>
 
   <script>
-    const STORAGE_KEY = "maher_games_hub_minecraft_v1";
+    const STORAGE_KEY = "maher_games_hub_minecraft_v2";
 
     const DEFAULT_GAMES = [
       {
@@ -537,9 +541,9 @@
         icon: "🧱",
         gradient: "linear-gradient(135deg, #16a34a, #0d9488)",
         downloads: 0,
-        iosUrl: "https://apps.apple.com/app/minecraft/id479516143",
-        androidUrl: "https://play.google.com/store/apps/details?id=com.mojang.minecraftpe",
-        desc: "استكشف العوالم وابنِ إبداعاتك وابقَ على قيد الحياة في ماين كرفت للآيفون والأندرويد من المتاجر الرسمية."
+        iosUrl: "https://iosboom.com/ar/app/minecraftpe-minecraft",
+        androidUrl: "",
+        desc: "استكشف العوالم وابنِ إبداعاتك في ماين كرفت واختر نظام جوالك للتحميل."
       }
     ];
 
@@ -638,35 +642,42 @@
       const game = state.games.find((g) => g.id === id);
       if (!game) return;
 
+      const hasIos = Boolean(game.iosUrl && game.iosUrl.trim());
+      const hasAndroid = Boolean(game.androidUrl && game.androidUrl.trim());
+
       document.getElementById("deviceModalTitle").textContent = `تحميل ${game.title}`;
       document.getElementById("deviceButtonsBox").innerHTML = `
         <a
-          href="${escapeHtml(game.iosUrl)}"
+          href="${hasIos ? escapeHtml(game.iosUrl) : "#"}"
           target="_blank"
           rel="noopener noreferrer"
-          class="btn btn-ios"
+          class="btn btn-ios ${hasIos ? "" : "btn-disabled"}"
           id="iosChoiceBtn"
         >
            ايفون
         </a>
         <a
-          href="${escapeHtml(game.androidUrl)}"
+          href="${hasAndroid ? escapeHtml(game.androidUrl) : "#"}"
           target="_blank"
           rel="noopener noreferrer"
-          class="btn btn-android"
+          class="btn btn-android ${hasAndroid ? "" : "btn-disabled"}"
           id="androidChoiceBtn"
         >
           🤖 أندرويد
         </a>
       `;
 
-      document.getElementById("iosChoiceBtn").addEventListener("click", () => {
-        recordDownload(game);
-      });
+      if (hasIos) {
+        document.getElementById("iosChoiceBtn").addEventListener("click", () => {
+          recordDownload(game);
+        });
+      }
 
-      document.getElementById("androidChoiceBtn").addEventListener("click", () => {
-        recordDownload(game);
-      });
+      if (hasAndroid) {
+        document.getElementById("androidChoiceBtn").addEventListener("click", () => {
+          recordDownload(game);
+        });
+      }
 
       openModal("deviceModal");
     }
@@ -715,7 +726,7 @@
         .join("");
 
       grid.querySelectorAll("[data-choose-device]").forEach((btn) => {
-        btn.addEventListener("click", () => openDeviceModal(btn.dataset.choose-device));
+        btn.addEventListener("click", () => openDeviceModal(btn.dataset.chooseDevice));
       });
 
       grid.querySelectorAll("[data-detail]").forEach((btn) => {
