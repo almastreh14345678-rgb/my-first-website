@@ -14,9 +14,6 @@
       --primary: #10b981;
       --primary-dark: #059669;
       --primary-soft: rgba(16, 185, 129, 0.12);
-      --ad-bg: #fffbeb;
-      --ad-border: #fde68a;
-      --ad-badge: #f59e0b;
       --border: #e2e8f0;
       --shadow: 0 6px 24px rgba(15, 23, 42, 0.05);
       --radius: 18px;
@@ -31,9 +28,6 @@
       --primary: #10b981;
       --primary-dark: #34d399;
       --primary-soft: rgba(16, 185, 129, 0.16);
-      --ad-bg: #1e1910;
-      --ad-border: rgba(245, 158, 11, 0.35);
-      --ad-badge: #f59e0b;
       --border: rgba(255, 255, 255, 0.08);
       --shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
     }
@@ -120,7 +114,7 @@
 
     .hero {
       text-align: center;
-      padding: 30px 0 16px;
+      padding: 36px 0 22px;
     }
 
     .hero h1 {
@@ -137,117 +131,8 @@
       font-size: 0.98rem;
     }
 
-    /* Ad Card */
-    .ad-card {
-      background: var(--ad-bg);
-      border: 1px solid var(--ad-border);
-      border-radius: var(--radius);
-      padding: 16px;
-      margin: 18px 0;
-      box-shadow: var(--shadow);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      flex-wrap: wrap;
-    }
-
-    .ad-left {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      flex: 1;
-      min-width: 220px;
-    }
-
-    .ad-visual {
-      width: 64px;
-      height: 64px;
-      border-radius: 15px;
-      display: grid;
-      place-items: center;
-      font-size: 2rem;
-      flex-shrink: 0;
-      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
-    }
-
-    .ad-meta-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 4px;
-      flex-wrap: wrap;
-    }
-
-    .ad-label {
-      background: var(--ad-badge);
-      color: #ffffff;
-      font-size: 0.72rem;
-      font-weight: 800;
-      padding: 2px 8px;
-      border-radius: 6px;
-    }
-
-    .ad-category-text {
-      font-size: 0.76rem;
-      font-weight: 700;
-      color: var(--muted);
-    }
-
-    .ad-title {
-      font-size: 1.02rem;
-      font-weight: 900;
-    }
-
-    .ad-desc {
-      font-size: 0.86rem;
-      color: var(--muted);
-      margin-top: 2px;
-    }
-
-    .ad-controls {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-shrink: 0;
-    }
-
-    .ad-btn {
-      background: var(--primary);
-      color: #ffffff;
-      text-decoration: none;
-      padding: 10px 16px;
-      border-radius: 12px;
-      font-size: 0.88rem;
-      font-weight: 800;
-      border: none;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .ad-btn:hover {
-      background: var(--primary-dark);
-    }
-
-    .ad-switch {
-      background: var(--surface);
-      color: var(--text);
-      border: 1px solid var(--border);
-      padding: 10px 12px;
-      border-radius: 12px;
-      font-size: 0.84rem;
-      font-weight: 800;
-      cursor: pointer;
-    }
-
-    .ad-switch:hover {
-      background: var(--surface-soft);
-    }
-
     .search-box {
-      margin: 18px 0;
+      margin: 22px 0 18px;
       position: relative;
     }
 
@@ -284,7 +169,7 @@
       scrollbar-width: none;
       border-bottom: 1px solid var(--border);
       padding-bottom: 2px;
-      margin-bottom: 26px;
+      margin-bottom: 28px;
     }
 
     .tabs-wrap::-webkit-scrollbar {
@@ -338,7 +223,7 @@
     .items-list {
       display: grid;
       gap: 14px;
-      padding-bottom: 24px;
+      padding-bottom: 54px;
     }
 
     .item-card {
@@ -485,6 +370,98 @@
       transform: translateY(-1px);
     }
 
+    /* صفحة / قسم تحميل ماين كرفت الخاص بك داخل الموقع */
+    .custom-dl-page {
+      display: none;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 24px;
+      margin-bottom: 54px;
+      box-shadow: var(--shadow);
+    }
+
+    .custom-dl-page.active {
+      display: block;
+    }
+
+    .dl-top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+
+    .back-btn {
+      background: var(--surface-soft);
+      color: var(--text);
+      border: none;
+      border-radius: 11px;
+      padding: 9px 14px;
+      font-size: 0.88rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .dl-hero-box {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 22px;
+      flex-wrap: wrap;
+    }
+
+    .dl-box-title {
+      font-size: 1.35rem;
+      font-weight: 900;
+    }
+
+    .dl-box-sub {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .dl-footer-action {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      text-align: center;
+      display: grid;
+      gap: 12px;
+    }
+
+    .dl-caption {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .dl-main-btn {
+      width: 100%;
+      background: #0ea5e9;
+      color: #ffffff;
+      border: none;
+      border-radius: 14px;
+      padding: 15px 18px;
+      font-size: 1.02rem;
+      font-weight: 900;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+    }
+
+    .dl-main-btn:hover {
+      background: #0284c7;
+    }
+
     .empty-state {
       background: var(--surface);
       border: 1px dashed var(--border);
@@ -492,10 +469,6 @@
       padding: 40px 20px;
       text-align: center;
       color: var(--muted);
-    }
-
-    footer {
-      padding: 6px 0 46px;
     }
 
     .drawer-backdrop {
@@ -613,6 +586,8 @@
       font-size: 1rem;
       font-weight: 800;
       text-decoration: none;
+      border: none;
+      cursor: pointer;
       transition: transform 0.14s ease, opacity 0.14s ease;
     }
 
@@ -663,37 +638,57 @@
   </header>
 
   <main class="container">
-    <section class="hero">
-      <h1>مكتبة الألعاب</h1>
-      <p>تصفّح الألعاب الجاهزة واختر نوع جوالك للتحميل.</p>
+    <!-- الصفحة الرئيسية -->
+    <div id="homeView">
+      <section class="hero">
+        <h1>مكتبة الألعاب</h1>
+        <p>تصفّح الألعاب الجاهزة واختر نوع جوالك للتحميل.</p>
+      </section>
+
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input
+          type="text"
+          id="searchInput"
+          class="search-input"
+          placeholder="ابحث عن لعبة..."
+        />
+      </div>
+
+      <div class="tabs-wrap" id="tabsBar"></div>
+
+      <div class="section-head">
+        <h2>الأكثر شعبية</h2>
+        <span id="itemsCountLabel">لعبة واحدة</span>
+      </div>
+
+      <div class="items-list" id="gamesList"></div>
+    </div>
+
+    <!-- قسم تحميل ماين كرفت الخاص بك للايفون داخل نفس الموقع -->
+    <section class="custom-dl-page" id="minecraftIosPage">
+      <div class="dl-top-bar">
+        <strong>صفحة تحميل ماين كرفت — ايفون</strong>
+        <button type="button" class="back-btn" id="backToHomeBtn">← رجوع للمكتبة</button>
+      </div>
+
+      <div class="dl-hero-box">
+        <div class="mc-thumb" aria-hidden="true">
+          <span class="mc-logo-text">MINECRAFT</span>
+        </div>
+        <div>
+          <div class="dl-box-title">ماين كرفت (Minecraft) — iOS</div>
+          <div class="dl-box-sub">قسم التحميل الخاص بك داخل Maher Games Hub</div>
+        </div>
+      </div>
+
+      <div class="dl-footer-action">
+        <div class="dl-caption">تحميل ماين كرفت الايفون</div>
+        <button type="button" class="dl-main-btn" id="startMinecraftIosDownload">
+          ⬇ تحميل ماين كرفت الايفون
+        </button>
+      </div>
     </section>
-
-    <!-- إعلان مطاعم وشبس علوي (يتبدل بالزر ↻) -->
-    <div class="ad-card" id="topAdCard"></div>
-
-    <div class="search-box">
-      <span class="search-icon">🔍</span>
-      <input
-        type="text"
-        id="searchInput"
-        class="search-input"
-        placeholder="ابحث عن لعبة..."
-      />
-    </div>
-
-    <div class="tabs-wrap" id="tabsBar"></div>
-
-    <div class="section-head">
-      <h2>الأكثر شعبية</h2>
-      <span id="itemsCountLabel">لعبة واحدة</span>
-    </div>
-
-    <div class="items-list" id="gamesList"></div>
-
-    <!-- إعلان شبس ومطاعم سفلي -->
-    <footer>
-      <div class="ad-card" id="bottomAdCard" style="margin: 0;"></div>
-    </footer>
   </main>
 
   <div class="drawer-backdrop" id="drawerBackdrop">
@@ -720,51 +715,11 @@
   </div>
 
   <script>
-    const STORAGE_KEY = "maher_games_hub_food_ads_v1";
+    const STORAGE_KEY = "maher_games_hub_ios_local_page_v1";
 
-    // إعلانات مطاعم وشبس — عدّل العنوان والوصف والرابط حسب رغبتك
-    const FOOD_AND_CHIPS_ADS = [
-      {
-        badge: "إعلان",
-        category: "مطاعم",
-        icon: "🍔",
-        bg: "linear-gradient(135deg, #f97316, #ea580c)",
-        title: "برجر ستيشن — وجبات مشوية طازجة",
-        desc: "برجر لحم ودجاج مقرمش مع بطاطس مقلية وصوصات خاصة توصيل سريع.",
-        cta: "اطلب الآن",
-        url: "#top"
-      },
-      {
-        badge: "إعلان",
-        category: "شبس",
-        icon: "🥔",
-        bg: "linear-gradient(135deg, #eab308, #ca8a04)",
-        title: "كرانش شبس — قرمشة بطاطس بنكهات متنوعة",
-        desc: "شبس بطاطس مقرمش بنكهة الجبن، الفلفل الحار، والملح البحري لجلسات الألعاب.",
-        cta: "تصفّح النكهات",
-        url: "#top"
-      },
-      {
-        badge: "إعلان",
-        category: "مطاعم",
-        icon: "🍕",
-        bg: "linear-gradient(135deg, #ef4444, #dc2626)",
-        title: "بيتزا فيلا — بيتزا على أصولها",
-        desc: "عجينة مخمرة يومياً مع أجبان غنية وإضافات مختارة بعناية للعائلة والأصدقاء.",
-        cta: "شاهد المنيو",
-        url: "#top"
-      },
-      {
-        badge: "إعلان",
-        category: "شبس",
-        icon: "🌮",
-        bg: "linear-gradient(135deg, #84cc16, #16a34a)",
-        title: "تورتيلا كرنش — رقائق ذرة مقرمشة",
-        desc: "رقائق ذرة مقرمشة مثالية مع صوص الجبن أو السالسا أثناء اللعب.",
-        cta: "اكتشف المزيد",
-        url: "#top"
-      }
-    ];
+    // حط هنا رابط ملف ماين كرفت للايفون الخاص فيك (مثال: رابط ملف ipa أو ملف مباشر)
+    // إذا تركته فارغاً سيقوم بتنزيل ملف تجريبي باسم Minecraft-iOS.ipa
+    const IOS_MINECRAFT_DOWNLOAD_URL = "";
 
     const GAMES = [
       {
@@ -776,7 +731,6 @@
         version: "Mobile",
         logoLabel: "MINECRAFT",
         downloads: 0,
-        iosUrl: "https://iosboom.com/ar/app/minecraftpe-minecraft",
         androidUrl: "https://apkbaba.com/minecraft",
         desc: "لعبة بناء واستكشاف العوالم المفتوحة مع دعم اختيار ايفون أو أندرويد."
       }
@@ -787,8 +741,7 @@
     let state = {
       games: loadGames(),
       activeTab: "الكل",
-      search: "",
-      topAdIndex: 0
+      search: ""
     };
 
     function loadGames() {
@@ -816,39 +769,43 @@
         .replace(/"/g, "&quot;");
     }
 
-    function buildAdHtml(ad, showSwitch = false) {
-      return `
-        <div class="ad-left">
-          <div class="ad-visual" style="background: ${ad.bg};">${escapeHtml(ad.icon)}</div>
-          <div>
-            <div class="ad-meta-row">
-              <span class="ad-label">${escapeHtml(ad.badge)}</span>
-              <span class="ad-category-text">${escapeHtml(ad.category)}</span>
-            </div>
-            <div class="ad-title">${escapeHtml(ad.title)}</div>
-            <div class="ad-desc">${escapeHtml(ad.desc)}</div>
-          </div>
-        </div>
-        <div class="ad-controls">
-          <a href="${escapeHtml(ad.url)}" class="ad-btn">${escapeHtml(ad.cta)}</a>
-          ${showSwitch ? '<button type="button" class="ad-switch" id="switchAdBtn" title="تغيير الإعلان">↻ إعلان آخر</button>' : ""}
-        </div>
-      `;
+    function showMinecraftIosPage() {
+      document.getElementById("homeView").style.display = "none";
+      document.getElementById("minecraftIosPage").classList.add("active");
+      window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    function renderAds() {
-      const topAd = FOOD_AND_CHIPS_ADS[state.topAdIndex % FOOD_AND_CHIPS_ADS.length];
-      const bottomAd = FOOD_AND_CHIPS_ADS[(state.topAdIndex + 1) % FOOD_AND_CHIPS_ADS.length];
+    function showHomePage() {
+      document.getElementById("minecraftIosPage").classList.remove("active");
+      document.getElementById("homeView").style.display = "block";
+    }
 
-      document.getElementById("topAdCard").innerHTML = buildAdHtml(topAd, true);
-      document.getElementById("bottomAdCard").innerHTML = buildAdHtml(bottomAd, false);
+    function triggerIosDownload() {
+      const mcGame = state.games.find((g) => g.id === "minecraft");
+      if (mcGame) {
+        mcGame.downloads = (Number(mcGame.downloads) || 0) + 1;
+        saveGames();
+        renderGames();
+      }
 
-      const switchBtn = document.getElementById("switchAdBtn");
-      if (switchBtn) {
-        switchBtn.addEventListener("click", () => {
-          state.topAdIndex = (state.topAdIndex + 1) % FOOD_AND_CHIPS_ADS.length;
-          renderAds();
-        });
+      if (IOS_MINECRAFT_DOWNLOAD_URL && IOS_MINECRAFT_DOWNLOAD_URL.trim()) {
+        const link = document.createElement("a");
+        link.href = IOS_MINECRAFT_DOWNLOAD_URL.trim();
+        link.download = "Minecraft-iOS.ipa";
+        link.rel = "noopener noreferrer";
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+      } else {
+        const blob = new Blob(["Minecraft iOS Download Placeholder"], { type: "application/octet-stream" });
+        const blobUrl = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.href = blobUrl;
+        link.download = "Minecraft-iOS.ipa";
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        setTimeout(() => URL.revokeObjectURL(blobUrl), 1500);
       }
     }
 
@@ -877,15 +834,9 @@
 
       document.getElementById("deviceModalTitle").textContent = `تحميل ${game.title}`;
       document.getElementById("deviceGrid").innerHTML = `
-        <a
-          href="${escapeHtml(game.iosUrl)}"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="choice-btn choice-ios"
-          id="btnIos"
-        >
+        <button type="button" class="choice-btn choice-ios" id="btnIos">
            ايفون
-        </a>
+        </button>
         <a
           href="${escapeHtml(game.androidUrl)}"
           target="_blank"
@@ -898,9 +849,8 @@
       `;
 
       document.getElementById("btnIos").addEventListener("click", () => {
-        game.downloads = (Number(game.downloads) || 0) + 1;
-        saveGames();
-        renderGames();
+        document.getElementById("deviceModal").classList.remove("open");
+        showMinecraftIosPage();
       });
 
       document.getElementById("btnAndroid").addEventListener("click", () => {
@@ -971,6 +921,9 @@
       });
     }
 
+    document.getElementById("backToHomeBtn").addEventListener("click", showHomePage);
+    document.getElementById("startMinecraftIosDownload").addEventListener("click", triggerIosDownload);
+
     function toggleTheme() {
       const html = document.documentElement;
       const next = html.getAttribute("data-theme") === "dark" ? "light" : "dark";
@@ -995,6 +948,7 @@
     });
     document.querySelectorAll(".drawer-link[data-tab]").forEach((btn) => {
       btn.addEventListener("click", () => {
+        showHomePage();
         state.activeTab = btn.dataset.tab;
         renderTabs();
         renderGames();
@@ -1014,7 +968,6 @@
       renderGames();
     });
 
-    renderAds();
     renderTabs();
     renderGames();
   </script>
