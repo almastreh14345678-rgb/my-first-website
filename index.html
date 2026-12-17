@@ -1,1217 +1,969 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <meta name="theme-color" content="#070910">
-    <title>AI Smart Web Studio | صانع المواقع الذكي</title>
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --bg-main: #070910;
-            --bg-surface: #161c2e;
-            --bg-input: #111625;
-            --border-subtle: rgba(255, 255, 255, 0.09);
-            --border-glow: rgba(138, 180, 248, 0.35);
-            --text-primary: #f1f5f9;
-            --text-secondary: #94a3b8;
-            --gem-blue: #60a5fa;
-            --gem-violet: #c084fc;
-            --gem-cyan: #22d3ee;
-            --gem-green: #34d399;
-            --gem-red: #f87171;
-        }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Maher Games Hub — مركز تحميل الألعاب</title>
+  <style>
+    :root {
+      --bg: #090d16;
+      --bg-elev: #111827;
+      --card: #151e30;
+      --card-hover: #1b2740;
+      --text: #f3f6fc;
+      --muted: #94a3b8;
+      --accent: #7c3aed;
+      --accent-2: #06b6d4;
+      --success: #10b981;
+      --border: rgba(255, 255, 255, 0.09);
+      --radius: 16px;
+      --shadow: 0 14px 34px rgba(0, 0, 0, 0.42);
+    }
 
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: 'Cairo', sans-serif;
-            -webkit-tap-highlight-color: transparent;
-        }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-        body {
-            min-height: 100dvh;
-            background:
-                radial-gradient(ellipse 85% 45% at 50% -10%, rgba(192, 132, 252, 0.2), transparent 65%),
-                radial-gradient(ellipse 70% 40% at 90% 15%, rgba(34, 211, 238, 0.14), transparent 60%),
-                var(--bg-main);
-            color: var(--text-primary);
-            display: flex;
-            flex-direction: column;
-        }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+      background:
+        radial-gradient(circle at 12% 10%, rgba(124, 58, 237, 0.22), transparent 36%),
+        radial-gradient(circle at 88% 12%, rgba(6, 182, 212, 0.18), transparent 34%),
+        var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.6;
+    }
 
-        .auth-screen {
-            min-height: 100dvh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 18px;
-        }
+    .container {
+      width: min(1180px, 92%);
+      margin: 0 auto;
+    }
 
-        .auth-card {
-            width: 100%;
-            max-width: 410px;
-            background: rgba(15, 19, 32, 0.95);
-            backdrop-filter: blur(18px);
-            border: 1px solid rgba(138, 180, 248, 0.25);
-            border-radius: 24px;
-            padding: 26px 22px;
-            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
-            display: flex;
-            flex-direction: column;
-            gap: 14px;
-        }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      backdrop-filter: blur(14px);
+      background: rgba(9, 13, 22, 0.82);
+      border-bottom: 1px solid var(--border);
+    }
 
-        .auth-logo {
-            width: 48px;
-            height: 48px;
-            border-radius: 15px;
-            margin: 0 auto;
-            background: linear-gradient(135deg, #3b82f6, #a855f7, #ec4899);
-            display: grid;
-            place-items: center;
-            font-size: 1.4rem;
-            font-weight: 900;
-            color: #fff;
-        }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 15px 0;
+      flex-wrap: wrap;
+    }
 
-        .auth-title {
-            text-align: center;
-            font-size: 1.2rem;
-            font-weight: 900;
-            background: linear-gradient(90deg, #93c5fd, #d8b4fe, #67e8f9);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      font-size: 1.15rem;
+    }
 
-        .auth-sub {
-            text-align: center;
-            font-size: 0.78rem;
-            color: var(--text-secondary);
-            margin-top: -8px;
-        }
+    .brand-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      font-size: 1.2rem;
+      box-shadow: 0 8px 20px rgba(124, 58, 237, 0.35);
+    }
 
-        .auth-field {
-            display: flex;
-            flex-direction: column;
-            gap: 5px;
-        }
+    .nav-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
 
-        .auth-field label {
-            font-size: 0.78rem;
-            font-weight: 800;
-            color: #cbd5e1;
-        }
+    button,
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--bg-elev);
+      color: var(--text);
+      padding: 10px 15px;
+      border-radius: 11px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: transform 0.16s ease, background 0.2s ease, border-color 0.2s ease;
+    }
 
-        .auth-input {
-            width: 100%;
-            background: #0a0e1a;
-            border: 1px solid rgba(255, 255, 255, 0.14);
-            border-radius: 13px;
-            padding: 11px 13px;
-            color: #fff;
-            font-size: 0.86rem;
-            outline: none;
-            direction: ltr;
-            text-align: left;
-        }
+    button:hover,
+    .btn:hover {
+      transform: translateY(-1px);
+      background: var(--card-hover);
+      border-color: rgba(255, 255, 255, 0.2);
+    }
 
-        .auth-input:focus { border-color: var(--gem-cyan); }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), #5b21b6);
+      border-color: transparent;
+    }
 
-        .auth-submit {
-            width: 100%;
-            border: none;
-            border-radius: 13px;
-            padding: 12px;
-            background: linear-gradient(135deg, #38bdf8, #c084fc);
-            color: #050914;
-            font-size: 0.92rem;
-            font-weight: 900;
-            cursor: pointer;
-            margin-top: 4px;
-        }
+    .btn-primary:hover {
+      background: linear-gradient(135deg, #8b5cf6, #6d28d9);
+    }
 
-        .studio-shell {
-            max-width: 920px;
-            width: 100%;
-            margin: 0 auto;
-            height: 100dvh;
-            display: none;
-            flex-direction: column;
-            padding: 10px 12px 12px;
-            gap: 9px;
-            overflow: hidden;
-        }
+    .btn-download {
+      background: linear-gradient(135deg, var(--accent-2), #0284c7);
+      border-color: transparent;
+      color: #04131c;
+      font-weight: 700;
+    }
 
-        .studio-shell.active { display: flex; }
+    .hero {
+      padding: 42px 0 24px;
+    }
 
-        .top-nav {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 8px;
-            flex-wrap: wrap;
-            padding: 9px 13px;
-            border-radius: 17px;
-            background: rgba(15, 19, 32, 0.92);
-            border: 1px solid var(--border-subtle);
-            flex-shrink: 0;
-        }
+    .hero-box {
+      background: linear-gradient(145deg, rgba(21, 30, 48, 0.92), rgba(17, 24, 39, 0.92));
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 28px;
+      box-shadow: var(--shadow);
+      display: grid;
+      gap: 20px;
+    }
 
-        .brand-name {
-            font-size: 0.95rem;
-            font-weight: 900;
-            background: linear-gradient(90deg, #93c5fd, #d8b4fe, #67e8f9);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
+    .hero h1 {
+      font-size: clamp(1.55rem, 3.2vw, 2.35rem);
+      line-height: 1.25;
+    }
 
-        .user-email-tag {
-            font-size: 0.68rem;
-            color: var(--gem-cyan);
-            font-weight: 700;
-            direction: ltr;
-        }
+    .hero p {
+      color: var(--muted);
+      max-width: 740px;
+      font-size: 1rem;
+    }
 
-        .nav-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+    .stats {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
 
-        .nav-btn {
-            border: 1px solid var(--border-subtle);
-            background: rgba(255, 255, 255, 0.05);
-            color: var(--text-primary);
-            border-radius: 10px;
-            padding: 6px 10px;
-            font-size: 0.73rem;
-            font-weight: 800;
-            cursor: pointer;
-        }
+    .stat-pill {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
 
-        .nav-btn.save {
-            border-color: rgba(52, 211, 153, 0.4);
-            background: rgba(52, 211, 153, 0.14);
-            color: var(--gem-green);
-        }
+    .stat-pill strong {
+      color: var(--text);
+    }
 
-        .nav-btn.delete {
-            border-color: rgba(248, 113, 113, 0.4);
-            background: rgba(248, 113, 113, 0.14);
-            color: var(--gem-red);
-        }
+    .controls {
+      margin: 22px 0 24px;
+      display: grid;
+      gap: 14px;
+    }
 
-        .enter-site-btn {
-            border: none;
-            background: linear-gradient(135deg, #34d399, #22d3ee, #60a5fa);
-            color: #041019;
-            border-radius: 11px;
-            padding: 6px 13px;
-            font-size: 0.76rem;
-            font-weight: 900;
-            cursor: pointer;
-        }
+    .search-row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
 
-        .projects-bar {
-            display: none;
-            align-items: center;
-            gap: 6px;
-            overflow-x: auto;
-            padding: 6px 10px;
-            border-radius: 13px;
-            background: rgba(15, 19, 32, 0.85);
-            border: 1px solid rgba(192, 132, 252, 0.25);
-            flex-shrink: 0;
-        }
+    .search-input,
+    select,
+    input,
+    textarea {
+      width: 100%;
+      background: var(--bg-elev);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 14px;
+      font-size: 0.95rem;
+      outline: none;
+    }
 
-        .projects-bar.show { display: flex; }
+    .search-input:focus,
+    select:focus,
+    input:focus,
+    textarea:focus {
+      border-color: var(--accent-2);
+    }
 
-        .proj-pill {
-            white-space: nowrap;
-            border: 1px solid rgba(138, 180, 248, 0.3);
-            background: rgba(96, 165, 250, 0.1);
-            color: #e2e8f0;
-            border-radius: 999px;
-            padding: 4px 11px;
-            font-size: 0.72rem;
-            font-weight: 800;
-            cursor: pointer;
-        }
+    .search-wrap {
+      flex: 1 1 280px;
+    }
 
-        .proj-pill.active {
-            border-color: var(--gem-green);
-            background: rgba(52, 211, 153, 0.18);
-            color: var(--gem-green);
-        }
+    .sort-wrap {
+      flex: 0 1 210px;
+    }
 
-        .site-status-bar {
-            display: none;
-            align-items: center;
-            justify-content: space-between;
-            gap: 8px;
-            flex-wrap: wrap;
-            padding: 7px 12px;
-            border-radius: 13px;
-            background: rgba(96, 165, 250, 0.1);
-            border: 1px solid rgba(138, 180, 248, 0.28);
-            font-size: 0.75rem;
-            flex-shrink: 0;
-        }
+    .categories {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
 
-        .site-status-bar.show { display: flex; }
+    .cat-btn {
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      background: var(--bg-elev);
+      color: var(--muted);
+    }
 
-        .chat-feed {
-            flex: 1;
-            min-height: 0;
-            display: flex;
-            flex-direction: column;
-            gap: 11px;
-            overflow-y: auto;
-            padding: 4px 2px 8px;
-        }
+    .cat-btn.active {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #fff;
+      border-color: transparent;
+    }
 
-        .turn {
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-            animation: gemFade 0.2s ease;
-        }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 18px;
+      padding-bottom: 54px;
+    }
 
-        @keyframes gemFade {
-            from { opacity: 0; transform: translateY(6px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow);
+      transition: transform 0.18s ease, border-color 0.2s ease;
+    }
 
-        .turn.user {
-            align-self: flex-start;
-            max-width: 90%;
-            background: var(--bg-surface);
-            border: 1px solid rgba(192, 132, 252, 0.3);
-            border-radius: 18px 18px 6px 18px;
-            padding: 10px 13px;
-        }
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(6, 182, 212, 0.35);
+    }
 
-        .turn.ai {
-            align-self: stretch;
-            background: rgba(15, 19, 32, 0.94);
-            border: 1px solid var(--border-subtle);
-            border-radius: 18px;
-            padding: 12px 14px;
-        }
+    .thumb {
+      height: 152px;
+      display: grid;
+      place-items: center;
+      position: relative;
+      font-size: 3.1rem;
+      user-select: none;
+    }
 
-        .turn-role { font-size: 0.74rem; font-weight: 900; }
-        .turn.user .turn-role { color: var(--gem-violet); }
-        .turn.ai .turn-role {
-            background: linear-gradient(90deg, #60a5fa, #c084fc, #22d3ee);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
+    .badge-cat {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: rgba(9, 13, 22, 0.78);
+      backdrop-filter: blur(6px);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      color: #e2e8f0;
+    }
 
-        .turn-img {
-            max-width: 230px;
-            max-height: 155px;
-            border-radius: 12px;
-            border: 1px solid var(--border-glow);
-            object-fit: cover;
-        }
+    .badge-size {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(9, 13, 22, 0.78);
+      backdrop-filter: blur(6px);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      color: var(--accent-2);
+      font-weight: 700;
+    }
 
-        .turn-text {
-            font-size: 0.85rem;
-            line-height: 1.65;
-            color: var(--text-primary);
-            white-space: pre-wrap;
-        }
+    .card-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
 
-        .site-card-actions {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            flex-wrap: wrap;
-            padding-top: 4px;
-        }
+    .card-title {
+      font-size: 1.08rem;
+      font-weight: 700;
+    }
 
-        .btn-launch {
-            border: none;
-            border-radius: 12px;
-            padding: 9px 16px;
-            background: linear-gradient(135deg, #34d399, #22d3ee, #60a5fa);
-            color: #041019;
-            font-size: 0.82rem;
-            font-weight: 900;
-            cursor: pointer;
-        }
+    .card-desc {
+      color: var(--muted);
+      font-size: 0.88rem;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      flex: 1;
+    }
 
-        .btn-secondary {
-            border: 1px solid rgba(96, 165, 250, 0.3);
-            background: rgba(96, 165, 250, 0.1);
-            color: #93c5fd;
-            border-radius: 12px;
-            padding: 8px 12px;
-            font-size: 0.75rem;
-            font-weight: 800;
-            cursor: pointer;
-        }
+    .card-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      color: var(--muted);
+      padding-top: 4px;
+      border-top: 1px solid var(--border);
+    }
 
-        .prompt-dock {
-            background: var(--bg-input);
-            border: 1px solid var(--border-glow);
-            border-radius: 20px;
-            padding: 8px 10px;
-            display: flex;
-            flex-direction: column;
-            gap: 7px;
-            flex-shrink: 0;
-        }
+    .card-actions {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+      margin-top: 4px;
+    }
 
-        .img-strip {
-            display: none;
-            align-items: center;
-            gap: 8px;
-            background: rgba(255, 255, 255, 0.04);
-            border: 1px solid rgba(192, 132, 252, 0.28);
-            border-radius: 12px;
-            padding: 5px 8px;
-        }
+    .empty {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 50px 20px;
+      background: var(--card);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+      color: var(--muted);
+    }
 
-        .img-strip.show { display: flex; }
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 7, 18, 0.78);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 60;
+    }
 
-        .img-thumb { width: 38px; height: 38px; border-radius: 8px; object-fit: cover; }
-        .img-caption { flex: 1; font-size: 0.74rem; color: #e2e8f0; font-weight: 700; }
-        .remove-img-btn {
-            border: none;
-            background: rgba(248, 113, 113, 0.18);
-            color: #fca5a5;
-            border-radius: 7px;
-            padding: 3px 8px;
-            font-size: 0.72rem;
-            font-weight: 800;
-            cursor: pointer;
-        }
+    .modal-backdrop.open {
+      display: flex;
+    }
 
-        .dock-row { display: flex; align-items: flex-end; gap: 7px; }
+    .modal {
+      width: min(560px, 100%);
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 22px;
+      box-shadow: var(--shadow);
+      max-height: 90vh;
+      overflow-y: auto;
+    }
 
-        .img-pick-btn {
-            width: 40px; height: 40px; flex-shrink: 0; border-radius: 999px;
-            border: 1px solid rgba(138, 180, 248, 0.3); background: rgba(96, 165, 250, 0.12);
-            color: #93c5fd; font-size: 1.05rem; cursor: pointer; display: grid; place-items: center;
-        }
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
 
-        .gem-textarea {
-            flex: 1; min-height: 40px; max-height: 90px; overflow-y: auto;
-            background: transparent; border: none; color: var(--text-primary);
-            font-size: 0.85rem; line-height: 1.42; resize: none; outline: none; padding: 8px 4px;
-        }
+    .modal-head h2 {
+      font-size: 1.2rem;
+    }
 
-        .gem-send-btn {
-            height: 40px; padding: 0 16px; flex-shrink: 0; border: none; border-radius: 999px;
-            font-size: 0.84rem; font-weight: 900; color: #060913; cursor: pointer;
-            background: linear-gradient(135deg, #60a5fa, #c084fc, #22d3ee);
-        }
+    .close-btn {
+      padding: 6px 11px;
+      border-radius: 9px;
+    }
 
-        .preview-overlay {
-            position: fixed; inset: 0; background: #05070c; z-index: 200;
-            display: none; flex-direction: column;
-        }
+    .form-grid {
+      display: grid;
+      gap: 12px;
+    }
 
-        .preview-overlay.open { display: flex; }
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
 
-        .preview-bar {
-            display: flex; align-items: center; justify-content: space-between;
-            gap: 8px; flex-wrap: wrap; padding: 9px 14px;
-            background: #0d121f; border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-        }
+    label {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
 
-        .preview-title { font-size: 0.82rem; font-weight: 900; color: var(--gem-green); }
-        .preview-controls { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .detail-banner {
+      height: 130px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      font-size: 3.4rem;
+      margin-bottom: 14px;
+    }
 
-        .device-btn {
-            border: 1px solid rgba(255, 255, 255, 0.14); background: rgba(255, 255, 255, 0.05);
-            color: var(--text-primary); border-radius: 9px; padding: 5px 10px;
-            font-size: 0.74rem; font-weight: 800; cursor: pointer;
-        }
+    .detail-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin: 14px 0 18px;
+    }
 
-        .device-btn.active {
-            border-color: var(--gem-cyan); color: var(--gem-cyan); background: rgba(34, 211, 238, 0.14);
-        }
+    .detail-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      border-radius: 11px;
+      font-size: 0.86rem;
+    }
 
-        .close-preview-btn {
-            border: none; background: #ef4444; color: #fff;
-            border-radius: 9px; padding: 6px 12px; font-size: 0.75rem; font-weight: 900; cursor: pointer;
-        }
+    .detail-item span {
+      display: block;
+      color: var(--muted);
+      font-size: 0.76rem;
+    }
 
-        .preview-stage {
-            flex: 1; display: flex; align-items: stretch; justify-content: center;
-            background: #070a11; overflow: auto; -webkit-overflow-scrolling: touch;
-        }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 22px 0;
+      color: var(--muted);
+      font-size: 0.86rem;
+      text-align: center;
+    }
 
-        .preview-stage.mobile-mode { padding: 12px; align-items: center; }
-
-        .preview-frame {
-            width: 100%; height: 100%; border: none; background: #070910;
-            display: block; touch-action: manipulation;
-        }
-
-        .preview-stage.mobile-mode .preview-frame {
-            width: 395px; max-width: 100%; height: 100%;
-            border-radius: 26px; border: 2px solid rgba(34, 211, 238, 0.4);
-        }
-
-        .toast {
-            position: fixed; top: 14px; left: 50%; transform: translateX(-50%) translateY(-10px);
-            background: var(--bg-surface); color: var(--text-primary); border: 1px solid var(--border-glow);
-            padding: 7px 16px; border-radius: 999px; font-size: 0.78rem; font-weight: 800;
-            opacity: 0; pointer-events: none; transition: opacity 0.2s, transform 0.2s; z-index: 300;
-        }
-
-        .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
-    </style>
+    @media (max-width: 560px) {
+      .form-row-2,
+      .detail-list {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
 </head>
 <body>
-
-<section class="auth-screen" id="auth-screen">
-    <div class="auth-card">
-        <div class="auth-logo">✦</div>
-        <h1 class="auth-title">تسجيل الدخول</h1>
-        <p class="auth-sub">اكتب أي بريد إلكتروني وكلمة سر للدخول وحفظ مشاريعك</p>
-
-        <form id="login-form" onsubmit="handleDirectLogin(event)" style="display:flex;flex-direction:column;gap:12px;">
-            <div class="auth-field">
-                <label>البريد الإلكتروني</label>
-                <input type="text" class="auth-input" id="login-email" placeholder="example@gmail.com" required>
-            </div>
-            <div class="auth-field">
-                <label>كلمة السر</label>
-                <input type="password" class="auth-input" id="login-pass" placeholder="••••••••" required>
-            </div>
-            <button type="submit" class="auth-submit">دخول</button>
-        </form>
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <div class="brand-badge">🎮</div>
+        <span>Maher Games Hub</span>
+      </div>
+      <div class="nav-actions">
+        <button class="btn-primary" id="openAddModal">+ إضافة لعبة</button>
+        <button class="btn-download" id="downloadHtmlBtn">⬇ تحميل index.html</button>
+      </div>
     </div>
-</section>
+  </header>
 
-<div class="studio-shell" id="studio-shell">
-    <header class="top-nav">
+  <main class="container">
+    <section class="hero">
+      <div class="hero-box">
         <div>
-            <div class="brand-name">✦ AI صانع المواقع الذكي</div>
-            <div class="user-email-tag" id="logged-user-email"></div>
+          <h1>مكتبة ألعاب جاهزة للتحميل والنشر على GitHub</h1>
+          <p>
+            قائمة مدمجة مسبقاً من ألعاب متنوعة مع بحث فوري، تصفية حسب التصنيف، نافذة تفاصيل لكل لعبة، وإمكانية إضافة ألعاب جديدة وحفظها محلياً في متصفحك.
+          </p>
         </div>
-        <div class="nav-actions">
-            <button class="nav-btn save" type="button" onclick="saveCurrentProject()">💾 حفظ المشروع</button>
-            <button class="nav-btn delete" type="button" onclick="deleteCurrentProject()">🗑️ حذف المشروع</button>
-            <button class="enter-site-btn" id="top-enter-btn" style="display:none;" type="button" onclick="enterSitePreview()">🚀 دخول الموقع</button>
-            <button class="nav-btn" type="button" onclick="startNewProject()">+ جديد</button>
-            <button class="nav-btn" type="button" onclick="logoutUser()">خروج</button>
+        <div class="stats">
+          <div class="stat-pill">عدد الألعاب: <strong id="totalGamesCount">0</strong></div>
+          <div class="stat-pill">إجمالي التحميلات: <strong id="totalDownloadsCount">0</strong></div>
+          <div class="stat-pill">جاهز لـ: <strong>GitHub Pages</strong></div>
         </div>
-    </header>
+      </div>
+    </section>
 
-    <div class="projects-bar" id="projects-bar"></div>
+    <section class="controls">
+      <div class="search-row">
+        <div class="search-wrap">
+          <input
+            type="text"
+            id="searchInput"
+            class="search-input"
+            placeholder="ابحث عن اسم اللعبة أو الوصف..."
+          />
+        </div>
+        <div class="sort-wrap">
+          <select id="sortSelect">
+            <option value="popular">الأكثر تحميلاً</option>
+            <option value="name">الترتيب أبجدياً (أ - ي)</option>
+            <option value="newest">الأحدث إضافة</option>
+          </select>
+        </div>
+      </div>
+      <div class="categories" id="categoryBar"></div>
+    </section>
 
-    <div class="site-status-bar" id="site-status-bar">
-        <div id="site-status-text"></div>
-        <button class="enter-site-btn" type="button" onclick="enterSitePreview()">🚀 دخول الموقع</button>
+    <section class="grid" id="gamesGrid"></section>
+  </main>
+
+  <!-- Modal: Add Game -->
+  <div class="modal-backdrop" id="addModal">
+    <div class="modal">
+      <div class="modal-head">
+        <h2>إضافة لعبة جديدة</h2>
+        <button class="close-btn" data-close="addModal">✕</button>
+      </div>
+      <form id="addGameForm" class="form-grid">
+        <div>
+          <label for="gameTitle">اسم اللعبة *</label>
+          <input id="gameTitle" type="text" required placeholder="مثال: Super Drift 3D" />
+        </div>
+        <div class="form-row-2">
+          <div>
+            <label for="gameCategory">التصنيف *</label>
+            <select id="gameCategory" required>
+              <option value="أكشن">أكشن</option>
+              <option value="سباقات">سباقات</option>
+              <option value="ألغاز">ألغاز</option>
+              <option value="مغامرات">مغامرات</option>
+              <option value="رياضة">رياضة</option>
+            </select>
+          </div>
+          <div>
+            <label for="gameSize">الحجم *</label>
+            <input id="gameSize" type="text" required placeholder="مثال: 420 MB" />
+          </div>
+        </div>
+        <div class="form-row-2">
+          <div>
+            <label for="gamePlatform">المنصة *</label>
+            <input id="gamePlatform" type="text" required value="Windows / Android" />
+          </div>
+          <div>
+            <label for="gameIcon">أيقونة (Emoji)</label>
+            <input id="gameIcon" type="text" value="🕹️" maxlength="4" />
+          </div>
+        </div>
+        <div>
+          <label for="gameUrl">رابط التحميل المباشر أو الصفحة *</label>
+          <input id="gameUrl" type="url" required placeholder="https://example.com/game" />
+        </div>
+        <div>
+          <label for="gameDesc">وصف مختصر *</label>
+          <textarea id="gameDesc" rows="3" required placeholder="اكتب وصفاً قصيراً ومشوقاً للعبة..."></textarea>
+        </div>
+        <button type="submit" class="btn-primary">حفظ اللعبة في القائمة</button>
+      </form>
     </div>
+  </div>
 
-    <main class="chat-feed" id="chat-feed"></main>
-
-    <div class="prompt-dock">
-        <div class="img-strip" id="img-strip">
-            <img class="img-thumb" id="img-thumb" src="" alt="صورة مرجعية">
-            <div class="img-caption" id="img-caption">صورة مرفقة جاهزة</div>
-            <button class="remove-img-btn" type="button" onclick="clearAttachedImage()">إزالة</button>
-        </div>
-
-        <div class="dock-row">
-            <input type="file" id="img-file-input" accept="image/*" hidden onchange="onImageSelected(event)">
-            <button class="img-pick-btn" type="button" onclick="document.getElementById('img-file-input').click()">🖼️</button>
-            <textarea
-                class="gem-textarea"
-                id="prompt-box"
-                rows="1"
-                placeholder="اكتب وصف الموقع أو التعديل (مثلاً: سوي موقع سؤال وجواب وخلي خلفية الموقع هذي الصورة)..."
-                oninput="resizeBox(this)"
-                onkeydown="onPromptKey(event)"
-            ></textarea>
-            <button class="gem-send-btn" type="button" onclick="handleUserRequest()">بناء ✦</button>
-        </div>
+  <!-- Modal: Game Details -->
+  <div class="modal-backdrop" id="detailModal">
+    <div class="modal">
+      <div class="modal-head">
+        <h2 id="detailTitle">تفاصيل اللعبة</h2>
+        <button class="close-btn" data-close="detailModal">✕</button>
+      </div>
+      <div id="detailContent"></div>
     </div>
-</div>
+  </div>
 
-<div class="preview-overlay" id="preview-overlay">
-    <div class="preview-bar">
-        <div class="preview-title">🟢 معاينة الموقع الحية (قبل النشر)</div>
-        <div class="preview-controls">
-            <button class="device-btn active" id="btn-desktop" type="button" onclick="setPreviewDevice('desktop')">💻 شاشة كاملة</button>
-            <button class="device-btn" id="btn-mobile" type="button" onclick="setPreviewDevice('mobile')">📱 وضع الجوال</button>
-            <button class="device-btn" type="button" onclick="downloadGeneratedSite()">⬇ تحميل للنشر</button>
-            <button class="close-preview-btn" type="button" onclick="closeSitePreview()">✕ رجوع للتعديل</button>
-        </div>
+  <footer>
+    <div class="container">
+      تم إنشاؤه ليكون ملف <code>index.html</code> واحداً متكاملاً للرفع السريع على GitHub Pages.
     </div>
-    <div class="preview-stage" id="preview-stage">
-        <iframe class="preview-frame" id="preview-frame" title="معاينة الموقع"></iframe>
-    </div>
-</div>
+  </footer>
 
-<div class="toast" id="toast"></div>
+  <script>
+    const STORAGE_KEY = "maher_games_hub_v1";
 
-<script>
-    const USERS_DB_KEY = 'ai_studio_users_v8';
-    const SESSION_KEY = 'ai_studio_session_v8';
+    const DEFAULT_GAMES = [
+      {
+        id: "g-1",
+        title: "0 A.D. Empires Ascendant",
+        category: "مغامرات",
+        size: "1.4 GB",
+        platform: "Windows / macOS / Linux",
+        icon: "⚔️",
+        gradient: "linear-gradient(135deg, #7c3aed, #2563eb)",
+        downloads: 1480,
+        url: "https://play0ad.com/",
+        desc: "لعبة استراتيجية تاريخية مجانية مفتوحة المصدر لبناء الحضارات وخوض المعارك البرية والبحرية."
+      },
+      {
+        id: "g-2",
+        title: "SuperTuxKart",
+        category: "سباقات",
+        size: "680 MB",
+        platform: "Windows / Android / Linux",
+        icon: "🏎️",
+        gradient: "linear-gradient(135deg, #06b6d4, #10b981)",
+        downloads: 2310,
+        url: "https://supertuxkart.net/",
+        desc: "سباق سيارات كارت سريع وممتع يضم حلبات متنوعة وأطوار لعب فردية وجماعية."
+      },
+      {
+        id: "g-3",
+        title: "Mindustry",
+        category: "أكشن",
+        size: "95 MB",
+        platform: "Windows / Android / Web",
+        icon: "🏭",
+        gradient: "linear-gradient(135deg, #f59e0b, #ef4444)",
+        downloads: 1920,
+        url: "https://anuke.itch.io/mindustry",
+        desc: "لعبة دفاع عن الأبراج وإدارة خطوط الإنتاج والموارد مع موجات هجوم متصاعدة."
+      },
+      {
+        id: "g-4",
+        title: "2048 Classic Edition",
+        category: "ألغاز",
+        size: "12 MB",
+        platform: "Web / Mobile",
+        icon: "🧩",
+        gradient: "linear-gradient(135deg, #8b5cf6, #ec4899)",
+        downloads: 3450,
+        url: "https://play2048.co/",
+        desc: "لعبة ذكاء وأرقام تعتمد على دمج البلاطات للوصول إلى الرقم 2048 بأقل عدد من الحركات."
+      },
+      {
+        id: "g-5",
+        title: "Battle for Wesnoth",
+        category: "مغامرات",
+        size: "520 MB",
+        platform: "Windows / macOS / Linux",
+        icon: "🛡️",
+        gradient: "linear-gradient(135deg, #14b8a6, #3b82f6)",
+        downloads: 980,
+        url: "https://www.wesnoth.org/",
+        desc: "لعبة استراتيجية وتكتيك قائمة على الأدوار في عالم خيالي مليء بالحملات والوحدات المتنوعة."
+      },
+      {
+        id: "g-6",
+        title: "Veloren",
+        category: "مغامرات",
+        size: "1.9 GB",
+        platform: "Windows / macOS / Linux",
+        icon: "🌲",
+        gradient: "linear-gradient(135deg, #10b981, #047857)",
+        downloads: 1275,
+        url: "https://veloren.net/",
+        desc: "عالم مفتوح ثلاثي الأبعاد بأسلوب RPG لاستكشاف الكهوف والغابات وخوض المغامرات."
+      },
+      {
+        id: "g-7",
+        title: "Xonotic",
+        category: "أكشن",
+        size: "1.1 GB",
+        platform: "Windows / macOS / Linux",
+        icon: "🎯",
+        gradient: "linear-gradient(135deg, #ef4444, #9333ea)",
+        downloads: 1640,
+        url: "https://www.xonotic.org/",
+        desc: "لعبة تصويب سريعة الإيقاع تعتمد على الحركة الرشيقة والأسلحة المتنوعة في ساحات تنافسية."
+      },
+      {
+        id: "g-8",
+        title: "Shattered Pixel Dungeon",
+        category: "ألغاز",
+        size: "48 MB",
+        platform: "Android / Windows / iOS",
+        icon: "🗝️",
+        gradient: "linear-gradient(135deg, #d97706, #7c2d12)",
+        downloads: 2790,
+        url: "https://shatteredpixel.com/",
+        desc: "مغامرة استكشاف زنزانات بأسلوب Roguelike مع مستويات متجددة واختيارات استراتيجية عميقة."
+      },
+      {
+        id: "g-9",
+        title: "Hedgewars",
+        category: "رياضة",
+        size: "240 MB",
+        platform: "Windows / macOS / Linux",
+        icon: "🦔",
+        gradient: "linear-gradient(135deg, #22c55e, #06b6d4)",
+        downloads: 860,
+        url: "https://www.hedgewars.org/",
+        desc: "معارك قنافذ ممتعة تعتمد على زاوية التصويب وقوة الرياح والأدوات الطريفة."
+      },
+      {
+        id: "g-10",
+        title: "Endless Sky",
+        category: "مغامرات",
+        size: "175 MB",
+        platform: "Windows / macOS / Linux",
+        icon: "🚀",
+        gradient: "linear-gradient(135deg, #3b82f6, #6366f1)",
+        downloads: 1130,
+        url: "https://endless-sky.github.io/",
+        desc: "استكشاف الفضاء والتجارة والقتال بين النجوم مع إمكانية تطوير أسطول سفنك الخاص."
+      }
+    ];
 
-    let currentUserEmail = null;
-    let currentProjectId = null;
-    let pendingImage = null;
-
-    const DEFAULT_SITE = {
-        created: false,
-        mode: 'general',
-        title: 'موقعي الذكي',
-        subtitle: 'موقع تفاعلي مصمم خصيصاً لك.',
-        badge: '✨ إصدار 2026',
-        accent: '#38bdf8',
-        accent2: '#c084fc',
-        bgImage: '',
-        heroImage: '',
-        primaryBtnText: 'ابدأ الآن',
-        scriptBox: '',
-        features: [],
-        footerText: 'جميع الحقوق محفوظة © 2026'
-    };
+    const CATEGORIES = ["الكل", "أكشن", "سباقات", "ألغاز", "مغامرات", "رياضة"];
 
     let state = {
-        site: JSON.parse(JSON.stringify(DEFAULT_SITE)),
-        messages: []
+      games: loadGames(),
+      category: "الكل",
+      search: "",
+      sort: "popular"
     };
 
-    function getUsersDB() {
-        try { return JSON.parse(localStorage.getItem(USERS_DB_KEY) || '{}'); }
-        catch { return {}; }
-    }
-
-    function saveUsersDB(db) {
-        localStorage.setItem(USERS_DB_KEY, JSON.stringify(db));
-    }
-
-    function showToast(msg) {
-        const t = document.getElementById('toast');
-        t.textContent = msg;
-        t.classList.add('show');
-        clearTimeout(showToast._timer);
-        showToast._timer = setTimeout(() => t.classList.remove('show'), 2300);
-    }
-
-    function handleDirectLogin(e) {
-        e.preventDefault();
-        const email = document.getElementById('login-email').value.trim().toLowerCase();
-        const pass = document.getElementById('login-pass').value;
-        if (!email) return;
-
-        const db = getUsersDB();
-        if (!db[email]) {
-            db[email] = { password: pass, projects: [] };
-            saveUsersDB(db);
+    function loadGames() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed) && parsed.length > 0) return parsed;
         }
-        enterStudioForUser(email);
+      } catch (e) {
+        console.warn("Storage unavailable:", e);
+      }
+      return [...DEFAULT_GAMES];
     }
 
-    function enterStudioForUser(email) {
-        currentUserEmail = email;
-        localStorage.setItem(SESSION_KEY, email);
-        document.getElementById('auth-screen').style.display = 'none';
-        document.getElementById('studio-shell').classList.add('active');
-        document.getElementById('logged-user-email').textContent = email;
-
-        const db = getUsersDB();
-        const projects = db[email]?.projects || [];
-        if (projects.length > 0) loadProjectById(projects[0].id);
-        else startNewProject(true);
-        renderSavedProjectsBar();
+    function saveGames() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state.games));
+      } catch (e) {
+        console.warn("Could not save games:", e);
+      }
     }
 
-    function logoutUser() {
-        localStorage.removeItem(SESSION_KEY);
-        currentUserEmail = null;
-        currentProjectId = null;
-        document.getElementById('studio-shell').classList.remove('active');
-        document.getElementById('auth-screen').style.display = 'flex';
+    function renderCategories() {
+      const bar = document.getElementById("categoryBar");
+      bar.innerHTML = CATEGORIES.map(
+        (cat) => `
+          <button class="cat-btn ${state.category === cat ? "active" : ""}" data-cat="${cat}">
+            ${cat}
+          </button>
+        `
+      ).join("");
+
+      bar.querySelectorAll(".cat-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.category = btn.dataset.cat;
+          renderCategories();
+          renderGames();
+        });
+      });
     }
 
-    function saveCurrentProject() {
-        if (!currentUserEmail) return;
-        const db = getUsersDB();
-        if (!db[currentUserEmail]) db[currentUserEmail] = { password: '', projects: [] };
+    function getFilteredGames() {
+      const q = state.search.trim().toLowerCase();
+      let list = state.games.filter((g) => {
+        const matchCat = state.category === "الكل" || g.category === state.category;
+        const matchText =
+          !q ||
+          g.title.toLowerCase().includes(q) ||
+          g.desc.toLowerCase().includes(q) ||
+          g.category.toLowerCase().includes(q);
+        return matchCat && matchText;
+      });
 
-        const projId = currentProjectId || ('proj_' + Date.now());
-        currentProjectId = projId;
+      if (state.sort === "popular") {
+        list.sort((a, b) => b.downloads - a.downloads);
+      } else if (state.sort === "name") {
+        list.sort((a, b) => a.title.localeCompare(b.title, "ar"));
+      } else if (state.sort === "newest") {
+        list = [...list].reverse();
+      }
 
-        const projectData = {
-            id: projId,
-            name: state.site.title || 'مشروع بدون اسم',
-            site: state.site,
-            messages: state.messages.slice(-15).map(m => ({ ...m, image: null }))
-        };
-
-        const list = db[currentUserEmail].projects;
-        const idx = list.findIndex(p => p.id === projId);
-        if (idx >= 0) list[idx] = projectData;
-        else list.unshift(projectData);
-
-        try {
-            saveUsersDB(db);
-            renderSavedProjectsBar();
-            showToast(`💾 تم حفظ المشروع «${projectData.name}»`);
-        } catch {
-            projectData.site.bgImage = '';
-            projectData.site.heroImage = '';
-            saveUsersDB(db);
-            renderSavedProjectsBar();
-            showToast('💾 تم حفظ المشروع');
-        }
+      return list;
     }
 
-    function deleteCurrentProject() {
-        if (!currentUserEmail) return;
-        const db = getUsersDB();
-        if (db[currentUserEmail] && currentProjectId) {
-            db[currentUserEmail].projects = db[currentUserEmail].projects.filter(p => p.id !== currentProjectId);
-            saveUsersDB(db);
-        }
-        startNewProject(true);
-        renderSavedProjectsBar();
-        showToast('🗑️ تم حذف المشروع');
+    function updateStats() {
+      document.getElementById("totalGamesCount").textContent = state.games.length;
+      const totalDl = state.games.reduce((sum, g) => sum + (Number(g.downloads) || 0), 0);
+      document.getElementById("totalDownloadsCount").textContent = totalDl.toLocaleString("en-US");
     }
 
-    function loadProjectById(projId) {
-        const db = getUsersDB();
-        const proj = db[currentUserEmail]?.projects.find(p => p.id === projId);
-        if (!proj) return;
-        currentProjectId = proj.id;
-        state = {
-            site: { ...DEFAULT_SITE, ...proj.site },
-            messages: proj.messages?.length ? proj.messages : getWelcomeMessages()
-        };
-        updateTopBars();
-        renderSavedProjectsBar();
-        renderMessages();
+    function escapeHtml(str = "") {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
     }
 
-    function startNewProject(silent = false) {
-        currentProjectId = null;
-        clearAttachedImage();
-        state = {
-            site: JSON.parse(JSON.stringify(DEFAULT_SITE)),
-            messages: getWelcomeMessages()
-        };
-        updateTopBars();
-        renderSavedProjectsBar();
-        renderMessages();
-        if (!silent) showToast('بدأ مشروع جديد');
+    function renderGames() {
+      updateStats();
+      const grid = document.getElementById("gamesGrid");
+      const list = getFilteredGames();
+
+      if (!list.length) {
+        grid.innerHTML = `
+          <div class="empty">
+            <h3>لا توجد ألعاب مطابقة لبحثك</h3>
+            <p>جرّب تغيير كلمة البحث أو اختيار تصنيف آخر.</p>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = list
+        .map(
+          (game) => `
+          <article class="card">
+            <div class="thumb" style="background: ${game.gradient || "linear-gradient(135deg, #7c3aed, #06b6d4)"}">
+              <span class="badge-cat">${escapeHtml(game.category)}</span>
+              <span class="badge-size">${escapeHtml(game.size)}</span>
+              <span>${escapeHtml(game.icon || "🎮")}</span>
+            </div>
+            <div class="card-body">
+              <h3 class="card-title">${escapeHtml(game.title)}</h3>
+              <p class="card-desc">${escapeHtml(game.desc)}</p>
+              <div class="card-meta">
+                <span>${escapeHtml(game.platform)}</span>
+                <span>⬇ ${Number(game.downloads || 0).toLocaleString("en-US")}</span>
+              </div>
+              <div class="card-actions">
+                <a
+                  href="${escapeHtml(game.url)}"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-primary"
+                  data-download="${game.id}"
+                >
+                  تحميل اللعبة
+                </a>
+                <button data-detail="${game.id}" title="التفاصيل">التفاصيل</button>
+              </div>
+            </div>
+          </article>
+        `
+        )
+        .join("");
+
+      grid.querySelectorAll("[data-download]").forEach((link) => {
+        link.addEventListener("click", () => {
+          const id = link.dataset.download;
+          const target = state.games.find((g) => g.id === id);
+          if (target) {
+            target.downloads = (Number(target.downloads) || 0) + 1;
+            saveGames();
+            updateStats();
+            renderGames();
+          }
+        });
+      });
+
+      grid.querySelectorAll("[data-detail]").forEach((btn) => {
+        btn.addEventListener("click", () => openDetailModal(btn.dataset.detail));
+      });
     }
 
-    function renderSavedProjectsBar() {
-        const bar = document.getElementById('projects-bar');
-        const db = getUsersDB();
-        const projects = db[currentUserEmail]?.projects || [];
-        if (!projects.length) {
-            bar.classList.remove('show');
-            return;
-        }
-        bar.classList.add('show');
-        bar.innerHTML = `<span style="font-size:0.72rem;color:#94a3b8;font-weight:800;">مشاريعك:</span>` +
-            projects.map(p => `
-                <button type="button" class="proj-pill ${p.id === currentProjectId ? 'active' : ''}" onclick="loadProjectById('${p.id}')">
-                    📁 ${escapeHtml(p.name)}
-                </button>
-            `).join('');
+    function openModal(id) {
+      document.getElementById(id).classList.add("open");
     }
 
-    function getWelcomeMessages() {
-        return [
-            {
-                role: 'ai',
-                text: 'أعتذر منك على أي إعادة تحميل أو خطأ سابق، وتم إصلاحه بالكامل.\nاكتب وصف الموقع الذي تريده (مثلاً: «سوي موقع سؤال وجواب وخلي خلفية الموقع هذي الصورة»)، ثم اضغط «🚀 دخول الموقع» لتجربته والكتابة بداخله بدون أي إعادة تشغيل.',
-                hasSite: false,
-                image: null
-            }
-        ];
+    function closeModal(id) {
+      document.getElementById(id).classList.remove("open");
     }
 
-    function resizeBox(el) {
-        el.style.height = '40px';
-        el.style.height = Math.min(el.scrollHeight, 90) + 'px';
+    function openDetailModal(id) {
+      const game = state.games.find((g) => g.id === id);
+      if (!game) return;
+
+      document.getElementById("detailTitle").textContent = game.title;
+      document.getElementById("detailContent").innerHTML = `
+        <div class="detail-banner" style="background: ${game.gradient || "linear-gradient(135deg, #7c3aed, #06b6d4)"}">
+          ${escapeHtml(game.icon || "🎮")}
+        </div>
+        <p style="color: var(--muted); margin-bottom: 12px;">${escapeHtml(game.desc)}</p>
+        <div class="detail-list">
+          <div class="detail-item"><span>التصنيف</span><strong>${escapeHtml(game.category)}</strong></div>
+          <div class="detail-item"><span>الحجم</span><strong>${escapeHtml(game.size)}</strong></div>
+          <div class="detail-item"><span>المنصة</span><strong>${escapeHtml(game.platform)}</strong></div>
+          <div class="detail-item"><span>التحميلات</span><strong>${Number(game.downloads || 0).toLocaleString("en-US")}</strong></div>
+        </div>
+        <a
+          href="${escapeHtml(game.url)}"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-primary"
+          style="width: 100%;"
+          data-download="${game.id}"
+        >
+          الانتقال إلى صفحة التحميل
+        </a>
+      `;
+
+      const dlBtn = document.querySelector("#detailContent [data-download]");
+      if (dlBtn) {
+        dlBtn.addEventListener("click", () => {
+          game.downloads = (Number(game.downloads) || 0) + 1;
+          saveGames();
+          updateStats();
+          renderGames();
+        });
+      }
+
+      openModal("detailModal");
     }
 
-    function onPromptKey(e) {
-        if (e.key === 'Enter' && !e.shiftKey) {
-            e.preventDefault();
-            handleUserRequest();
-        }
-    }
+    document.getElementById("openAddModal").addEventListener("click", () => openModal("addModal"));
 
-    document.addEventListener('paste', (e) => {
-        const items = e.clipboardData && e.clipboardData.items;
-        if (!items) return;
-        for (const it of items) {
-            if (it.type.startsWith('image/')) {
-                const file = it.getAsFile();
-                if (file) processReferenceImage(file);
-                break;
-            }
-        }
+    document.querySelectorAll("[data-close]").forEach((btn) => {
+      btn.addEventListener("click", () => closeModal(btn.dataset.close));
     });
 
-    function onImageSelected(e) {
-        const file = e.target.files && e.target.files[0];
-        if (file) processReferenceImage(file);
-        e.target.value = '';
-    }
+    document.querySelectorAll(".modal-backdrop").forEach((backdrop) => {
+      backdrop.addEventListener("click", (e) => {
+        if (e.target === backdrop) backdrop.classList.remove("open");
+      });
+    });
 
-    function processReferenceImage(file) {
-        const reader = new FileReader();
-        reader.onload = () => {
-            const img = new Image();
-            img.onload = () => {
-                const maxSide = 960;
-                let w = img.width, h = img.height;
-                if (w > maxSide || h > maxSide) {
-                    const k = Math.min(maxSide / w, maxSide / h);
-                    w = Math.round(w * k);
-                    h = Math.round(h * k);
-                }
-                const canvas = document.createElement('canvas');
-                canvas.width = w;
-                canvas.height = h;
-                canvas.getContext('2d').drawImage(img, 0, 0, w, h);
-                pendingImage = { dataUrl: canvas.toDataURL('image/jpeg', 0.85) };
-                document.getElementById('img-thumb').src = pendingImage.dataUrl;
-                document.getElementById('img-caption').textContent = `تم إرفاق الصورة (${img.width}×${img.height})`;
-                document.getElementById('img-strip').classList.add('show');
-                showToast('✓ تم إرفاق الصورة');
-            };
-            img.src = reader.result;
-        };
-        reader.readAsDataURL(file);
-    }
+    document.getElementById("addGameForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const gradients = [
+        "linear-gradient(135deg, #7c3aed, #06b6d4)",
+        "linear-gradient(135deg, #ec4899, #8b5cf6)",
+        "linear-gradient(135deg, #10b981, #3b82f6)",
+        "linear-gradient(135deg, #f59e0b, #ec4899)"
+      ];
 
-    function clearAttachedImage() {
-        pendingImage = null;
-        document.getElementById('img-strip').classList.remove('show');
-        document.getElementById('img-thumb').src = '';
-    }
+      const newGame = {
+        id: "g-" + Date.now(),
+        title: document.getElementById("gameTitle").value.trim(),
+        category: document.getElementById("gameCategory").value,
+        size: document.getElementById("gameSize").value.trim(),
+        platform: document.getElementById("gamePlatform").value.trim(),
+        icon: document.getElementById("gameIcon").value.trim() || "🎮",
+        gradient: gradients[state.games.length % gradients.length],
+        downloads: 0,
+        url: document.getElementById("gameUrl").value.trim(),
+        desc: document.getElementById("gameDesc").value.trim()
+      };
 
-    function updateTopBars() {
-        const topBtn = document.getElementById('top-enter-btn');
-        const bar = document.getElementById('site-status-bar');
-        const txt = document.getElementById('site-status-text');
-        if (state.site.created) {
-            topBtn.style.display = 'inline-block';
-            bar.classList.add('show');
-            txt.innerHTML = `الموقع الجاهز للفحص: <strong>${escapeHtml(state.site.title)}</strong>`;
-        } else {
-            topBtn.style.display = 'none';
-            bar.classList.remove('show');
-        }
-    }
+      state.games.push(newGame);
+      saveGames();
+      renderGames();
+      e.target.reset();
+      closeModal("addModal");
+    });
 
-    function escapeHtml(s) {
-        return String(s || '')
-            .replace(/&/g, '&amp;')
-            .replace(/</g, '&lt;')
-            .replace(/>/g, '&gt;')
-            .replace(/"/g, '&quot;');
-    }
+    document.getElementById("searchInput").addEventListener("input", (e) => {
+      state.search = e.target.value;
+      renderGames();
+    });
 
-    function isQuestionOrComplaint(text) {
-        const t = text.trim();
-        return /(\?|؟)$/.test(t) || /^(ليه|ليش|كيف|وش|شو|ما|ماذا|متى|وين|أين|صلح|اصلح|ما يشتغل|ما يتكتب|مشكلة|ريس تارت|ريستارت)/.test(t);
-    }
+    document.getElementById("sortSelect").addEventListener("change", (e) => {
+      state.sort = e.target.value;
+      renderGames();
+    });
 
-    function applySmartPrompt(prompt, imgObj) {
-        const p = prompt.trim();
-        const low = p.toLowerCase();
-        const s = state.site;
-        const changes = [];
+    document.getElementById("downloadHtmlBtn").addEventListener("click", () => {
+      const htmlContent = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+      const blob = new Blob([htmlContent], { type: "text/html;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "index.html";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    });
 
-        const isQA = /(سؤال|اسأل|اسال|جواب|يجاوب|دردش|شات|ذكاء|ai|بوت)/.test(low);
-        const isScripts = /(سكربت|روبلوكس|delta|دلتا|mm2)/.test(low);
-        const wantsBgImage = /(خلفية|خلفيه|background|ورى|وراء)/.test(low);
-        const isNewStart = !s.created || /(موقع جديد|ابدأ من جديد|من الصفر)/.test(low);
-
-        if (isNewStart) {
-            Object.assign(s, JSON.parse(JSON.stringify(DEFAULT_SITE)));
-            s.created = true;
-        } else {
-            s.created = true;
-        }
-
-        if (isQA) {
-            s.mode = 'qa';
-            s.title = 'موقع سؤال وجواب';
-            s.subtitle = 'اكتب أي سؤال أو مسألة أو كلمة في الصندوق بالأسفل وسأرد عليك فوراً بدون إعادة تحميل.';
-            s.badge = '🤖 سؤال وجواب';
-            s.primaryBtnText = 'اكتب هنا الآن ↓';
-            s.features = [];
-            changes.push('إنشاء موقع سؤال وجواب مستقر بدون إعادة تحميل عند الكتابة');
-        } else if (isScripts && isNewStart) {
-            s.mode = 'scripts';
-            s.title = 'مركز السكربتات';
-            s.subtitle = 'انسخ كود السكربت مباشرة.';
-            s.badge = '🔥 سكربتات';
-            s.primaryBtnText = 'نسخ السكربت 📋';
-            s.scriptBox = 'loadstring(game:HttpGet("https://raw.githubusercontent.com/almastreh14345678-rgb/Vsv/refs/heads/main/Dhh"))()';
-            s.features = [];
-            changes.push('إنشاء موقع سكربتات');
-        }
-
-        if (imgObj) {
-            if (wantsBgImage || isQA) {
-                s.bgImage = imgObj.dataUrl;
-                s.heroImage = '';
-                changes.push('تعيين الصورة كخلفية كاملة للموقع');
-            } else {
-                s.heroImage = imgObj.dataUrl;
-                changes.push('إضافة الصورة داخل الموقع');
-            }
-        }
-
-        if (/أضف بطاقة|اضف بطاقة|أضف قسم|اضف قسم/.test(low)) {
-            const m = p.match(/(?:بطاقة|قسم)\s+["«]?([^"»\n،.]{2,30})["»]?/);
-            const t = m ? m[1].trim() : `قسم #${s.features.length + 1}`;
-            s.features.push({ icon: '✨', title: t, desc: 'قسم مضاف بناءً على طلبك.' });
-            changes.push(`إضافة قسم «${t}»`);
-        }
-
-        const nameMatch = p.match(/(?:اسمه|بعنوان|عنوانه|اسم الموقع)\s+["«]?([^"»\n،.]{2,35})["»]?/);
-        if (nameMatch) {
-            s.title = nameMatch[1].trim();
-            changes.push(`تعيين العنوان إلى «${s.title}»`);
-        }
-
-        if (!changes.length && !isQuestionOrComplaint(p)) {
-            s.features.push({ icon: '✨', title: p.slice(0, 28), desc: p });
-            changes.push('إضافة القسم المطلوب إلى الموقع');
-        }
-
-        return changes;
-    }
-
-    function buildSiteHTML() {
-        const s = state.site;
-        const bgStyle = s.bgImage
-            ? `background-image: linear-gradient(rgba(5, 8, 17, 0.55), rgba(5, 8, 17, 0.7)), url('${s.bgImage}'); background-size: cover; background-position: center;`
-            : `background: #060811; background-image: radial-gradient(circle at 20% 10%, ${s.accent}33, transparent 45%), radial-gradient(circle at 80% 25%, ${s.accent2}33, transparent 45%);`;
-
-        const qaBoxHtml = s.mode === 'qa' ? `
-            <section class="qa-studio">
-                <div class="qa-head">
-                    <span>🤖 اكتب أي سؤال أو أي شيء وسأرد عليك فوراً</span>
-                    <button type="button" id="qa-clear-btn">مسح</button>
-                </div>
-                <div class="qa-feed" id="qa-feed">
-                    <div class="msg ai">أهلاً بك! اكتب سؤالك أو مسألتك أو أي شيء في الأسفل واضغط إرسال.</div>
-                </div>
-                <div class="qa-form" id="qa-form">
-                    <input
-                        type="text"
-                        id="qa-input"
-                        autocomplete="off"
-                        autocorrect="off"
-                        autocapitalize="off"
-                        placeholder="اكتب هنا أي سؤال أو مسألة..."
-                    >
-                    <button type="button" id="qa-send-btn">إرسال ✦</button>
-                </div>
-            </section>
-        ` : '';
-
-        const heroImgHtml = s.heroImage ? `<div class="hero-media"><img src="${s.heroImage}" alt=""></div>` : '';
-
-        const scriptHtml = s.scriptBox ? `
-            <section class="script-box">
-                <div class="script-head">
-                    <span>⚡ كود السكربت</span>
-                    <button type="button" id="copy-sc-btn">📋 نسخ</button>
-                </div>
-                <pre id="sc-code">${escapeHtml(s.scriptBox)}</pre>
-            </section>
-        ` : '';
-
-        const featuresHtml = s.features.length ? `
-            <section class="grid">${s.features.map(f => `
-                <div class="card">
-                    <div class="icon">${escapeHtml(f.icon)}</div>
-                    <h3>${escapeHtml(f.title)}</h3>
-                    <p>${escapeHtml(f.desc)}</p>
-                </div>
-            `).join('')}</section>
-        ` : '';
-
-        return `<!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>${escapeHtml(s.title)}</title>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-<style>
-*{box-sizing:border-box;margin:0;padding:0;font-family:'Cairo',sans-serif}
-html,body{touch-action:manipulation}
-body{${bgStyle}color:#f8fafc;min-height:100vh;padding:20px 15px 44px}
-.wrap{max-width:920px;margin:0 auto;display:flex;flex-direction:column;gap:20px}
-header{display:flex;align-items:center;justify-content:space-between;padding:12px 18px;border-radius:18px;background:rgba(12,17,30,.68);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.14)}
-.logo{font-weight:900;font-size:1.05rem;background:linear-gradient(90deg,#fff,${s.accent},${s.accent2});-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-.badge{font-size:.75rem;font-weight:800;padding:4px 12px;border-radius:999px;background:${s.accent}28;color:${s.accent};border:1px solid ${s.accent}55}
-.hero{text-align:center;padding:28px 18px;border-radius:24px;background:rgba(12,17,30,.62);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.15)}
-.hero h1{font-size:clamp(1.6rem,4vw,2.35rem);font-weight:900;margin-bottom:8px;background:linear-gradient(90deg,#fff,${s.accent},${s.accent2});-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-.hero p{color:#e2e8f0;max-width:600px;margin:0 auto 16px;line-height:1.7;font-size:.93rem}
-.hero-media{max-width:480px;margin:0 auto 16px;border-radius:16px;overflow:hidden;border:1px solid ${s.accent}66}
-.hero-media img{width:100%;max-height:240px;object-fit:cover;display:block}
-.cta{border:none;border-radius:14px;padding:10px 22px;font-size:.9rem;font-weight:900;cursor:pointer;background:linear-gradient(135deg,${s.accent},${s.accent2});color:#040812}
-.qa-studio{background:rgba(10,14,26,.82);backdrop-filter:blur(16px);border:1px solid ${s.accent}55;border-radius:22px;padding:16px;display:flex;flex-direction:column;gap:12px}
-.qa-head{display:flex;justify-content:space-between;align-items:center;font-weight:900;font-size:.9rem;color:${s.accent}}
-.qa-head button{border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);color:#cbd5e1;border-radius:9px;padding:4px 10px;font-size:.74rem;cursor:pointer}
-.qa-feed{display:flex;flex-direction:column;gap:9px;max-height:310px;overflow-y:auto;padding:4px;-webkit-overflow-scrolling:touch}
-.msg{padding:11px 14px;border-radius:15px;font-size:.9rem;line-height:1.65;max-width:88%;white-space:pre-wrap}
-.msg.user{align-self:flex-start;background:rgba(192,132,252,.22);border:1px solid rgba(192,132,252,.4);color:#fff}
-.msg.ai{align-self:flex-end;background:rgba(30,41,59,.88);border:1px solid rgba(56,189,248,.35);color:#f1f5f9}
-.qa-form{display:flex;gap:8px;align-items:center}
-.qa-form input{
-    flex:1;min-width:0;
-    background:#090d1a;
-    border:1.5px solid ${s.accent}88;
-    border-radius:13px;
-    padding:12px 14px;
-    color:#ffffff;
-    font-size:16px;
-    outline:none;
-}
-.qa-form input:focus{border-color:${s.accent2};box-shadow:0 0 0 3px ${s.accent}28}
-.qa-form button{border:none;border-radius:13px;padding:12px 18px;background:linear-gradient(135deg,${s.accent},${s.accent2});color:#040812;font-weight:900;cursor:pointer;font-size:.88rem;flex-shrink:0}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
-.card{background:rgba(12,17,30,.66);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:18px}
-.card .icon{font-size:1.4rem;margin-bottom:8px}
-.card h3{font-size:1rem;font-weight:800;margin-bottom:6px;color:#fff}
-.card p{font-size:.84rem;color:#cbd5e1;line-height:1.6}
-.script-box{background:rgba(7,10,20,.85);border:1px solid ${s.accent}55;border-radius:16px;overflow:hidden}
-.script-head{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;border-bottom:1px solid rgba(255,255,255,.1);font-weight:800;color:${s.accent}}
-.script-head button{border:none;border-radius:8px;padding:5px 12px;background:${s.accent};color:#040812;font-weight:900;cursor:pointer}
-pre{padding:12px;direction:ltr;text-align:left;overflow-x:auto;font-family:monospace;font-size:.8rem}
-footer{text-align:center;color:#cbd5e1;font-size:.8rem;padding-top:6px}
-</style>
-</head>
-<body>
-<div class="wrap">
-    <header>
-        <div class="logo">${escapeHtml(s.title)}</div>
-        <span class="badge">${escapeHtml(s.badge)}</span>
-    </header>
-    <section class="hero">
-        <h1>${escapeHtml(s.title)}</h1>
-        <p>${escapeHtml(s.subtitle)}</p>
-        ${heroImgHtml}
-        <button class="cta" type="button" id="hero-cta-btn">${escapeHtml(s.primaryBtnText)}</button>
-    </section>
-    ${qaBoxHtml}
-    ${featuresHtml}
-    ${scriptHtml}
-    <footer>${escapeHtml(s.footerText)}</footer>
-</div>
-<script>
-(function(){
-    var inp = document.getElementById('qa-input');
-    var sendBtn = document.getElementById('qa-send-btn');
-    var clearBtn = document.getElementById('qa-clear-btn');
-    var feed = document.getElementById('qa-feed');
-    var ctaBtn = document.getElementById('hero-cta-btn');
-    var copyBtn = document.getElementById('copy-sc-btn');
-
-    if(ctaBtn){
-        ctaBtn.addEventListener('click', function(){
-            if(inp){ inp.focus(); }
-        });
-    }
-    if(copyBtn){
-        copyBtn.addEventListener('click', function(){
-            var sc = document.getElementById('sc-code');
-            if(sc && navigator.clipboard){ navigator.clipboard.writeText(sc.textContent); }
-            alert('تم نسخ كود السكربت!');
-        });
-    }
-    if(clearBtn && feed){
-        clearBtn.addEventListener('click', function(){
-            feed.innerHTML = '<div class="msg ai">تم المسح. اكتب ما تريد في الأسفل!</div>';
-        });
-    }
-
-    function addBubble(cls, txt){
-        if(!feed) return;
-        var d = document.createElement('div');
-        d.className = 'msg ' + cls;
-        d.textContent = txt;
-        feed.appendChild(d);
-        feed.scrollTop = feed.scrollHeight;
-    }
-
-    function simpleCalc(expr){
-        var clean = expr.replace(/[^0-9+\-*/().]/g, '');
-        if(!clean) return null;
-        var tokens = clean.match(/(\d+(?:\.\d+)?|[+\-*/()])/g);
-        if(!tokens || tokens.length < 3) return null;
-        var total = parseFloat(tokens[0]);
-        if(isNaN(total)) return null;
-        for(var i = 1; i < tokens.length - 1; i += 2){
-            var op = tokens[i];
-            var num = parseFloat(tokens[i+1]);
-            if(isNaN(num)) return null;
-            if(op === '+') total += num;
-            else if(op === '-') total -= num;
-            else if(op === '*') total *= num;
-            else if(op === '/') total = num !== 0 ? total / num : NaN;
-        }
-        return isFinite(total) ? total : null;
-    }
-
-    function replyToInput(q){
-        var norm = q
-            .replace(/[٠-٩]/g, function(ch){ return String('٠١٢٣٤٥٦٧٨٩'.indexOf(ch)); })
-            .replace(/×/g, '*')
-            .replace(/÷/g, '/');
-        var calcRes = simpleCalc(norm);
-        if(calcRes !== null){
-            return 'الجواب هو: ' + calcRes;
-        }
-        var low = q.toLowerCase();
-        if(/وقت|ساعة|تاريخ|اليوم/.test(low)){
-            return 'الوقت والتاريخ الحالي: ' + new Date().toLocaleString('ar-SA');
-        }
-        if(/اسمك|من انت|من أنت/.test(low)){
-            return 'أنا المساعد المدمج في هذا الموقع.';
-        }
-        return 'تم استلام نصك («' + q + '»):\\nالجواب: هذا رد فوري داخل الموقع بدون إعادة تحميل.';
-    }
-
-    function submitNow(){
-        if(!inp) return;
-        var q = inp.value.trim();
-        if(!q){ inp.focus(); return; }
-        addBubble('user', q);
-        inp.value = '';
-        addBubble('ai', replyToInput(q));
-    }
-
-    if(sendBtn){
-        sendBtn.addEventListener('click', submitNow);
-    }
-    if(inp){
-        inp.addEventListener('keydown', function(ev){
-            if(ev.key === 'Enter'){
-                ev.preventDefault();
-                submitNow();
-            }
-        });
-    }
-})();
-<\/script>
-</body>
-</html>`;
-    }
-
-    function handleUserRequest() {
-        const box = document.getElementById('prompt-box');
-        const text = box.value.trim();
-        const imgSnap = pendingImage ? { ...pendingImage } : null;
-
-        if (!text && !imgSnap) {
-            showToast('اكتب وصف الموقع أو ارفع صورة أولاً');
-            return;
-        }
-
-        const effectivePrompt = text || 'خلي خلفية الموقع هذي الصورة';
-        state.messages.push({ role: 'user', text: effectivePrompt, hasSite: false, image: imgSnap ? imgSnap.dataUrl : null });
-        box.value = '';
-        box.style.height = '40px';
-        clearAttachedImage();
-
-        const changes = applySmartPrompt(effectivePrompt, imgSnap);
-        const replyText = changes.length
-            ? 'أعتذر منك على أي إعادة تحميل أو خطأ سابق، وتم تحديث الموقع بنجاح:\n• ' + changes.join('\n• ')
-            : 'أعتذر منك؛ تم استلام سؤالك ولم أضفه كبطاقة. إذا أردت تعديل الموقع اكتب مثل: «أضف قسم...» أو «غير العنوان إلى...».';
-
-        state.messages.push({
-            role: 'ai',
-            text: replyText,
-            hasSite: state.site.created,
-            image: null
-        });
-
-        updateTopBars();
-        renderMessages();
-    }
-
-    function enterSitePreview() {
-        if (!state.site.created) {
-            showToast('أنشئ موقعاً أولاً');
-            return;
-        }
-        const frame = document.getElementById('preview-frame');
-        frame.onload = null;
-        frame.srcdoc = buildSiteHTML();
-        document.getElementById('preview-overlay').classList.add('open');
-    }
-
-    function closeSitePreview() {
-        document.getElementById('preview-overlay').classList.remove('open');
-    }
-
-    function setPreviewDevice(mode) {
-        const stage = document.getElementById('preview-stage');
-        document.getElementById('btn-desktop').classList.toggle('active', mode === 'desktop');
-        document.getElementById('btn-mobile').classList.toggle('active', mode === 'mobile');
-        stage.classList.toggle('mobile-mode', mode === 'mobile');
-    }
-
-    function downloadGeneratedSite() {
-        const blob = new Blob([buildSiteHTML()], { type: 'text/html;charset=utf-8' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = 'index.html';
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-        URL.revokeObjectURL(url);
-        showToast('تم تحميل ملف index.html');
-    }
-
-    function renderMessages() {
-        const feed = document.getElementById('chat-feed');
-        feed.innerHTML = state.messages.map((m) => {
-            const isUser = m.role === 'user';
-            const imgHtml = m.image ? `<img class="turn-img" src="${m.image}" alt="صورة مرفقة">` : '';
-            const actions = m.hasSite ? `
-                <div class="site-card-actions">
-                    <button class="btn-launch" type="button" onclick="enterSitePreview()">🚀 دخول الموقع</button>
-                    <button class="btn-secondary" type="button" onclick="saveCurrentProject()">💾 حفظ المشروع</button>
-                    <button class="btn-secondary" type="button" onclick="downloadGeneratedSite()">⬇ تحميل</button>
-                </div>
-            ` : '';
-
-            return `
-                <div class="turn ${isUser ? 'user' : 'ai'}">
-                    <div class="turn-role">${isUser ? 'أنت' : '✦ AI صانع المواقع الذكي'}</div>
-                    ${imgHtml}
-                    <div class="turn-text">${escapeHtml(m.text)}</div>
-                    ${actions}
-                </div>
-            `;
-        }).join('');
-        feed.scrollTop = feed.scrollHeight;
-    }
-
-    (function initSession() {
-        const savedEmail = localStorage.getItem(SESSION_KEY);
-        const db = getUsersDB();
-        if (savedEmail && db[savedEmail]) {
-            enterStudioForUser(savedEmail);
-        }
-    })();
-</script>
-
+    renderCategories();
+    renderGames();
+  </script>
 </body>
 </html>
