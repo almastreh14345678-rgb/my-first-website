@@ -14,6 +14,7 @@
       --muted: #94a3b8;
       --accent: #7c3aed;
       --accent-2: #06b6d4;
+      --danger: #ef4444;
       --success: #10b981;
       --border: rgba(255, 255, 255, 0.09);
       --radius: 16px;
@@ -24,6 +25,7 @@
       box-sizing: border-box;
       margin: 0;
       padding: 0;
+      -webkit-tap-highlight-color: transparent;
     }
 
     body {
@@ -100,7 +102,7 @@
       align-items: center;
       justify-content: center;
       gap: 7px;
-      transition: transform 0.16s ease, background 0.2s ease, border-color 0.2s ease;
+      transition: transform 0.14s ease, background 0.18s ease, border-color 0.18s ease;
     }
 
     button:hover,
@@ -113,10 +115,18 @@
     .btn-primary {
       background: linear-gradient(135deg, var(--accent), #5b21b6);
       border-color: transparent;
+      color: #fff;
     }
 
     .btn-primary:hover {
       background: linear-gradient(135deg, #8b5cf6, #6d28d9);
+    }
+
+    .btn-success {
+      background: linear-gradient(135deg, #10b981, #059669);
+      border-color: transparent;
+      color: #041912;
+      font-weight: 700;
     }
 
     .btn-download {
@@ -127,28 +137,28 @@
     }
 
     .hero {
-      padding: 42px 0 24px;
+      padding: 36px 0 20px;
     }
 
     .hero-box {
       background: linear-gradient(145deg, rgba(21, 30, 48, 0.92), rgba(17, 24, 39, 0.92));
       border: 1px solid var(--border);
       border-radius: 22px;
-      padding: 28px;
+      padding: 26px;
       box-shadow: var(--shadow);
       display: grid;
-      gap: 20px;
+      gap: 18px;
     }
 
     .hero h1 {
-      font-size: clamp(1.55rem, 3.2vw, 2.35rem);
+      font-size: clamp(1.5rem, 3.2vw, 2.25rem);
       line-height: 1.25;
     }
 
     .hero p {
       color: var(--muted);
-      max-width: 740px;
-      font-size: 1rem;
+      max-width: 760px;
+      font-size: 0.98rem;
     }
 
     .stats {
@@ -171,7 +181,7 @@
     }
 
     .controls {
-      margin: 22px 0 24px;
+      margin: 20px 0 22px;
       display: grid;
       gap: 14px;
     }
@@ -255,11 +265,11 @@
     }
 
     .thumb {
-      height: 152px;
+      height: 148px;
       display: grid;
       place-items: center;
       position: relative;
-      font-size: 3.1rem;
+      font-size: 3rem;
       user-select: none;
     }
 
@@ -318,7 +328,7 @@
       justify-content: space-between;
       font-size: 0.8rem;
       color: var(--muted);
-      padding-top: 4px;
+      padding-top: 6px;
       border-top: 1px solid var(--border);
     }
 
@@ -343,7 +353,7 @@
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(3, 7, 18, 0.78);
+      background: rgba(3, 7, 18, 0.82);
       backdrop-filter: blur(6px);
       display: none;
       align-items: center;
@@ -401,12 +411,39 @@
       margin-bottom: 5px;
     }
 
+    .download-menu-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      margin: 12px 0 16px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .link-preview {
+      background: #090d16;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 0.82rem;
+      color: var(--accent-2);
+      word-break: break-all;
+      direction: ltr;
+      text-align: left;
+    }
+
+    .action-stack {
+      display: grid;
+      gap: 10px;
+    }
+
     .detail-banner {
-      height: 130px;
+      height: 125px;
       border-radius: 14px;
       display: grid;
       place-items: center;
-      font-size: 3.4rem;
+      font-size: 3.2rem;
       margin-bottom: 14px;
     }
 
@@ -429,6 +466,28 @@
       display: block;
       color: var(--muted);
       font-size: 0.76rem;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #10b981;
+      color: #041912;
+      font-weight: 700;
+      padding: 10px 18px;
+      border-radius: 999px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 90;
+      font-size: 0.9rem;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
     }
 
     footer {
@@ -467,7 +526,7 @@
         <div>
           <h1>مكتبة ألعاب جاهزة للتحميل والنشر على GitHub</h1>
           <p>
-            قائمة مدمجة مسبقاً من ألعاب متنوعة مع بحث فوري، تصفية حسب التصنيف، نافذة تفاصيل لكل لعبة، وإمكانية إضافة ألعاب جديدة وحفظها محلياً في متصفحك.
+            اضغط على زر <strong>تحميل اللعبة</strong> لفتح قائمة التحميل الخاصة باللعبة، ونسخ الرابط أو فتح صفحة التحميل الرسمية بسهولة.
           </p>
         </div>
         <div class="stats">
@@ -501,6 +560,17 @@
 
     <section class="grid" id="gamesGrid"></section>
   </main>
+
+  <!-- Modal: Download Menu -->
+  <div class="modal-backdrop" id="downloadModal">
+    <div class="modal">
+      <div class="modal-head">
+        <h2 id="dlModalTitle">قائمة تحميل اللعبة</h2>
+        <button class="close-btn" data-close="downloadModal">✕</button>
+      </div>
+      <div id="dlModalContent"></div>
+    </div>
+  </div>
 
   <!-- Modal: Add Game -->
   <div class="modal-backdrop" id="addModal">
@@ -541,7 +611,7 @@
           </div>
         </div>
         <div>
-          <label for="gameUrl">رابط التحميل المباشر أو الصفحة *</label>
+          <label for="gameUrl">رابط التحميل أو الصفحة *</label>
           <input id="gameUrl" type="url" required placeholder="https://example.com/game" />
         </div>
         <div>
@@ -564,14 +634,16 @@
     </div>
   </div>
 
+  <div class="toast" id="toast">تم النسخ بنجاح</div>
+
   <footer>
     <div class="container">
-      تم إنشاؤه ليكون ملف <code>index.html</code> واحداً متكاملاً للرفع السريع على GitHub Pages.
+      ملف <code>index.html</code> متكامل للرفع السريع على GitHub Pages.
     </div>
   </footer>
 
   <script>
-    const STORAGE_KEY = "maher_games_hub_v1";
+    const STORAGE_KEY = "maher_games_hub_v2";
 
     const DEFAULT_GAMES = [
       {
@@ -705,6 +777,13 @@
       sort: "popular"
     };
 
+    function showToast(msg = "تم النسخ بنجاح") {
+      const toast = document.getElementById("toast");
+      toast.textContent = msg;
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 2000);
+    }
+
     function loadGames() {
       try {
         const saved = localStorage.getItem(STORAGE_KEY);
@@ -730,7 +809,7 @@
       const bar = document.getElementById("categoryBar");
       bar.innerHTML = CATEGORIES.map(
         (cat) => `
-          <button class="cat-btn ${state.category === cat ? "active" : ""}" data-cat="${cat}">
+          <button type="button" class="cat-btn ${state.category === cat ? "active" : ""}" data-cat="${cat}">
             ${cat}
           </button>
         `
@@ -782,6 +861,53 @@
         .replace(/"/g, "&quot;");
     }
 
+    function openDownloadModal(id) {
+      const game = state.games.find((g) => g.id === id);
+      if (!game) return;
+
+      document.getElementById("dlModalTitle").textContent = `تحميل: ${game.title}`;
+      document.getElementById("dlModalContent").innerHTML = `
+        <div class="download-menu-box">
+          <div style="display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap; font-size:0.88rem;">
+            <span><strong>الحجم:</strong> ${escapeHtml(game.size)}</span>
+            <span><strong>المنصة:</strong> ${escapeHtml(game.platform)}</span>
+            <span><strong>التحميلات:</strong> ${Number(game.downloads || 0).toLocaleString("en-US")}</span>
+          </div>
+          <div class="link-preview">${escapeHtml(game.url)}</div>
+        </div>
+        <div class="action-stack">
+          <a
+            href="${escapeHtml(game.url)}"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-success"
+            id="confirmDownloadLink"
+          >
+            ⬇ فتح رابط التحميل الآن
+          </a>
+          <button type="button" id="copyGameUrlBtn">📋 نسخ رابط التحميل</button>
+        </div>
+      `;
+
+      document.getElementById("confirmDownloadLink").addEventListener("click", () => {
+        game.downloads = (Number(game.downloads) || 0) + 1;
+        saveGames();
+        updateStats();
+        renderGames();
+      });
+
+      document.getElementById("copyGameUrlBtn").addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(game.url);
+          showToast("تم نسخ رابط اللعبة");
+        } catch {
+          showToast("الرابط جاهز للنسخ");
+        }
+      });
+
+      openModal("downloadModal");
+    }
+
     function renderGames() {
       updateStats();
       const grid = document.getElementById("gamesGrid");
@@ -814,16 +940,10 @@
                 <span>⬇ ${Number(game.downloads || 0).toLocaleString("en-US")}</span>
               </div>
               <div class="card-actions">
-                <a
-                  href="${escapeHtml(game.url)}"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="btn btn-primary"
-                  data-download="${game.id}"
-                >
+                <button type="button" class="btn-primary" data-dl-menu="${game.id}">
                   تحميل اللعبة
-                </a>
-                <button data-detail="${game.id}" title="التفاصيل">التفاصيل</button>
+                </button>
+                <button type="button" data-detail="${game.id}" title="التفاصيل">التفاصيل</button>
               </div>
             </div>
           </article>
@@ -831,17 +951,8 @@
         )
         .join("");
 
-      grid.querySelectorAll("[data-download]").forEach((link) => {
-        link.addEventListener("click", () => {
-          const id = link.dataset.download;
-          const target = state.games.find((g) => g.id === id);
-          if (target) {
-            target.downloads = (Number(target.downloads) || 0) + 1;
-            saveGames();
-            updateStats();
-            renderGames();
-          }
-        });
+      grid.querySelectorAll("[data-dl-menu]").forEach((btn) => {
+        btn.addEventListener("click", () => openDownloadModal(btn.dataset.dlMenu));
       });
 
       grid.querySelectorAll("[data-detail]").forEach((btn) => {
@@ -873,27 +984,15 @@
           <div class="detail-item"><span>المنصة</span><strong>${escapeHtml(game.platform)}</strong></div>
           <div class="detail-item"><span>التحميلات</span><strong>${Number(game.downloads || 0).toLocaleString("en-US")}</strong></div>
         </div>
-        <a
-          href="${escapeHtml(game.url)}"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="btn btn-primary"
-          style="width: 100%;"
-          data-download="${game.id}"
-        >
-          الانتقال إلى صفحة التحميل
-        </a>
+        <button type="button" class="btn-primary" style="width: 100%;" id="detailOpenDlBtn">
+          فتح قائمة التحميل
+        </button>
       `;
 
-      const dlBtn = document.querySelector("#detailContent [data-download]");
-      if (dlBtn) {
-        dlBtn.addEventListener("click", () => {
-          game.downloads = (Number(game.downloads) || 0) + 1;
-          saveGames();
-          updateStats();
-          renderGames();
-        });
-      }
+      document.getElementById("detailOpenDlBtn").addEventListener("click", () => {
+        closeModal("detailModal");
+        openDownloadModal(game.id);
+      });
 
       openModal("detailModal");
     }
@@ -937,6 +1036,7 @@
       renderGames();
       e.target.reset();
       closeModal("addModal");
+      showToast("تمت إضافة اللعبة");
     });
 
     document.getElementById("searchInput").addEventListener("input", (e) => {
@@ -960,6 +1060,7 @@
       a.click();
       a.remove();
       URL.revokeObjectURL(url);
+      showToast("تم تنزيل index.html");
     });
 
     renderCategories();
