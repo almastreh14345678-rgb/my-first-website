@@ -1,22 +1,35 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Maher Games Hub — مركز تحميل الألعاب</title>
+  <title>Maher Games Hub — مكتبة الألعاب</title>
   <style>
     :root {
-      --bg: #090d16;
-      --bg-elev: #111827;
-      --card: #151e30;
-      --card-hover: #1b2740;
-      --text: #f3f6fc;
+      --bg: #f6f8fa;
+      --surface: #ffffff;
+      --surface-soft: #eef2f6;
+      --text: #0f172a;
+      --muted: #64748b;
+      --primary: #10b981;
+      --primary-dark: #059669;
+      --primary-soft: rgba(16, 185, 129, 0.12);
+      --border: #e2e8f0;
+      --shadow: 0 6px 24px rgba(15, 23, 42, 0.05);
+      --radius: 18px;
+    }
+
+    html[data-theme="dark"] {
+      --bg: #0b111b;
+      --surface: #131c2b;
+      --surface-soft: #1a2538;
+      --text: #f8fafc;
       --muted: #94a3b8;
-      --accent: #7c3aed;
-      --accent-2: #06b6d4;
-      --border: rgba(255, 255, 255, 0.09);
-      --radius: 16px;
-      --shadow: 0 14px 34px rgba(0, 0, 0, 0.42);
+      --primary: #10b981;
+      --primary-dark: #34d399;
+      --primary-soft: rgba(16, 185, 129, 0.16);
+      --border: rgba(255, 255, 255, 0.08);
+      --shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
     }
 
     * {
@@ -28,335 +41,389 @@
 
     body {
       font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
-      background:
-        radial-gradient(circle at 12% 10%, rgba(124, 58, 237, 0.22), transparent 36%),
-        radial-gradient(circle at 88% 12%, rgba(6, 182, 212, 0.18), transparent 34%),
-        var(--bg);
+      background: var(--bg);
       color: var(--text);
       min-height: 100vh;
       line-height: 1.6;
+      transition: background 0.2s ease, color 0.2s ease;
     }
 
     .container {
-      width: min(1180px, 92%);
+      width: min(860px, 92%);
       margin: 0 auto;
     }
 
+    /* Header */
     header {
       position: sticky;
       top: 0;
       z-index: 30;
-      backdrop-filter: blur(14px);
-      background: rgba(9, 13, 22, 0.82);
+      background: color-mix(in srgb, var(--surface) 88%, transparent);
+      backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
     }
 
-    .nav {
+    .topbar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
-      padding: 15px 0;
-      flex-wrap: wrap;
+      padding: 14px 0;
+      gap: 12px;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .icon-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      font-size: 1.05rem;
+    }
+
+    .icon-btn:hover {
+      background: var(--surface-soft);
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 9px;
       font-weight: 800;
-      font-size: 1.15rem;
+      font-size: 1.1rem;
     }
 
-    .brand-badge {
-      width: 40px;
-      height: 40px;
-      border-radius: 12px;
+    .brand-gem {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
       display: grid;
       place-items: center;
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      font-size: 1.2rem;
-      box-shadow: 0 8px 20px rgba(124, 58, 237, 0.35);
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-size: 1.05rem;
     }
 
-    button,
-    .btn {
-      border: 1px solid var(--border);
-      background: var(--bg-elev);
-      color: var(--text);
-      padding: 10px 15px;
-      border-radius: 11px;
-      font-size: 0.92rem;
-      font-weight: 600;
-      cursor: pointer;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 7px;
-      transition: transform 0.14s ease, background 0.18s ease, border-color 0.18s ease;
-    }
-
-    button:hover,
-    .btn:hover {
-      transform: translateY(-1px);
-      background: var(--card-hover);
-      border-color: rgba(255, 255, 255, 0.2);
-    }
-
-    .btn-primary {
-      background: linear-gradient(135deg, var(--accent), #5b21b6);
-      border-color: transparent;
-      color: #fff;
-    }
-
-    .btn-primary:hover {
-      background: linear-gradient(135deg, #8b5cf6, #6d28d9);
-    }
-
-    .btn-ios {
-      background: linear-gradient(135deg, #0ea5e9, #2563eb);
-      border-color: transparent;
-      color: #fff;
-      padding: 14px 16px;
-      font-size: 1rem;
-      font-weight: 700;
-    }
-
-    .btn-android {
-      background: linear-gradient(135deg, #10b981, #059669);
-      border-color: transparent;
-      color: #041912;
-      padding: 14px 16px;
-      font-size: 1rem;
-      font-weight: 800;
-    }
-
-    .btn-disabled {
-      opacity: 0.45;
-      pointer-events: none;
-    }
-
+    /* Hero */
     .hero {
-      padding: 36px 0 20px;
-    }
-
-    .hero-box {
-      background: linear-gradient(145deg, rgba(21, 30, 48, 0.92), rgba(17, 24, 39, 0.92));
-      border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 26px;
-      box-shadow: var(--shadow);
-      display: grid;
-      gap: 18px;
+      text-align: center;
+      padding: 36px 0 22px;
     }
 
     .hero h1 {
-      font-size: clamp(1.5rem, 3.2vw, 2.25rem);
-      line-height: 1.25;
+      font-size: clamp(1.8rem, 4.5vw, 2.5rem);
+      font-weight: 900;
+      margin-bottom: 10px;
+      letter-spacing: -0.02em;
     }
 
     .hero p {
       color: var(--muted);
-      max-width: 760px;
+      max-width: 480px;
+      margin: 0 auto;
       font-size: 0.98rem;
     }
 
-    .stats {
-      display: flex;
-      gap: 12px;
-      flex-wrap: wrap;
+    /* Search */
+    .search-box {
+      margin: 22px 0 18px;
+      position: relative;
     }
 
-    .stat-pill {
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid var(--border);
-      padding: 8px 14px;
-      border-radius: 999px;
-      font-size: 0.86rem;
-      color: var(--muted);
-    }
-
-    .stat-pill strong {
-      color: var(--text);
-    }
-
-    .controls {
-      margin: 20px 0 22px;
-      display: grid;
-      gap: 14px;
-    }
-
-    .search-row {
-      display: flex;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .search-input,
-    select {
+    .search-input {
       width: 100%;
-      background: var(--bg-elev);
+      background: var(--surface);
       color: var(--text);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 11px 14px;
-      font-size: 0.95rem;
+      border-radius: 15px;
+      padding: 13px 44px 13px 16px;
+      font-size: 0.96rem;
+      box-shadow: var(--shadow);
       outline: none;
     }
 
-    .search-input:focus,
-    select:focus {
-      border-color: var(--accent-2);
+    .search-input:focus {
+      border-color: var(--primary);
     }
 
-    .search-wrap {
-      flex: 1 1 280px;
+    .search-icon {
+      position: absolute;
+      right: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--muted);
+      font-size: 1rem;
+      pointer-events: none;
     }
 
-    .sort-wrap {
-      flex: 0 1 210px;
-    }
-
-    .categories {
+    /* Category Tabs */
+    .tabs-wrap {
       display: flex;
+      gap: 20px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 2px;
+      margin-bottom: 28px;
+    }
+
+    .tabs-wrap::-webkit-scrollbar {
+      display: none;
+    }
+
+    .tab-btn {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 0.95rem;
+      font-weight: 700;
+      padding: 10px 2px 12px;
+      cursor: pointer;
+      white-space: nowrap;
+      position: relative;
+    }
+
+    .tab-btn.active {
+      color: var(--text);
+    }
+
+    .tab-btn.active::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      right: 0;
+      left: 0;
+      height: 3px;
+      border-radius: 999px;
+      background: var(--primary);
+    }
+
+    /* Section Title */
+    .section-head {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .section-head h2 {
+      font-size: 1.5rem;
+      font-weight: 900;
+    }
+
+    .section-head span {
+      display: block;
+      color: var(--muted);
+      font-size: 0.86rem;
+      margin-top: 2px;
+    }
+
+    /* App / Game List Cards */
+    .items-list {
+      display: grid;
+      gap: 14px;
+      padding-bottom: 54px;
+    }
+
+    .item-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .item-main {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .item-thumb {
+      width: 66px;
+      height: 66px;
+      border-radius: 16px;
+      display: grid;
+      place-items: center;
+      font-size: 2rem;
+      flex-shrink: 0;
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: #fff;
+    }
+
+    .item-info {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .item-title-row {
+      display: flex;
+      align-items: center;
       gap: 8px;
       flex-wrap: wrap;
     }
 
-    .cat-btn {
-      padding: 7px 13px;
-      border-radius: 999px;
-      font-size: 0.86rem;
-      background: var(--bg-elev);
+    .item-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+    }
+
+    .item-sub {
+      color: var(--muted);
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    .item-desc {
+      color: var(--muted);
+      font-size: 0.88rem;
+      margin: 4px 0 8px;
+    }
+
+    .item-tags {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .tag-pill {
+      background: var(--surface-soft);
+      color: var(--muted);
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 8px;
+    }
+
+    .item-meta-inline {
+      color: var(--muted);
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    .item-side {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-shrink: 0;
+    }
+
+    .rank-num {
+      color: var(--muted);
+      font-size: 1.15rem;
+      font-weight: 800;
+      min-width: 18px;
+      text-align: center;
+    }
+
+    .btn-get {
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      border: none;
+      border-radius: 12px;
+      padding: 10px 18px;
+      font-size: 0.92rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.15s ease;
+    }
+
+    .btn-get:hover {
+      background: var(--primary);
+      color: #fff;
+      transform: translateY(-1px);
+    }
+
+    .empty-state {
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+      padding: 40px 20px;
+      text-align: center;
       color: var(--muted);
     }
 
-    .cat-btn.active {
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      color: #fff;
-      border-color: transparent;
+    /* Drawer Menu */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      backdrop-filter: blur(4px);
+      display: none;
+      z-index: 70;
     }
 
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-      gap: 18px;
-      padding-bottom: 54px;
+    .drawer-backdrop.open {
+      display: block;
     }
 
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      box-shadow: var(--shadow);
-      transition: transform 0.18s ease, border-color 0.2s ease;
-    }
-
-    .card:hover {
-      transform: translateY(-4px);
-      border-color: rgba(6, 182, 212, 0.35);
-    }
-
-    .thumb {
-      height: 152px;
-      display: grid;
-      place-items: center;
-      position: relative;
-      font-size: 3.2rem;
-      user-select: none;
-    }
-
-    .badge-cat {
-      position: absolute;
-      top: 10px;
-      right: 10px;
-      background: rgba(9, 13, 22, 0.78);
-      backdrop-filter: blur(6px);
-      border: 1px solid var(--border);
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 0.76rem;
-      color: #e2e8f0;
-    }
-
-    .badge-size {
-      position: absolute;
-      top: 10px;
-      left: 10px;
-      background: rgba(9, 13, 22, 0.78);
-      backdrop-filter: blur(6px);
-      border: 1px solid var(--border);
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 0.76rem;
-      color: var(--accent-2);
-      font-weight: 700;
-    }
-
-    .card-body {
-      padding: 16px;
+    .drawer {
+      position: fixed;
+      top: 0;
+      right: -300px;
+      width: 280px;
+      max-width: 82vw;
+      height: 100vh;
+      background: var(--surface);
+      border-left: 1px solid var(--border);
+      padding: 20px;
+      transition: right 0.22s ease;
       display: flex;
       flex-direction: column;
       gap: 10px;
-      flex: 1;
     }
 
-    .card-title {
-      font-size: 1.12rem;
-      font-weight: 700;
+    .drawer-backdrop.open .drawer {
+      right: 0;
     }
 
-    .card-desc {
-      color: var(--muted);
-      font-size: 0.88rem;
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-      flex: 1;
-    }
-
-    .card-meta {
+    .drawer-head {
       display: flex;
+      align-items: center;
       justify-content: space-between;
-      font-size: 0.8rem;
-      color: var(--muted);
-      padding-top: 6px;
-      border-top: 1px solid var(--border);
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 6px;
     }
 
-    .card-actions {
-      display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 8px;
-      margin-top: 4px;
+    .drawer-link {
+      width: 100%;
+      text-align: right;
+      background: var(--surface-soft);
+      color: var(--text);
+      border: none;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
     }
 
-    .empty {
-      grid-column: 1 / -1;
-      text-align: center;
-      padding: 50px 20px;
-      background: var(--card);
-      border: 1px dashed var(--border);
-      border-radius: var(--radius);
-      color: var(--muted);
-    }
-
-    /* Modals */
+    /* Device Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(3, 7, 18, 0.82);
-      backdrop-filter: blur(6px);
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(5px);
       display: none;
       align-items: center;
       justify-content: center;
       padding: 16px;
-      z-index: 60;
+      z-index: 80;
     }
 
     .modal-backdrop.open {
@@ -364,86 +431,84 @@
     }
 
     .modal {
-      width: min(500px, 100%);
-      background: var(--bg-elev);
+      width: min(440px, 100%);
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 20px;
+      border-radius: 22px;
       padding: 22px;
-      box-shadow: var(--shadow);
-      max-height: 90vh;
-      overflow-y: auto;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.22);
     }
 
     .modal-head {
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      margin-bottom: 16px;
+      justify-content: space-between;
+      margin-bottom: 14px;
     }
 
-    .modal-head h2 {
-      font-size: 1.2rem;
-    }
-
-    .close-btn {
-      padding: 6px 11px;
-      border-radius: 9px;
+    .modal-head h3 {
+      font-size: 1.08rem;
+      font-weight: 800;
     }
 
     .device-question {
       text-align: center;
       font-size: 1.25rem;
-      font-weight: 800;
-      margin: 8px 0 18px;
+      font-weight: 900;
+      margin: 10px 0 18px;
     }
 
-    .device-buttons {
+    .device-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 12px;
     }
 
-    .detail-banner {
-      height: 125px;
+    .choice-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 12px;
       border-radius: 14px;
-      display: grid;
-      place-items: center;
-      font-size: 3.2rem;
-      margin-bottom: 14px;
+      font-size: 1rem;
+      font-weight: 800;
+      text-decoration: none;
+      transition: transform 0.14s ease, opacity 0.14s ease;
     }
 
-    .detail-list {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-      margin: 14px 0 18px;
+    .choice-btn:hover {
+      transform: translateY(-1px);
     }
 
-    .detail-item {
-      background: var(--card);
-      border: 1px solid var(--border);
-      padding: 10px 12px;
-      border-radius: 11px;
-      font-size: 0.86rem;
+    .choice-ios {
+      background: #0ea5e9;
+      color: #ffffff;
     }
 
-    .detail-item span {
-      display: block;
-      color: var(--muted);
-      font-size: 0.76rem;
+    .choice-android {
+      background: #10b981;
+      color: #052e16;
     }
 
-    footer {
-      border-top: 1px solid var(--border);
-      padding: 22px 0;
-      color: var(--muted);
-      font-size: 0.86rem;
-      text-align: center;
+    .choice-disabled {
+      opacity: 0.42;
+      pointer-events: none;
     }
 
-    @media (max-width: 480px) {
-      .device-buttons,
-      .detail-list {
+    @media (max-width: 540px) {
+      .item-card {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .item-side {
+        justify-content: space-between;
+        border-top: 1px solid var(--border);
+        padding-top: 12px;
+      }
+
+      .device-grid {
         grid-template-columns: 1fr;
       }
     }
@@ -451,176 +516,111 @@
 </head>
 <body>
   <header>
-    <div class="container nav">
+    <div class="container topbar">
+      <div class="topbar-left">
+        <button type="button" class="icon-btn" id="menuBtn" aria-label="القائمة">☰</button>
+        <button type="button" class="icon-btn" id="themeBtn" aria-label="تبديل المظهر">☾</button>
+      </div>
       <div class="brand">
-        <div class="brand-badge">🎮</div>
         <span>Maher Games Hub</span>
+        <div class="brand-gem">❖</div>
       </div>
     </div>
   </header>
 
   <main class="container">
     <section class="hero">
-      <div class="hero-box">
-        <div>
-          <h1>مكتبة ألعاب جاهزة للتحميل والنشر على GitHub</h1>
-          <p>
-            اضغط على زر <strong>تحميل اللعبة</strong> واختر نوع جوالك (ايفون أو أندرويد) للانتقال إلى صفحة التحميل.
-          </p>
-        </div>
-        <div class="stats">
-          <div class="stat-pill">عدد الألعاب: <strong id="totalGamesCount">0</strong></div>
-          <div class="stat-pill">إجمالي التحميلات: <strong id="totalDownloadsCount">0</strong></div>
-          <div class="stat-pill">جاهز لـ: <strong>GitHub Pages</strong></div>
-        </div>
-      </div>
+      <h1>مكتبة الألعاب</h1>
+      <p>تصفّح الألعاب الجاهزة واختر نوع جوالك للتحميل.</p>
     </section>
 
-    <section class="controls">
-      <div class="search-row">
-        <div class="search-wrap">
-          <input
-            type="text"
-            id="searchInput"
-            class="search-input"
-            placeholder="ابحث عن اسم اللعبة أو الوصف..."
-          />
-        </div>
-        <div class="sort-wrap">
-          <select id="sortSelect">
-            <option value="popular">الأكثر تحميلاً</option>
-            <option value="name">الترتيب أبجدياً (أ - ي)</option>
-          </select>
-        </div>
-      </div>
-      <div class="categories" id="categoryBar"></div>
-    </section>
+    <div class="search-box">
+      <span class="search-icon">🔍</span>
+      <input
+        type="text"
+        id="searchInput"
+        class="search-input"
+        placeholder="ابحث عن لعبة..."
+      />
+    </div>
 
-    <section class="grid" id="gamesGrid"></section>
+    <div class="tabs-wrap" id="tabsBar"></div>
+
+    <div class="section-head">
+      <h2>الأكثر شعبية</h2>
+      <span id="itemsCountLabel">1 لعبة</span>
+    </div>
+
+    <div class="items-list" id="gamesList"></div>
   </main>
 
-  <!-- Modal: Device Choice -->
+  <!-- Drawer -->
+  <div class="drawer-backdrop" id="drawerBackdrop">
+    <aside class="drawer">
+      <div class="drawer-head">
+        <strong>القائمة</strong>
+        <button type="button" class="icon-btn" id="closeDrawerBtn">✕</button>
+      </div>
+      <button type="button" class="drawer-link" data-tab="الكل">جميع الألعاب</button>
+      <button type="button" class="drawer-link" data-tab="ألعاب">ألعاب</button>
+      <button type="button" class="drawer-link" id="drawerToggleTheme">تبديل الليلي / النهاري</button>
+    </aside>
+  </div>
+
+  <!-- Device Selection Modal -->
   <div class="modal-backdrop" id="deviceModal">
     <div class="modal">
       <div class="modal-head">
-        <h2 id="deviceModalTitle">تحميل اللعبة</h2>
-        <button type="button" class="close-btn" data-close="deviceModal">✕</button>
+        <h3 id="deviceModalTitle">تحميل اللعبة</h3>
+        <button type="button" class="icon-btn" id="closeDeviceModal">✕</button>
       </div>
       <div class="device-question">ايش هو جوالك؟</div>
-      <div class="device-buttons" id="deviceButtonsBox"></div>
+      <div class="device-grid" id="deviceGrid"></div>
     </div>
   </div>
-
-  <!-- Modal: Game Details -->
-  <div class="modal-backdrop" id="detailModal">
-    <div class="modal">
-      <div class="modal-head">
-        <h2 id="detailTitle">تفاصيل اللعبة</h2>
-        <button type="button" class="close-btn" data-close="detailModal">✕</button>
-      </div>
-      <div id="detailContent"></div>
-    </div>
-  </div>
-
-  <footer>
-    <div class="container">
-      ملف <code>index.html</code> متكامل للرفع السريع على GitHub Pages.
-    </div>
-  </footer>
 
   <script>
-    const STORAGE_KEY = "maher_games_hub_minecraft_v2";
+    const STORAGE_KEY = "maher_games_hub_iosboom_style_v1";
 
-    const DEFAULT_GAMES = [
+    const GAMES = [
       {
-        id: "minecraft-mobile",
-        title: "ماين كرفت (Minecraft)",
-        category: "مغامرات",
+        id: "minecraft",
+        title: "ماين كرفت",
+        sub: "Minecraft",
+        category: "ألعاب",
         size: "حسب الجهاز",
-        platform: "ايفون / أندرويد",
+        version: "Mobile",
         icon: "🧱",
-        gradient: "linear-gradient(135deg, #16a34a, #0d9488)",
         downloads: 0,
         iosUrl: "https://iosboom.com/ar/app/minecraftpe-minecraft",
         androidUrl: "",
-        desc: "استكشف العوالم وابنِ إبداعاتك في ماين كرفت واختر نظام جوالك للتحميل."
+        desc: "لعبة بناء واستكشاف العوالم المفتوحة مع دعم اختيار ايفون أو أندرويد."
       }
     ];
 
-    const CATEGORIES = ["الكل", "مغامرات"];
+    const TABS = ["الكل", "ألعاب", "مغامرات", "أكشن", "سباقات"];
 
     let state = {
       games: loadGames(),
-      category: "الكل",
-      search: "",
-      sort: "popular"
+      activeTab: "الكل",
+      search: ""
     };
 
     function loadGames() {
       try {
-        const saved = localStorage.getItem(STORAGE_KEY);
-        if (saved) {
-          const parsed = JSON.parse(saved);
-          if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed) && parsed.length) return parsed;
         }
-      } catch (e) {
-        console.warn("Storage unavailable:", e);
-      }
-      return [...DEFAULT_GAMES];
+      } catch (e) {}
+      return [...GAMES];
     }
 
     function saveGames() {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state.games));
-      } catch (e) {
-        console.warn("Could not save games:", e);
-      }
-    }
-
-    function renderCategories() {
-      const bar = document.getElementById("categoryBar");
-      bar.innerHTML = CATEGORIES.map(
-        (cat) => `
-          <button type="button" class="cat-btn ${state.category === cat ? "active" : ""}" data-cat="${cat}">
-            ${cat}
-          </button>
-        `
-      ).join("");
-
-      bar.querySelectorAll(".cat-btn").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          state.category = btn.dataset.cat;
-          renderCategories();
-          renderGames();
-        });
-      });
-    }
-
-    function getFilteredGames() {
-      const q = state.search.trim().toLowerCase();
-      let list = state.games.filter((g) => {
-        const matchCat = state.category === "الكل" || g.category === state.category;
-        const matchText =
-          !q ||
-          g.title.toLowerCase().includes(q) ||
-          g.desc.toLowerCase().includes(q) ||
-          g.category.toLowerCase().includes(q);
-        return matchCat && matchText;
-      });
-
-      if (state.sort === "name") {
-        list.sort((a, b) => a.title.localeCompare(b.title, "ar"));
-      } else {
-        list.sort((a, b) => b.downloads - a.downloads);
-      }
-
-      return list;
-    }
-
-    function updateStats() {
-      document.getElementById("totalGamesCount").textContent = state.games.length;
-      const totalDl = state.games.reduce((sum, g) => sum + (Number(g.downloads) || 0), 0);
-      document.getElementById("totalDownloadsCount").textContent = totalDl.toLocaleString("en-US");
+      } catch (e) {}
     }
 
     function escapeHtml(str = "") {
@@ -631,28 +631,40 @@
         .replace(/"/g, "&quot;");
     }
 
-    function recordDownload(game) {
-      game.downloads = (Number(game.downloads) || 0) + 1;
-      saveGames();
-      updateStats();
-      renderGames();
+    function renderTabs() {
+      const bar = document.getElementById("tabsBar");
+      bar.innerHTML = TABS.map(
+        (tab) => `
+          <button type="button" class="tab-btn ${state.activeTab === tab ? "active" : ""}" data-tab="${tab}">
+            ${tab}
+          </button>
+        `
+      ).join("");
+
+      bar.querySelectorAll(".tab-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.activeTab = btn.dataset.tab;
+          renderTabs();
+          renderGames();
+        });
+      });
     }
 
-    function openDeviceModal(id) {
-      const game = state.games.find((g) => g.id === id);
+    function openDeviceModal(gameId) {
+      const game = state.games.find((g) => g.id === gameId);
       if (!game) return;
 
       const hasIos = Boolean(game.iosUrl && game.iosUrl.trim());
       const hasAndroid = Boolean(game.androidUrl && game.androidUrl.trim());
 
       document.getElementById("deviceModalTitle").textContent = `تحميل ${game.title}`;
-      document.getElementById("deviceButtonsBox").innerHTML = `
+      document.getElementById("deviceGrid").innerHTML = `
         <a
           href="${hasIos ? escapeHtml(game.iosUrl) : "#"}"
           target="_blank"
           rel="noopener noreferrer"
-          class="btn btn-ios ${hasIos ? "" : "btn-disabled"}"
-          id="iosChoiceBtn"
+          class="choice-btn choice-ios ${hasIos ? "" : "choice-disabled"}"
+          id="btnIos"
         >
            ايفون
         </a>
@@ -660,138 +672,137 @@
           href="${hasAndroid ? escapeHtml(game.androidUrl) : "#"}"
           target="_blank"
           rel="noopener noreferrer"
-          class="btn btn-android ${hasAndroid ? "" : "btn-disabled"}"
-          id="androidChoiceBtn"
+          class="choice-btn choice-android ${hasAndroid ? "" : "choice-disabled"}"
+          id="btnAndroid"
         >
           🤖 أندرويد
         </a>
       `;
 
       if (hasIos) {
-        document.getElementById("iosChoiceBtn").addEventListener("click", () => {
-          recordDownload(game);
+        document.getElementById("btnIos").addEventListener("click", () => {
+          game.downloads = (Number(game.downloads) || 0) + 1;
+          saveGames();
+          renderGames();
         });
       }
 
       if (hasAndroid) {
-        document.getElementById("androidChoiceBtn").addEventListener("click", () => {
-          recordDownload(game);
+        document.getElementById("btnAndroid").addEventListener("click", () => {
+          game.downloads = (Number(game.downloads) || 0) + 1;
+          saveGames();
+          renderGames();
         });
       }
 
-      openModal("deviceModal");
+      document.getElementById("deviceModal").classList.add("open");
     }
 
     function renderGames() {
-      updateStats();
-      const grid = document.getElementById("gamesGrid");
-      const list = getFilteredGames();
+      const q = state.search.trim().toLowerCase();
+      const filtered = state.games.filter((g) => {
+        const matchTab =
+          state.activeTab === "الكل" ||
+          g.category === state.activeTab ||
+          state.activeTab === "مغامرات";
+        const matchQuery =
+          !q ||
+          g.title.toLowerCase().includes(q) ||
+          g.sub.toLowerCase().includes(q) ||
+          g.desc.toLowerCase().includes(q);
+        return matchTab && matchQuery;
+      });
 
-      if (!list.length) {
-        grid.innerHTML = `
-          <div class="empty">
-            <h3>لا توجد ألعاب مطابقة لبحثك</h3>
-            <p>جرّب تغيير كلمة البحث أو اختيار تصنيف آخر.</p>
-          </div>
-        `;
+      const countEl = document.getElementById("itemsCountLabel");
+      countEl.textContent =
+        filtered.length === 1 ? "لعبة واحدة" : `${filtered.length} ألعاب`;
+
+      const listEl = document.getElementById("gamesList");
+      if (!filtered.length) {
+        listEl.innerHTML = `<div class="empty-state">لا توجد نتائج مطابقة لبحثك.</div>`;
         return;
       }
 
-      grid.innerHTML = list
+      listEl.innerHTML = filtered
         .map(
-          (game) => `
-          <article class="card">
-            <div class="thumb" style="background: ${game.gradient || "linear-gradient(135deg, #16a34a, #0d9488)"}">
-              <span class="badge-cat">${escapeHtml(game.category)}</span>
-              <span class="badge-size">${escapeHtml(game.size)}</span>
-              <span>${escapeHtml(game.icon || "🎮")}</span>
+          (game, idx) => `
+          <article class="item-card">
+            <div class="item-main">
+              <div class="item-thumb">${escapeHtml(game.icon)}</div>
+              <div class="item-info">
+                <div class="item-title-row">
+                  <span class="item-title">${escapeHtml(game.title)}</span>
+                  <span class="item-sub">${escapeHtml(game.sub)}</span>
+                </div>
+                <p class="item-desc">${escapeHtml(game.desc)}</p>
+                <div class="item-tags">
+                  <span class="tag-pill">${escapeHtml(game.category)}</span>
+                  <span class="item-meta-inline">${escapeHtml(game.version)} · ${escapeHtml(game.size)} · ⬇ ${Number(game.downloads || 0).toLocaleString("en-US")}</span>
+                </div>
+              </div>
             </div>
-            <div class="card-body">
-              <h3 class="card-title">${escapeHtml(game.title)}</h3>
-              <p class="card-desc">${escapeHtml(game.desc)}</p>
-              <div class="card-meta">
-                <span>${escapeHtml(game.platform)}</span>
-                <span>⬇ ${Number(game.downloads || 0).toLocaleString("en-US")}</span>
-              </div>
-              <div class="card-actions">
-                <button type="button" class="btn-primary" data-choose-device="${game.id}">
-                  تحميل اللعبة
-                </button>
-                <button type="button" data-detail="${game.id}" title="التفاصيل">التفاصيل</button>
-              </div>
+            <div class="item-side">
+              <button type="button" class="btn-get" data-open-device="${game.id}">تحميل</button>
+              <span class="rank-num">${idx + 1}</span>
             </div>
           </article>
         `
         )
         .join("");
 
-      grid.querySelectorAll("[data-choose-device]").forEach((btn) => {
-        btn.addEventListener("click", () => openDeviceModal(btn.dataset.chooseDevice));
-      });
-
-      grid.querySelectorAll("[data-detail]").forEach((btn) => {
-        btn.addEventListener("click", () => openDetailModal(btn.dataset.detail));
+      listEl.querySelectorAll("[data-open-device]").forEach((btn) => {
+        btn.addEventListener("click", () => openDeviceModal(btn.dataset.openDevice));
       });
     }
 
-    function openModal(id) {
-      document.getElementById(id).classList.add("open");
+    // Theme toggle
+    function toggleTheme() {
+      const html = document.documentElement;
+      const next = html.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      html.setAttribute("data-theme", next);
+      document.getElementById("themeBtn").textContent = next === "dark" ? "☀" : "☾";
     }
 
-    function closeModal(id) {
-      document.getElementById(id).classList.remove("open");
-    }
-
-    function openDetailModal(id) {
-      const game = state.games.find((g) => g.id === id);
-      if (!game) return;
-
-      document.getElementById("detailTitle").textContent = game.title;
-      document.getElementById("detailContent").innerHTML = `
-        <div class="detail-banner" style="background: ${game.gradient || "linear-gradient(135deg, #16a34a, #0d9488)"}">
-          ${escapeHtml(game.icon || "🎮")}
-        </div>
-        <p style="color: var(--muted); margin-bottom: 12px;">${escapeHtml(game.desc)}</p>
-        <div class="detail-list">
-          <div class="detail-item"><span>التصنيف</span><strong>${escapeHtml(game.category)}</strong></div>
-          <div class="detail-item"><span>الحجم</span><strong>${escapeHtml(game.size)}</strong></div>
-          <div class="detail-item"><span>المنصة</span><strong>${escapeHtml(game.platform)}</strong></div>
-          <div class="detail-item"><span>التحميلات</span><strong>${Number(game.downloads || 0).toLocaleString("en-US")}</strong></div>
-        </div>
-        <button type="button" class="btn-primary" style="width: 100%;" id="detailOpenDeviceBtn">
-          تحميل اللعبة
-        </button>
-      `;
-
-      document.getElementById("detailOpenDeviceBtn").addEventListener("click", () => {
-        closeModal("detailModal");
-        openDeviceModal(game.id);
-      });
-
-      openModal("detailModal");
-    }
-
-    document.querySelectorAll("[data-close]").forEach((btn) => {
-      btn.addEventListener("click", () => closeModal(btn.dataset.close));
+    document.getElementById("themeBtn").addEventListener("click", toggleTheme);
+    document.getElementById("drawerToggleTheme").addEventListener("click", () => {
+      toggleTheme();
+      document.getElementById("drawerBackdrop").classList.remove("open");
     });
 
-    document.querySelectorAll(".modal-backdrop").forEach((backdrop) => {
-      backdrop.addEventListener("click", (e) => {
-        if (e.target === backdrop) backdrop.classList.remove("open");
+    // Drawer controls
+    document.getElementById("menuBtn").addEventListener("click", () => {
+      document.getElementById("drawerBackdrop").classList.add("open");
+    });
+    document.getElementById("closeDrawerBtn").addEventListener("click", () => {
+      document.getElementById("drawerBackdrop").classList.remove("open");
+    });
+    document.getElementById("drawerBackdrop").addEventListener("click", (e) => {
+      if (e.target.id === "drawerBackdrop") e.target.classList.remove("open");
+    });
+    document.querySelectorAll(".drawer-link[data-tab]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.activeTab = btn.dataset.tab;
+        renderTabs();
+        renderGames();
+        document.getElementById("drawerBackdrop").classList.remove("open");
       });
     });
 
+    // Device modal close
+    document.getElementById("closeDeviceModal").addEventListener("click", () => {
+      document.getElementById("deviceModal").classList.remove("open");
+    });
+    document.getElementById("deviceModal").addEventListener("click", (e) => {
+      if (e.target.id === "deviceModal") e.target.classList.remove("open");
+    });
+
+    // Search
     document.getElementById("searchInput").addEventListener("input", (e) => {
       state.search = e.target.value;
       renderGames();
     });
 
-    document.getElementById("sortSelect").addEventListener("change", (e) => {
-      state.sort = e.target.value;
-      renderGames();
-    });
-
-    renderCategories();
+    renderTabs();
     renderGames();
   </script>
 </body>
