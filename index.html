@@ -627,9 +627,10 @@
   </div>
 
   <script>
-    const STORAGE_KEY = "maher_games_hub_modal_menu_v1";
+    const STORAGE_KEY = "maher_games_hub_modal_menu_v2";
 
     const IOS_MINECRAFT_DOWNLOAD_URL = "https://iosboom.com/ar/app/minecraftpe-minecraft";
+    const ANDROID_MINECRAFT_DOWNLOAD_URL = "https://up.apkbaba.com/games/Minecraft-mod-menu-1.21.130.28-Apkbaba.com.apk";
 
     const GAMES = [
       {
@@ -642,7 +643,7 @@
         logoLabel: "MINECRAFT",
         downloads: 0,
         iosUrl: IOS_MINECRAFT_DOWNLOAD_URL,
-        androidUrl: "https://apkbaba.com/minecraft",
+        androidUrl: ANDROID_MINECRAFT_DOWNLOAD_URL,
         desc: "لعبة بناء واستكشاف العوالم المفتوحة مع دعم اختيار ايفون أو أندرويد."
       }
     ];
@@ -684,7 +685,7 @@
       const isIos = platform === "ios";
       const label = isIos ? "ايفون (iOS)" : "أندرويد (Android)";
       const url = isIos ? game.iosUrl : game.androidUrl;
-      const fileName = isIos ? "Minecraft-iOS.ipa" : "Minecraft-Android.apk";
+      const fileName = isIos ? "Minecraft-iOS.ipa" : "Minecraft-mod-menu-1.21.130.28-Apkbaba.com.apk";
 
       document.getElementById("deviceModalTitle").textContent = `قائمة تحميل ${game.title}`;
       document.getElementById("deviceModalBody").innerHTML = `
@@ -730,7 +731,15 @@
         <div class="device-question">ايش هو جوالك؟</div>
         <div class="device-grid">
           <button type="button" class="choice-btn choice-ios" id="btnIos"> ايفون</button>
-          <button type="button" class="choice-btn choice-android" id="btnAndroid">🤖 أندرويد</button>
+          <a
+            href="${escapeHtml(game.androidUrl)}"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="choice-btn choice-android"
+            id="btnAndroid"
+          >
+            🤖 أندرويد
+          </a>
         </div>
       `;
 
@@ -739,7 +748,9 @@
       });
 
       document.getElementById("btnAndroid").addEventListener("click", () => {
-        showDownloadMenu(game, "android");
+        game.downloads = (Number(game.downloads) || 0) + 1;
+        saveGames();
+        renderGames();
       });
 
       document.getElementById("deviceModal").classList.add("open");
