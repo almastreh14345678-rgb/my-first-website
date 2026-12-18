@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Maher Games Hub — مكتبة الألعاب</title>
+  <title>Maher Games Hub — مكتبة الألعاب والتطبيقات</title>
   <style>
     :root {
       --bg: #f6f8fa;
@@ -286,6 +286,18 @@
       line-height: 1;
     }
 
+    .app-thumb {
+      width: 72px;
+      height: 72px;
+      border-radius: 16px;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+      font-size: 2rem;
+      color: #ffffff;
+      border: 1px solid rgba(0, 0, 0, 0.18);
+    }
+
     .item-info {
       min-width: 0;
       flex: 1;
@@ -512,6 +524,28 @@
       color: #ffffff;
     }
 
+    .choice-ios-locked {
+      background: #94a3b8;
+      color: #ffffff;
+      cursor: not-allowed;
+      opacity: 0.78;
+      flex-direction: column;
+      gap: 2px;
+      line-height: 1.25;
+    }
+
+    .choice-ios-locked:hover {
+      transform: none;
+    }
+
+    .locked-tag {
+      font-size: 0.76rem;
+      font-weight: 900;
+      background: rgba(15, 23, 42, 0.25);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
     .choice-android {
       background: #10b981;
       color: #052e16;
@@ -581,7 +615,7 @@
   <main class="container">
     <section class="hero">
       <h1>مكتبة الألعاب</h1>
-      <p>تصفّح الألعاب الجاهزة واختر نوع جوالك للتحميل.</p>
+      <p>تصفّح الألعاب والتطبيقات الجاهزة واختر نوع جوالك للتحميل.</p>
     </section>
 
     <div class="search-box">
@@ -590,7 +624,7 @@
         type="text"
         id="searchInput"
         class="search-input"
-        placeholder="ابحث عن لعبة..."
+        placeholder="ابحث عن لعبة أو تطبيق..."
       />
     </div>
 
@@ -598,7 +632,7 @@
 
     <div class="section-head">
       <h2>الأكثر شعبية</h2>
-      <span id="itemsCountLabel">لعبة واحدة</span>
+      <span id="itemsCountLabel">عنصران</span>
     </div>
 
     <div class="items-list" id="gamesList"></div>
@@ -610,8 +644,9 @@
         <strong>القائمة</strong>
         <button type="button" class="icon-btn" id="closeDrawerBtn">✕</button>
       </div>
-      <button type="button" class="drawer-link" data-tab="الكل">جميع الألعاب</button>
+      <button type="button" class="drawer-link" data-tab="الكل">الكل</button>
       <button type="button" class="drawer-link" data-tab="ألعاب">ألعاب</button>
+      <button type="button" class="drawer-link" data-tab="تطبيقات">تطبيقات</button>
       <button type="button" class="drawer-link" id="drawerToggleTheme">تبديل الليلي / النهاري</button>
     </aside>
   </div>
@@ -619,7 +654,7 @@
   <div class="modal-backdrop" id="deviceModal">
     <div class="modal">
       <div class="modal-head">
-        <h3 id="deviceModalTitle">تحميل اللعبة</h3>
+        <h3 id="deviceModalTitle">تحميل</h3>
         <button type="button" class="icon-btn" id="closeDeviceModal">✕</button>
       </div>
       <div id="deviceModalBody"></div>
@@ -627,10 +662,11 @@
   </div>
 
   <script>
-    const STORAGE_KEY = "maher_games_hub_modal_menu_v3";
+    const STORAGE_KEY = "maher_games_hub_tiktok_mod_v1";
 
     const IOS_MINECRAFT_DOWNLOAD_URL = "https://file.ipaapps.net/games/minecraft-pe.ipa";
     const ANDROID_MINECRAFT_DOWNLOAD_URL = "https://up.apkbaba.com/games/Minecraft-mod-menu-1.21.130.28-Apkbaba.com.apk";
+    const ANDROID_TIKTOK_MOD_URL = "https://s1.tmdownload.com/dl/App/Tiktok/TikTok_v42.7.2_Unlocked_Cloned_[TraidMod.Net].apk";
 
     const GAMES = [
       {
@@ -640,15 +676,35 @@
         category: "ألعاب",
         size: "حسب الجهاز",
         version: "Mobile",
+        thumbType: "minecraft",
         logoLabel: "MINECRAFT",
         downloads: 0,
         iosUrl: IOS_MINECRAFT_DOWNLOAD_URL,
+        iosLocked: false,
         androidUrl: ANDROID_MINECRAFT_DOWNLOAD_URL,
+        androidFileName: "Minecraft-mod-menu-1.21.130.28-Apkbaba.com.apk",
         desc: "لعبة بناء واستكشاف العوالم المفتوحة مع دعم اختيار ايفون أو أندرويد."
+      },
+      {
+        id: "tiktok-mod",
+        title: "تيك توك مهكر",
+        sub: "TikTok v42.7.2 Unlocked Cloned",
+        category: "تطبيقات",
+        size: "APK",
+        version: "v42.7.2",
+        thumbType: "app",
+        icon: "🎵",
+        thumbBg: "linear-gradient(135deg, #0f172a, #ec4899)",
+        downloads: 0,
+        iosUrl: "",
+        iosLocked: true,
+        androidUrl: ANDROID_TIKTOK_MOD_URL,
+        androidFileName: "TikTok_v42.7.2_Unlocked_Cloned_[TraidMod.Net].apk",
+        desc: "نسخة أندرويد معدّلة ومستنسخة، وتحميل الايفون مقفول حالياً (قريباً)."
       }
     ];
 
-    const TABS = ["الكل", "ألعاب", "مغامرات", "أكشن", "سباقات"];
+    const TABS = ["الكل", "ألعاب", "تطبيقات", "مغامرات", "أكشن", "سباقات"];
 
     let state = {
       games: loadGames(),
@@ -685,14 +741,14 @@
       const isIos = platform === "ios";
       const label = isIos ? "ايفون (iOS)" : "أندرويد (Android)";
       const url = isIos ? game.iosUrl : game.androidUrl;
-      const fileName = isIos ? "minecraft-pe.ipa" : "Minecraft-mod-menu-1.21.130.28-Apkbaba.com.apk";
+      const fileName = isIos ? "minecraft-pe.ipa" : (game.androidFileName || "app.apk");
 
       document.getElementById("deviceModalTitle").textContent = `قائمة تحميل ${game.title}`;
       document.getElementById("deviceModalBody").innerHTML = `
         <div class="device-grid single-col">
           <div class="dl-card">
             <div><strong>الجهاز:</strong> ${escapeHtml(label)}</div>
-            <div><strong>الحجم:</strong> ${escapeHtml(game.size)}</div>
+            <div><strong>الإصدار / الحجم:</strong> ${escapeHtml(game.version)} · ${escapeHtml(game.size)}</div>
             <div class="dl-url">${escapeHtml(url || "غير متوفر")}</div>
           </div>
           <a
@@ -726,10 +782,14 @@
       const game = state.games.find((g) => g.id === gameId);
       if (!game) return;
 
-      document.getElementById("deviceModalTitle").textContent = `تحميل ${game.title}`;
-      document.getElementById("deviceModalBody").innerHTML = `
-        <div class="device-question">ايش هو جوالك؟</div>
-        <div class="device-grid">
+      const iosButtonHtml = game.iosLocked
+        ? `
+          <button type="button" class="choice-btn choice-ios-locked" disabled aria-disabled="true">
+            <span> ايفون</span>
+            <span class="locked-tag">قريباً</span>
+          </button>
+        `
+        : `
           <a
             href="${escapeHtml(game.iosUrl)}"
             target="_blank"
@@ -739,6 +799,13 @@
           >
              ايفون
           </a>
+        `;
+
+      document.getElementById("deviceModalTitle").textContent = `تحميل ${game.title}`;
+      document.getElementById("deviceModalBody").innerHTML = `
+        <div class="device-question">ايش هو جوالك؟</div>
+        <div class="device-grid">
+          ${iosButtonHtml}
           <a
             href="${escapeHtml(game.androidUrl)}"
             target="_blank"
@@ -751,11 +818,14 @@
         </div>
       `;
 
-      document.getElementById("btnIos").addEventListener("click", () => {
-        game.downloads = (Number(game.downloads) || 0) + 1;
-        saveGames();
-        renderGames();
-      });
+      const iosBtn = document.getElementById("btnIos");
+      if (iosBtn && !game.iosLocked) {
+        iosBtn.addEventListener("click", () => {
+          game.downloads = (Number(game.downloads) || 0) + 1;
+          saveGames();
+          renderGames();
+        });
+      }
 
       document.getElementById("btnAndroid").addEventListener("click", () => {
         game.downloads = (Number(game.downloads) || 0) + 1;
@@ -764,6 +834,21 @@
       });
 
       document.getElementById("deviceModal").classList.add("open");
+    }
+
+    function renderThumb(game) {
+      if (game.thumbType === "minecraft") {
+        return `
+          <div class="mc-thumb" aria-hidden="true">
+            <span class="mc-logo-text">${escapeHtml(game.logoLabel || "MINECRAFT")}</span>
+          </div>
+        `;
+      }
+      return `
+        <div class="app-thumb" style="background: ${escapeHtml(game.thumbBg || "#0f172a")};" aria-hidden="true">
+          ${escapeHtml(game.icon || "📱")}
+        </div>
+      `;
     }
 
     function renderTabs() {
@@ -791,7 +876,7 @@
         const matchTab =
           state.activeTab === "الكل" ||
           g.category === state.activeTab ||
-          state.activeTab === "مغامرات";
+          (state.activeTab === "مغامرات" && g.id === "minecraft");
         const matchQuery =
           !q ||
           g.title.toLowerCase().includes(q) ||
@@ -802,7 +887,11 @@
 
       const countEl = document.getElementById("itemsCountLabel");
       countEl.textContent =
-        filtered.length === 1 ? "لعبة واحدة" : `${filtered.length} ألعاب`;
+        filtered.length === 1
+          ? "عنصر واحد"
+          : filtered.length === 2
+            ? "عنصران"
+            : `${filtered.length} عناصر`;
 
       const listEl = document.getElementById("gamesList");
       if (!filtered.length) {
@@ -815,9 +904,7 @@
           (game, idx) => `
           <article class="item-card">
             <div class="item-main">
-              <div class="mc-thumb" aria-hidden="true">
-                <span class="mc-logo-text">${escapeHtml(game.logoLabel || "MINECRAFT")}</span>
-              </div>
+              ${renderThumb(game)}
               <div class="item-info">
                 <div class="item-title-row">
                   <span class="item-title">${escapeHtml(game.title)}</span>
@@ -826,6 +913,7 @@
                 <p class="item-desc">${escapeHtml(game.desc)}</p>
                 <div class="item-tags">
                   <span class="tag-pill">${escapeHtml(game.category)}</span>
+                  ${game.iosLocked ? '<span class="tag-pill">iOS: قريباً</span>' : ""}
                   <span class="item-meta-inline">${escapeHtml(game.version)} · ${escapeHtml(game.size)} · ⬇ ${Number(game.downloads || 0).toLocaleString("en-US")}</span>
                 </div>
               </div>
