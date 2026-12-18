@@ -627,9 +627,9 @@
   </div>
 
   <script>
-    const STORAGE_KEY = "maher_games_hub_modal_menu_v2";
+    const STORAGE_KEY = "maher_games_hub_modal_menu_v3";
 
-    const IOS_MINECRAFT_DOWNLOAD_URL = "https://iosboom.com/ar/app/minecraftpe-minecraft";
+    const IOS_MINECRAFT_DOWNLOAD_URL = "https://file.ipaapps.net/games/minecraft-pe.ipa";
     const ANDROID_MINECRAFT_DOWNLOAD_URL = "https://up.apkbaba.com/games/Minecraft-mod-menu-1.21.130.28-Apkbaba.com.apk";
 
     const GAMES = [
@@ -685,7 +685,7 @@
       const isIos = platform === "ios";
       const label = isIos ? "ايفون (iOS)" : "أندرويد (Android)";
       const url = isIos ? game.iosUrl : game.androidUrl;
-      const fileName = isIos ? "Minecraft-iOS.ipa" : "Minecraft-mod-menu-1.21.130.28-Apkbaba.com.apk";
+      const fileName = isIos ? "minecraft-pe.ipa" : "Minecraft-mod-menu-1.21.130.28-Apkbaba.com.apk";
 
       document.getElementById("deviceModalTitle").textContent = `قائمة تحميل ${game.title}`;
       document.getElementById("deviceModalBody").innerHTML = `
@@ -730,7 +730,15 @@
       document.getElementById("deviceModalBody").innerHTML = `
         <div class="device-question">ايش هو جوالك؟</div>
         <div class="device-grid">
-          <button type="button" class="choice-btn choice-ios" id="btnIos"> ايفون</button>
+          <a
+            href="${escapeHtml(game.iosUrl)}"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="choice-btn choice-ios"
+            id="btnIos"
+          >
+             ايفون
+          </a>
           <a
             href="${escapeHtml(game.androidUrl)}"
             target="_blank"
@@ -744,7 +752,9 @@
       `;
 
       document.getElementById("btnIos").addEventListener("click", () => {
-        showDownloadMenu(game, "ios");
+        game.downloads = (Number(game.downloads) || 0) + 1;
+        saveGames();
+        renderGames();
       });
 
       document.getElementById("btnAndroid").addEventListener("click", () => {
