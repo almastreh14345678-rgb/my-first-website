@@ -286,14 +286,22 @@
       line-height: 1;
     }
 
-    .app-thumb-img {
+    .tiktok-thumb {
       width: 72px;
       height: 72px;
       border-radius: 16px;
       flex-shrink: 0;
-      object-fit: cover;
+      overflow: hidden;
+      background: #000000;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(0, 0, 0, 0.25);
+    }
+
+    .tiktok-thumb svg {
+      width: 50px;
+      height: 50px;
       display: block;
-      border: 1px solid rgba(0, 0, 0, 0.18);
     }
 
     .item-info {
@@ -660,12 +668,11 @@
   </div>
 
   <script>
-    const STORAGE_KEY = "maher_games_hub_tiktok_mod_img_v1";
+    const STORAGE_KEY = "maher_games_hub_tiktok_mod_svg_v1";
 
     const IOS_MINECRAFT_DOWNLOAD_URL = "https://file.ipaapps.net/games/minecraft-pe.ipa";
     const ANDROID_MINECRAFT_DOWNLOAD_URL = "https://up.apkbaba.com/games/Minecraft-mod-menu-1.21.130.28-Apkbaba.com.apk";
     const ANDROID_TIKTOK_MOD_URL = "https://s1.tmdownload.com/dl/App/Tiktok/TikTok_v42.7.2_Unlocked_Cloned_[TraidMod.Net].apk";
-    const TIKTOK_LOGO_SRC = "./tiktok-logo.jpg";
 
     const GAMES = [
       {
@@ -691,8 +698,7 @@
         category: "تطبيقات",
         size: "APK",
         version: "v42.7.2",
-        thumbType: "image",
-        imgSrc: TIKTOK_LOGO_SRC,
+        thumbType: "tiktok",
         downloads: 0,
         iosUrl: "",
         iosLocked: true,
@@ -842,13 +848,14 @@
           </div>
         `;
       }
-      const src = game.imgSrc || TIKTOK_LOGO_SRC;
       return `
-        <img
-          src="${escapeHtml(src)}"
-          alt="${escapeHtml(game.title)}"
-          class="app-thumb-img"
-        />
+        <div class="tiktok-thumb" aria-hidden="true">
+          <svg viewBox="0 0 64 64" fill="none">
+            <path d="M43.8 10c1.4 3.4 4.1 6.1 7.6 7.4v7.9c-2.8-.1-5.5-.9-7.9-2.3v16.5c0 8.5-6.9 15.4-15.4 15.4S12.7 46.6 12.7 38.1c0-8.1 6.2-14.7 14.2-15.3v8.2c-3.5.6-6.1 3.6-6.1 7.2 0 4 3.3 7.3 7.3 7.3s7.3-3.3 7.3-7.3V10h1.5z" fill="#25F4EE" transform="translate(-2,-2)"/>
+            <path d="M43.8 10c1.4 3.4 4.1 6.1 7.6 7.4v7.9c-2.8-.1-5.5-.9-7.9-2.3v16.5c0 8.5-6.9 15.4-15.4 15.4S12.7 46.6 12.7 38.1c0-8.1 6.2-14.7 14.2-15.3v8.2c-3.5.6-6.1 3.6-6.1 7.2 0 4 3.3 7.3 7.3 7.3s7.3-3.3 7.3-7.3V10h1.5z" fill="#FE2C55" transform="translate(2,2)"/>
+            <path d="M43.8 10c1.4 3.4 4.1 6.1 7.6 7.4v7.9c-2.8-.1-5.5-.9-7.9-2.3v16.5c0 8.5-6.9 15.4-15.4 15.4S12.7 46.6 12.7 38.1c0-8.1 6.2-14.7 14.2-15.3v8.2c-3.5.6-6.1 3.6-6.1 7.2 0 4 3.3 7.3 7.3 7.3s7.3-3.3 7.3-7.3V10h1.5z" fill="#FFFFFF"/>
+          </svg>
+        </div>
       `;
     }
 
