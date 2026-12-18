@@ -370,98 +370,6 @@
       transform: translateY(-1px);
     }
 
-    /* صفحة / قسم تحميل ماين كرفت الخاص بك داخل الموقع */
-    .custom-dl-page {
-      display: none;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 24px;
-      margin-bottom: 54px;
-      box-shadow: var(--shadow);
-    }
-
-    .custom-dl-page.active {
-      display: block;
-    }
-
-    .dl-top-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 18px;
-      padding-bottom: 14px;
-      border-bottom: 1px solid var(--border);
-      flex-wrap: wrap;
-    }
-
-    .back-btn {
-      background: var(--surface-soft);
-      color: var(--text);
-      border: none;
-      border-radius: 11px;
-      padding: 9px 14px;
-      font-size: 0.88rem;
-      font-weight: 800;
-      cursor: pointer;
-    }
-
-    .dl-hero-box {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      margin-bottom: 22px;
-      flex-wrap: wrap;
-    }
-
-    .dl-box-title {
-      font-size: 1.35rem;
-      font-weight: 900;
-    }
-
-    .dl-box-sub {
-      color: var(--muted);
-      font-size: 0.9rem;
-    }
-
-    .dl-footer-action {
-      background: var(--surface-soft);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 20px;
-      text-align: center;
-      display: grid;
-      gap: 12px;
-    }
-
-    .dl-caption {
-      font-size: 1rem;
-      font-weight: 800;
-      color: var(--text);
-    }
-
-    .dl-main-btn {
-      width: 100%;
-      background: #0ea5e9;
-      color: #ffffff;
-      border: none;
-      border-radius: 14px;
-      padding: 15px 18px;
-      font-size: 1.02rem;
-      font-weight: 900;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      text-decoration: none;
-    }
-
-    .dl-main-btn:hover {
-      background: #0284c7;
-    }
-
     .empty-state {
       background: var(--surface);
       border: 1px dashed var(--border);
@@ -576,6 +484,10 @@
       gap: 12px;
     }
 
+    .device-grid.single-col {
+      grid-template-columns: 1fr;
+    }
+
     .choice-btn {
       display: flex;
       align-items: center;
@@ -603,6 +515,35 @@
     .choice-android {
       background: #10b981;
       color: #052e16;
+    }
+
+    .dl-card {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      display: grid;
+      gap: 6px;
+      font-size: 0.9rem;
+    }
+
+    .dl-url {
+      font-size: 0.8rem;
+      color: var(--muted);
+      word-break: break-all;
+      direction: ltr;
+      text-align: left;
+    }
+
+    .back-btn {
+      background: var(--surface-soft);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 14px;
+      font-size: 0.9rem;
+      font-weight: 800;
+      cursor: pointer;
     }
 
     @media (max-width: 540px) {
@@ -638,57 +579,29 @@
   </header>
 
   <main class="container">
-    <!-- الصفحة الرئيسية -->
-    <div id="homeView">
-      <section class="hero">
-        <h1>مكتبة الألعاب</h1>
-        <p>تصفّح الألعاب الجاهزة واختر نوع جوالك للتحميل.</p>
-      </section>
+    <section class="hero">
+      <h1>مكتبة الألعاب</h1>
+      <p>تصفّح الألعاب الجاهزة واختر نوع جوالك للتحميل.</p>
+    </section>
 
-      <div class="search-box">
-        <span class="search-icon">🔍</span>
-        <input
-          type="text"
-          id="searchInput"
-          class="search-input"
-          placeholder="ابحث عن لعبة..."
-        />
-      </div>
-
-      <div class="tabs-wrap" id="tabsBar"></div>
-
-      <div class="section-head">
-        <h2>الأكثر شعبية</h2>
-        <span id="itemsCountLabel">لعبة واحدة</span>
-      </div>
-
-      <div class="items-list" id="gamesList"></div>
+    <div class="search-box">
+      <span class="search-icon">🔍</span>
+      <input
+        type="text"
+        id="searchInput"
+        class="search-input"
+        placeholder="ابحث عن لعبة..."
+      />
     </div>
 
-    <!-- قسم تحميل ماين كرفت الخاص بك للايفون داخل نفس الموقع -->
-    <section class="custom-dl-page" id="minecraftIosPage">
-      <div class="dl-top-bar">
-        <strong>صفحة تحميل ماين كرفت — ايفون</strong>
-        <button type="button" class="back-btn" id="backToHomeBtn">← رجوع للمكتبة</button>
-      </div>
+    <div class="tabs-wrap" id="tabsBar"></div>
 
-      <div class="dl-hero-box">
-        <div class="mc-thumb" aria-hidden="true">
-          <span class="mc-logo-text">MINECRAFT</span>
-        </div>
-        <div>
-          <div class="dl-box-title">ماين كرفت (Minecraft) — iOS</div>
-          <div class="dl-box-sub">قسم التحميل الخاص بك داخل Maher Games Hub</div>
-        </div>
-      </div>
+    <div class="section-head">
+      <h2>الأكثر شعبية</h2>
+      <span id="itemsCountLabel">لعبة واحدة</span>
+    </div>
 
-      <div class="dl-footer-action">
-        <div class="dl-caption">تحميل ماين كرفت الايفون</div>
-        <button type="button" class="dl-main-btn" id="startMinecraftIosDownload">
-          ⬇ تحميل ماين كرفت الايفون
-        </button>
-      </div>
-    </section>
+    <div class="items-list" id="gamesList"></div>
   </main>
 
   <div class="drawer-backdrop" id="drawerBackdrop">
@@ -709,18 +622,14 @@
         <h3 id="deviceModalTitle">تحميل اللعبة</h3>
         <button type="button" class="icon-btn" id="closeDeviceModal">✕</button>
       </div>
-      <div class="device-question">ايش هو جوالك؟</div>
-      <div class="device-grid" id="deviceGrid"></div>
+      <div id="deviceModalBody"></div>
     </div>
   </div>
 
   <script>
-    const STORAGE_KEY = "maher_games_hub_ios_local_page_v1";
+    const STORAGE_KEY = "maher_games_hub_modal_menu_v1";
 
-    // حط هنا رابط ملف ماين كرفت للايفون الخاص فيك (مثال: رابط ملف ipa أو ملف مباشر)
-    // إذا تركته فارغاً سيقوم بتنزيل الملف Minecraft-iOS.ipa المدمج داخل الصفحة
-    const IOS_MINECRAFT_DOWNLOAD_URL = "";
-    const IOS_FILE_BASE64 = "TWluZWNyYWZ0IGlPUyBEb3dubG9hZCBQbGFjZWhvbGRlcg==";
+    const IOS_MINECRAFT_DOWNLOAD_URL = "https://iosboom.com/ar/app/minecraftpe-minecraft";
 
     const GAMES = [
       {
@@ -732,6 +641,7 @@
         version: "Mobile",
         logoLabel: "MINECRAFT",
         downloads: 0,
+        iosUrl: IOS_MINECRAFT_DOWNLOAD_URL,
         androidUrl: "https://apkbaba.com/minecraft",
         desc: "لعبة بناء واستكشاف العوالم المفتوحة مع دعم اختيار ايفون أو أندرويد."
       }
@@ -770,43 +680,69 @@
         .replace(/"/g, "&quot;");
     }
 
-    function showMinecraftIosPage() {
-      document.getElementById("homeView").style.display = "none";
-      document.getElementById("minecraftIosPage").classList.add("active");
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
+    function showDownloadMenu(game, platform) {
+      const isIos = platform === "ios";
+      const label = isIos ? "ايفون (iOS)" : "أندرويد (Android)";
+      const url = isIos ? game.iosUrl : game.androidUrl;
+      const fileName = isIos ? "Minecraft-iOS.ipa" : "Minecraft-Android.apk";
 
-    function showHomePage() {
-      document.getElementById("minecraftIosPage").classList.remove("active");
-      document.getElementById("homeView").style.display = "block";
-    }
+      document.getElementById("deviceModalTitle").textContent = `قائمة تحميل ${game.title}`;
+      document.getElementById("deviceModalBody").innerHTML = `
+        <div class="device-grid single-col">
+          <div class="dl-card">
+            <div><strong>الجهاز:</strong> ${escapeHtml(label)}</div>
+            <div><strong>الحجم:</strong> ${escapeHtml(game.size)}</div>
+            <div class="dl-url">${escapeHtml(url || "غير متوفر")}</div>
+          </div>
+          <a
+            href="${escapeHtml(url)}"
+            target="_blank"
+            rel="noopener noreferrer"
+            download="${escapeHtml(fileName)}"
+            class="choice-btn ${isIos ? "choice-ios" : "choice-android"}"
+            id="confirmDownloadBtn"
+          >
+            ⬇ تحميل ${escapeHtml(label)}
+          </a>
+          <button type="button" class="back-btn" id="backToDeviceChoiceBtn">
+            ← تغيير نوع الجوال
+          </button>
+        </div>
+      `;
 
-    function triggerIosDownload() {
-      const mcGame = state.games.find((g) => g.id === "minecraft");
-      if (mcGame) {
-        mcGame.downloads = (Number(mcGame.downloads) || 0) + 1;
+      document.getElementById("confirmDownloadBtn").addEventListener("click", () => {
+        game.downloads = (Number(game.downloads) || 0) + 1;
         saveGames();
         renderGames();
-      }
+      });
 
-      const url = (IOS_MINECRAFT_DOWNLOAD_URL || "").trim();
-      const link = document.createElement("a");
-      if (url) {
-        link.href = url;
-      } else {
-        // الملف المرفق (Minecraft-iOS.ipa) مدمج داخل الصفحة
-        const bin = atob(IOS_FILE_BASE64);
-        const bytes = new Uint8Array(bin.length);
-        for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-        const blobUrl = URL.createObjectURL(new Blob([bytes], { type: "application/octet-stream" }));
-        link.href = blobUrl;
-        setTimeout(() => URL.revokeObjectURL(blobUrl), 1500);
-      }
-      link.download = "Minecraft-iOS.ipa";
-      link.rel = "noopener noreferrer";
-      document.body.appendChild(link);
-      link.click();
-      link.remove();
+      document.getElementById("backToDeviceChoiceBtn").addEventListener("click", () => {
+        openDeviceModal(game.id);
+      });
+    }
+
+    function openDeviceModal(gameId) {
+      const game = state.games.find((g) => g.id === gameId);
+      if (!game) return;
+
+      document.getElementById("deviceModalTitle").textContent = `تحميل ${game.title}`;
+      document.getElementById("deviceModalBody").innerHTML = `
+        <div class="device-question">ايش هو جوالك؟</div>
+        <div class="device-grid">
+          <button type="button" class="choice-btn choice-ios" id="btnIos"> ايفون</button>
+          <button type="button" class="choice-btn choice-android" id="btnAndroid">🤖 أندرويد</button>
+        </div>
+      `;
+
+      document.getElementById("btnIos").addEventListener("click", () => {
+        showDownloadMenu(game, "ios");
+      });
+
+      document.getElementById("btnAndroid").addEventListener("click", () => {
+        showDownloadMenu(game, "android");
+      });
+
+      document.getElementById("deviceModal").classList.add("open");
     }
 
     function renderTabs() {
@@ -826,40 +762,6 @@
           renderGames();
         });
       });
-    }
-
-    function openDeviceModal(gameId) {
-      const game = state.games.find((g) => g.id === gameId);
-      if (!game) return;
-
-      document.getElementById("deviceModalTitle").textContent = `تحميل ${game.title}`;
-      document.getElementById("deviceGrid").innerHTML = `
-        <button type="button" class="choice-btn choice-ios" id="btnIos">
-           ايفون
-        </button>
-        <a
-          href="${escapeHtml(game.androidUrl)}"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="choice-btn choice-android"
-          id="btnAndroid"
-        >
-          🤖 أندرويد
-        </a>
-      `;
-
-      document.getElementById("btnIos").addEventListener("click", () => {
-        document.getElementById("deviceModal").classList.remove("open");
-        showMinecraftIosPage();
-      });
-
-      document.getElementById("btnAndroid").addEventListener("click", () => {
-        game.downloads = (Number(game.downloads) || 0) + 1;
-        saveGames();
-        renderGames();
-      });
-
-      document.getElementById("deviceModal").classList.add("open");
     }
 
     function renderGames() {
@@ -921,9 +823,6 @@
       });
     }
 
-    document.getElementById("backToHomeBtn").addEventListener("click", showHomePage);
-    document.getElementById("startMinecraftIosDownload").addEventListener("click", triggerIosDownload);
-
     function toggleTheme() {
       const html = document.documentElement;
       const next = html.getAttribute("data-theme") === "dark" ? "light" : "dark";
@@ -948,7 +847,6 @@
     });
     document.querySelectorAll(".drawer-link[data-tab]").forEach((btn) => {
       btn.addEventListener("click", () => {
-        showHomePage();
         state.activeTab = btn.dataset.tab;
         renderTabs();
         renderGames();
