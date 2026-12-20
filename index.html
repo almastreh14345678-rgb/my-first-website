@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover" />
-<title>قنص الموتى — GTA City v3.1</title>
+<title>قنص الموتى — GTA City v3.2</title>
 <style>
   :root { --hud-scale: 1; --panel: rgba(12, 16, 24, 0.74); --border: rgba(255,255,255,0.16); }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; user-select: none; }
@@ -28,7 +28,7 @@
   #stamFill { background: linear-gradient(90deg, #0284c7, #38bdf8); }
   .row { display: flex; align-items: center; gap: 6px; }
   .actions { display: flex; gap: 6px; pointer-events: auto; }
-  .mini { background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.22); color: #fff; border-radius: 9px; padding: 6px 9px; font-size: 12px; cursor: pointer; }
+  .mini { background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.22); color: #fff; border-radius: 9px; padding: 6px 9px; font-size: 12px; cursor: pointer; touch-action: manipulation; }
   #prompt { position: fixed; left: 50%; bottom: 165px; transform: translateX(-50%); z-index: 14; background: rgba(15,23,42,0.88); border: 1px solid rgba(250,204,21,0.55); color: #fef08a; padding: 7px 14px; border-radius: 12px; font-size: 13px; display: none; }
   #feed { position: fixed; top: 76px; right: 14px; z-index: 11; display: flex; flex-direction: column; gap: 5px; pointer-events: none; }
   .item { background: rgba(15,23,42,0.82); border-right: 3px solid #ef4444; padding: 5px 10px; border-radius: 8px; font-size: 12px; }
@@ -36,11 +36,12 @@
   #joy { position: fixed; left: 18px; bottom: 20px; width: 128px; height: 128px; border-radius: 50%; background: rgba(15,23,42,0.45); border: 1.5px solid rgba(255,255,255,0.25); z-index: 15; pointer-events: auto; }
   #knob { position: absolute; left: 50%; top: 50%; width: 52px; height: 52px; margin: -26px 0 0 -26px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #f87171, #991b1b); border: 2px solid #fff; }
   #cluster { position: fixed; right: 16px; bottom: 18px; z-index: 16; pointer-events: auto; display: grid; grid-template-columns: repeat(3, 62px); grid-template-rows: repeat(2, 62px); gap: 8px; transform: scale(var(--hud-scale)); transform-origin: bottom right; }
-  .btn { border-radius: 18px; border: 1.5px solid rgba(255,255,255,0.28); background: rgba(15,23,42,0.72); color: #fff; font-weight: 700; font-size: 11px; display: flex; align-items: center; justify-content: center; text-align: center; cursor: pointer; }
+  .btn { border-radius: 18px; border: 1.5px solid rgba(255,255,255,0.28); background: rgba(15,23,42,0.72); color: #fff; font-weight: 700; font-size: 11px; display: flex; align-items: center; justify-content: center; text-align: center; cursor: pointer; touch-action: manipulation; }
   #fireBtn { grid-column: 3; grid-row: 1 / span 2; border-radius: 26px; background: radial-gradient(circle at 35% 30%, #ef4444, #991b1b); font-size: 15px; }
-  .overlay { position: fixed; inset: 0; z-index: 30; background: rgba(7,11,18,0.88); backdrop-filter: blur(10px); display: flex; align-items: center; justify-content: center; padding: 18px; }
+  .overlay { position: fixed; inset: 0; z-index: 999; pointer-events: auto; touch-action: manipulation; background: rgba(7,11,18,0.88); backdrop-filter: blur(10px); display: flex; align-items: center; justify-content: center; padding: 18px; }
   .card { width: min(500px, 100%); background: #111827; border: 1px solid rgba(255,255,255,0.16); border-radius: 22px; padding: 22px; text-align: center; }
-  .primary { width: 100%; border: none; border-radius: 14px; padding: 14px; background: linear-gradient(90deg,#dc2626,#ef4444); color: #fff; font-size: 17px; font-weight: 800; cursor: pointer; margin-top: 10px; touch-action: manipulation; }
+  .primary { width: 100%; border: none; border-radius: 14px; padding: 14px; background: linear-gradient(90deg,#dc2626,#ef4444); color: #fff; font-size: 17px; font-weight: 800; cursor: pointer; margin-top: 10px; touch-action: manipulation; position: relative; z-index: 1000; }
+  #errBox { margin-top: 10px; color: #fca5a5; font-size: 12px; word-break: break-word; }
   .hidden { display: none !important; }
 </style>
 </head>
@@ -85,9 +86,10 @@
 
   <div class="overlay" id="startOverlay">
     <div class="card">
-      <h1 style="margin:0 0 8px">قنص الموتى — GTA City v3.1</h1>
+      <h1 style="margin:0 0 8px">قنص الموتى — GTA City v3.2</h1>
       <p style="color:#cbd5e1;font-size:14px;line-height:1.6">مدينة وممشى، محلات وبياعين، سيارات قابلة للسرقة، مشاة، شرطة تطاردك، زومبي مع بتر أرجل وعظام وزحف وقطع رأس، و3 زوايا كاميرا.</p>
       <button class="primary" id="startBtn" type="button">ابدأ اللعب الآن</button>
+      <div id="errBox"></div>
     </div>
   </div>
 
@@ -99,6 +101,11 @@
   </div>
 
 <script>
+window.addEventListener('error', (e) => {
+  const box = document.getElementById('errBox');
+  if (box) box.textContent = 'خطأ: ' + (e.message || 'غير معروف');
+});
+
 (() => {
   const canvas = document.getElementById('gameCanvas');
   const ctx = canvas.getContext('2d', { alpha: false });
@@ -126,12 +133,7 @@
       { x: 6,  z: 2,  vx: 0, vz: 0, yaw: 0, color: '#2563eb', stolen: false, hp: 150 },
       { x: -8, z: -20, vx: 0, vz: 0, yaw: 0, color: '#16a34a', stolen: false, hp: 150 }
     ],
-    policeCars: [],
-    civs: [],
-    zombies: [],
-    particles: [],
-    bones: [],
-    decals: []
+    policeCars: [], civs: [], zombies: [], particles: [], bones: [], decals: []
   };
 
   function resize() {
@@ -152,65 +154,45 @@
 
   function addWanted(lvl) {
     state.wanted = Math.min(5, Math.max(state.wanted, lvl));
-    const targetPolice = state.wanted;
-    while (state.policeCars.length < targetPolice) {
-      state.policeCars.push({
-        x: (Math.random() < 0.5 ? -1 : 1) * 14,
-        z: state.player.z - 28 - Math.random() * 14,
-        yaw: 0, hp: 140
-      });
+    while (state.policeCars.length < state.wanted) {
+      state.policeCars.push({ x: (Math.random() < 0.5 ? -1 : 1) * 14, z: state.player.z - 28 - Math.random() * 14, yaw: 0, hp: 140 });
     }
   }
 
   function seedEntities() {
-    state.civs = [];
-    for (let i = 0; i < 6; i++) {
-      state.civs.push({
-        x: (Math.random() - 0.5) * 20, z: -18 + Math.random() * 38,
-        hp: 60, alive: true, walk: Math.random() * 6,
-        color: ['#e2e8f0','#f97316','#38bdf8','#a3e635'][i % 4]
-      });
-    }
-    state.zombies = [];
-    for (let i = 0; i < 8; i++) {
-      state.zombies.push({
-        x: (Math.random() - 0.5) * 22, z: -26 + Math.random() * 18,
-        hp: 100, legHp: 50, legSevered: false, headSevered: false, crawling: false, dead: false,
-        speed: 1, walk: Math.random() * 6, trail: 0
-      });
-    }
+    state.civs = Array.from({ length: 6 }, (_, i) => ({
+      x: (Math.random() - 0.5) * 20, z: -18 + Math.random() * 38,
+      hp: 60, alive: true, walk: Math.random() * 6, color: ['#e2e8f0','#f97316','#38bdf8','#a3e635'][i % 4]
+    }));
+    state.zombies = Array.from({ length: 8 }, () => ({
+      x: (Math.random() - 0.5) * 22, z: -26 + Math.random() * 18,
+      hp: 100, legHp: 50, legSevered: false, headSevered: false, crawling: false, dead: false,
+      speed: 1, walk: Math.random() * 6, trail: 0
+    }));
     state.policeCars = [];
   }
 
   function project(wx, wy, wz) {
     const p = state.player;
     let camX = p.x, camY = 1.72, camZ = p.z, yaw = p.yaw;
-    if (CAM_MODES[state.camIdx] === '3rd') {
-      camX -= Math.sin(yaw) * 4.8; camZ -= Math.cos(yaw) * 4.8; camY = 2.6;
-    } else if (CAM_MODES[state.camIdx] === '2nd') {
-      camX += Math.cos(yaw) * 5.2; camY = 3.2; yaw -= 0.45;
-    }
+    if (CAM_MODES[state.camIdx] === '3rd') { camX -= Math.sin(yaw) * 4.8; camZ -= Math.cos(yaw) * 4.8; camY = 2.6; }
+    else if (CAM_MODES[state.camIdx] === '2nd') { camX += Math.cos(yaw) * 5.2; camY = 3.2; yaw -= 0.45; }
     const dx = wx - camX, dy = wy - camY, dz = wz - camZ;
     const cosY = Math.cos(-yaw), sinY = Math.sin(-yaw);
     const rx = dx * cosY - dz * sinY, rz = dx * sinY + dz * cosY;
     if (rz <= 0.4) return null;
     const fov = Math.min(window.innerWidth, window.innerHeight) * 0.9;
-    const pitchOff = Math.tan(p.pitch) * fov;
-    return { x: window.innerWidth * 0.5 + (rx / rz) * fov, y: window.innerHeight * 0.5 - (dy / rz) * fov + pitchOff, z: rz, scale: fov / rz };
+    return { x: window.innerWidth * 0.5 + (rx / rz) * fov, y: window.innerHeight * 0.5 - (dy / rz) * fov + Math.tan(p.pitch) * fov, z: rz, scale: fov / rz };
   }
 
   function spawnBlood(x, y, z, count = 8) {
-    for (let i = 0; i < count; i++) {
-      state.particles.push({ x, y, z, vx: (Math.random()-0.5)*5, vy: 1.5+Math.random()*3.5, vz: (Math.random()-0.5)*5, life: 0.5 });
-    }
+    for (let i = 0; i < count; i++) state.particles.push({ x, y, z, vx: (Math.random()-0.5)*5, vy: 1.5+Math.random()*3.5, vz: (Math.random()-0.5)*5, life: 0.5 });
     state.decals.push({ x, z, r: 0.9 + Math.random()*0.6 });
     if (state.decals.length > 120) state.decals.shift();
   }
 
   function spawnBones(x, y, z) {
-    for (let i = 0; i < 4; i++) {
-      state.bones.push({ x, y, z, vx: (Math.random()-0.5)*5, vy: 3+Math.random()*3, vz: (Math.random()-0.5)*5, rot: Math.random()*6, life: 5 });
-    }
+    for (let i = 0; i < 4; i++) state.bones.push({ x, y, z, vx: (Math.random()-0.5)*5, vy: 3+Math.random()*3, vz: (Math.random()-0.5)*5, rot: Math.random()*6, life: 5 });
   }
 
   function shoot() {
@@ -257,44 +239,39 @@
 
   function interact() {
     const p = state.player;
-    if (p.inCar) {
-      p.inCar.vx = 0; p.inCar.vz = 0;
-      p.inCar = null;
-      feed('نزلت من السيارة');
-      return;
-    }
+    if (p.inCar) { p.inCar.vx = 0; p.inCar.vz = 0; p.inCar = null; feed('نزلت من السيارة'); return; }
     for (const car of state.cars) {
-      if (Math.hypot(car.x - p.x, car.z - p.z) < 4.5) {
-        p.inCar = car; car.stolen = true;
-        addWanted(Math.max(1, state.wanted));
-        feed('🚗 سرقت سيارة! الشرطة تراقبك');
-        return;
-      }
+      if (Math.hypot(car.x - p.x, car.z - p.z) < 4.5) { p.inCar = car; car.stolen = true; addWanted(Math.max(1, state.wanted)); feed('🚗 سرقت سيارة! الشرطة تراقبك'); return; }
     }
     for (const b of state.buildings) {
       if (b.shop && !b.clerkRobbed && Math.hypot(b.x - p.x, b.z + b.d * 0.6 - p.z) < 6.5) {
         b.clerkRobbed = true;
         const loot = 350 + Math.floor(Math.random() * 450);
-        state.cash += loot;
-        addWanted(Math.max(2, state.wanted + 1));
-        feed(`💰 هددت راعي المحل وأخذت $${loot}!`, true);
-        return;
+        state.cash += loot; addWanted(Math.max(2, state.wanted + 1));
+        feed(`💰 هددت راعي المحل وأخذت $${loot}!`, true); return;
       }
     }
   }
 
-  function startGame(e) {
-    if (e && e.cancelable) e.preventDefault();
-    try { seedEntities(); } catch (_) {}
-    state.running = true;
-    state.paused = false;
-    state.hp = 100;
-    state.stamina = 100;
-    document.getElementById('startOverlay').classList.add('hidden');
-    document.getElementById('pauseOverlay').classList.add('hidden');
+  let startLock = 0;
+  function startGame() {
+    const now = Date.now();
+    if (now - startLock < 250) return;
+    startLock = now;
+    seedEntities();
+    state.running = true; state.paused = false; state.hp = 100; state.stamina = 100;
+    const startOverlay = document.getElementById('startOverlay');
+    const pauseOverlay = document.getElementById('pauseOverlay');
+    startOverlay.classList.add('hidden'); startOverlay.style.display = 'none';
+    pauseOverlay.classList.add('hidden'); pauseOverlay.style.display = 'none';
     resize();
     feed('بدأت اللعبة — استمتع!', true);
   }
+
+  const startBtn = document.getElementById('startBtn');
+  startBtn.onclick = startGame;
+  startBtn.addEventListener('pointerdown', (e) => { e.stopPropagation(); startGame(); });
+  startBtn.addEventListener('click', (e) => { e.stopPropagation(); startGame(); });
 
   const keys = {};
   window.addEventListener('keydown', e => {
@@ -334,10 +311,6 @@
   const endLook = e => { if (e.pointerId === lookId) lookId = null; };
   window.addEventListener('pointerup', endLook); window.addEventListener('pointercancel', endLook);
 
-  const startBtn = document.getElementById('startBtn');
-  startBtn.addEventListener('click', startGame);
-  startBtn.addEventListener('touchend', startGame, { passive: false });
-
   const fireBtn = document.getElementById('fireBtn');
   fireBtn.addEventListener('pointerdown', e => { e.preventDefault(); state.firing = true; shoot(); });
   const stopFire = () => state.firing = false;
@@ -347,8 +320,17 @@
   document.getElementById('reloadBtn').addEventListener('click', () => state.reloadT = 1.2);
   document.getElementById('camBtn').addEventListener('click', () => state.camIdx = (state.camIdx + 1) % CAM_MODES.length);
   document.getElementById('jumpBtn').addEventListener('click', () => { if (state.player.grounded) { state.player.vy = 6; state.player.grounded = false; } });
-  document.getElementById('pauseBtn').addEventListener('click', () => { state.paused = !state.paused; document.getElementById('pauseOverlay').classList.toggle('hidden', !state.paused); });
-  document.getElementById('resumeBtn').addEventListener('click', () => { state.paused = false; document.getElementById('pauseOverlay').classList.add('hidden'); });
+  document.getElementById('pauseBtn').addEventListener('click', () => {
+    state.paused = !state.paused;
+    const po = document.getElementById('pauseOverlay');
+    po.classList.toggle('hidden', !state.paused);
+    po.style.display = state.paused ? 'flex' : 'none';
+  });
+  document.getElementById('resumeBtn').addEventListener('click', () => {
+    state.paused = false;
+    const po = document.getElementById('pauseOverlay');
+    po.classList.add('hidden'); po.style.display = 'none';
+  });
 
   function update(dt) {
     if (!state.running || state.paused) return;
@@ -390,10 +372,7 @@
       const dx = p.x - pc.x, dz = p.z - pc.z, dist = Math.hypot(dx, dz) || 1;
       pc.yaw = Math.atan2(dx, dz);
       if (dist > 4.2) { pc.x += (dx/dist)*8.2*dt; pc.z += (dz/dist)*8.2*dt; }
-      else {
-        state.hp -= 9 * dt;
-        const df = document.getElementById('damageFlash'); df.style.opacity = '0.7'; setTimeout(() => df.style.opacity = '0', 120);
-      }
+      else { state.hp -= 9 * dt; const df = document.getElementById('damageFlash'); df.style.opacity = '0.7'; setTimeout(() => df.style.opacity = '0', 120); }
     }
 
     for (const z of state.zombies) {
@@ -405,11 +384,7 @@
       if (z.crawling) { z.trail -= dt; if (z.trail <= 0) { z.trail = 0.2; state.decals.push({ x: z.x, z: z.z, r: 0.7 }); } }
     }
 
-    for (const c of state.civs) {
-      if (!c.alive) continue;
-      c.walk += dt * 2.2; c.x += Math.sin(c.walk) * 0.6 * dt;
-    }
-
+    for (const c of state.civs) { if (c.alive) { c.walk += dt * 2.2; c.x += Math.sin(c.walk) * 0.6 * dt; } }
     for (const b of state.bones) { b.life -= dt; b.vy -= 14*dt; b.x += b.vx*dt; b.y = Math.max(0.08, b.y + b.vy*dt); b.z += b.vz*dt; b.rot += 10*dt; }
     state.bones = state.bones.filter(b => b.life > 0);
     for (const pt of state.particles) { pt.life -= dt; pt.vy -= 14*dt; pt.x += pt.vx*dt; pt.y = Math.max(0.05, pt.y + pt.vy*dt); pt.z += pt.vz*dt; }
@@ -433,31 +408,18 @@
     ctx.fillStyle = sky; ctx.fillRect(0,0,w,horizon+2);
     ctx.fillStyle = '#c8c3b8'; ctx.fillRect(0,horizon,w,h-horizon);
 
-    for (const d of state.decals) {
-      const p = project(d.x, 0.02, d.z); if (!p) continue;
-      ctx.fillStyle = 'rgba(120,14,20,0.75)';
-      ctx.beginPath(); ctx.ellipse(p.x, p.y, d.r*p.scale*0.03, d.r*p.scale*0.01, 0, 0, Math.PI*2); ctx.fill();
-    }
-
+    for (const d of state.decals) { const p = project(d.x, 0.02, d.z); if (!p) continue; ctx.fillStyle = 'rgba(120,14,20,0.75)'; ctx.beginPath(); ctx.ellipse(p.x, p.y, d.r*p.scale*0.03, d.r*p.scale*0.01, 0, 0, Math.PI*2); ctx.fill(); }
     for (const b of state.buildings) {
       const p = project(b.x, 0, b.z); if (!p) continue;
       const bw = b.w * p.scale * 0.055, bh = b.h * p.scale * 0.055;
       ctx.fillStyle = b.color; ctx.fillRect(p.x - bw/2, p.y - bh, bw, bh);
-      if (b.shop) {
-        ctx.fillStyle = b.clerkRobbed ? '#64748b' : '#facc15';
-        ctx.fillRect(p.x - bw*0.35, p.y - bh*0.28, bw*0.7, 14);
-      }
+      if (b.shop) { ctx.fillStyle = b.clerkRobbed ? '#64748b' : '#facc15'; ctx.fillRect(p.x - bw*0.35, p.y - bh*0.28, bw*0.7, 14); }
     }
-
     const drawCar = (car, isPolice) => {
       const p = project(car.x, 0, car.z); if (!p) continue;
       const cw = 64*p.scale*0.03, ch = 26*p.scale*0.03;
-      ctx.fillStyle = isPolice ? '#111827' : car.color;
-      ctx.fillRect(p.x - cw/2, p.y - ch, cw, ch);
-      if (isPolice) {
-        ctx.fillStyle = Math.floor(performance.now()/200)%2 ? '#ef4444' : '#3b82f6';
-        ctx.fillRect(p.x - 10, p.y - ch - 6, 20, 6);
-      }
+      ctx.fillStyle = isPolice ? '#111827' : car.color; ctx.fillRect(p.x - cw/2, p.y - ch, cw, ch);
+      if (isPolice) { ctx.fillStyle = Math.floor(performance.now()/200)%2 ? '#ef4444' : '#3b82f6'; ctx.fillRect(p.x - 10, p.y - ch - 6, 20, 6); }
     };
     state.cars.forEach(c => drawCar(c, false));
     state.policeCars.forEach(c => drawCar(c, true));
@@ -469,20 +431,16 @@
       ctx.fillStyle = c.color; ctx.fillRect(p.x - 10*s, p.y - 52*s, 20*s, 32*s);
       ctx.fillStyle = '#e5c1a1'; ctx.beginPath(); ctx.arc(p.x, p.y - 60*s, 8*s, 0, Math.PI*2); ctx.fill();
     }
-
     for (const z of state.zombies) {
       const p = project(z.x, 0, z.z); if (!p) continue;
       const s = Math.min(2.1, p.scale*0.035);
       ctx.save(); ctx.translate(p.x, p.y);
       if (z.dead) ctx.rotate(Math.PI*0.45);
-      ctx.fillStyle = z.legSevered ? '#7f1d1d' : '#1e293b';
-      ctx.fillRect(-10*s, -26*s, 20*s, 26*s);
-      ctx.fillStyle = '#3f4d3b';
-      ctx.fillRect(-14*s, z.crawling ? -24*s : -62*s, 28*s, z.crawling ? 20*s : 36*s);
+      ctx.fillStyle = z.legSevered ? '#7f1d1d' : '#1e293b'; ctx.fillRect(-10*s, -26*s, 20*s, 26*s);
+      ctx.fillStyle = '#3f4d3b'; ctx.fillRect(-14*s, z.crawling ? -24*s : -62*s, 28*s, z.crawling ? 20*s : 36*s);
       if (!z.headSevered) { ctx.fillStyle = '#7b8a72'; ctx.beginPath(); ctx.arc(0, z.crawling ? -32*s : -72*s, 10*s, 0, Math.PI*2); ctx.fill(); }
       ctx.restore();
     }
-
     for (const b of state.bones) { const p = project(b.x, b.y, b.z); if (!p) continue; ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(b.rot); ctx.fillStyle='#f3ead8'; ctx.fillRect(-6,-2,12,4); ctx.restore(); }
     for (const pt of state.particles) { const p = project(pt.x, pt.y, pt.z); if (!p) continue; ctx.fillStyle='#dc2626'; ctx.beginPath(); ctx.arc(p.x,p.y,4,0,Math.PI*2); ctx.fill(); }
 
