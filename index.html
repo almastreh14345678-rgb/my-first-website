@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover" />
-<title>قنص الموتى — GTA City v3</title>
+<title>قنص الموتى — GTA City v3.1</title>
 <style>
   :root { --hud-scale: 1; --panel: rgba(12, 16, 24, 0.74); --border: rgba(255,255,255,0.16); }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; user-select: none; }
@@ -40,7 +40,7 @@
   #fireBtn { grid-column: 3; grid-row: 1 / span 2; border-radius: 26px; background: radial-gradient(circle at 35% 30%, #ef4444, #991b1b); font-size: 15px; }
   .overlay { position: fixed; inset: 0; z-index: 30; background: rgba(7,11,18,0.88); backdrop-filter: blur(10px); display: flex; align-items: center; justify-content: center; padding: 18px; }
   .card { width: min(500px, 100%); background: #111827; border: 1px solid rgba(255,255,255,0.16); border-radius: 22px; padding: 22px; text-align: center; }
-  .primary { width: 100%; border: none; border-radius: 14px; padding: 14px; background: linear-gradient(90deg,#dc2626,#ef4444); color: #fff; font-size: 17px; font-weight: 800; cursor: pointer; margin-top: 10px; }
+  .primary { width: 100%; border: none; border-radius: 14px; padding: 14px; background: linear-gradient(90deg,#dc2626,#ef4444); color: #fff; font-size: 17px; font-weight: 800; cursor: pointer; margin-top: 10px; touch-action: manipulation; }
   .hidden { display: none !important; }
 </style>
 </head>
@@ -85,7 +85,7 @@
 
   <div class="overlay" id="startOverlay">
     <div class="card">
-      <h1 style="margin:0 0 8px">قنص الموتى — GTA City v3</h1>
+      <h1 style="margin:0 0 8px">قنص الموتى — GTA City v3.1</h1>
       <p style="color:#cbd5e1;font-size:14px;line-height:1.6">مدينة وممشى، محلات وبياعين، سيارات قابلة للسرقة، مشاة، شرطة تطاردك، زومبي مع بتر أرجل وعظام وزحف وقطع رأس، و3 زوايا كاميرا.</p>
       <button class="primary" id="startBtn" type="button">ابدأ اللعب الآن</button>
     </div>
@@ -283,6 +283,19 @@
     }
   }
 
+  function startGame(e) {
+    if (e && e.cancelable) e.preventDefault();
+    try { seedEntities(); } catch (_) {}
+    state.running = true;
+    state.paused = false;
+    state.hp = 100;
+    state.stamina = 100;
+    document.getElementById('startOverlay').classList.add('hidden');
+    document.getElementById('pauseOverlay').classList.add('hidden');
+    resize();
+    feed('بدأت اللعبة — استمتع!', true);
+  }
+
   const keys = {};
   window.addEventListener('keydown', e => {
     keys[e.code] = true;
@@ -321,6 +334,10 @@
   const endLook = e => { if (e.pointerId === lookId) lookId = null; };
   window.addEventListener('pointerup', endLook); window.addEventListener('pointercancel', endLook);
 
+  const startBtn = document.getElementById('startBtn');
+  startBtn.addEventListener('click', startGame);
+  startBtn.addEventListener('touchend', startGame, { passive: false });
+
   const fireBtn = document.getElementById('fireBtn');
   fireBtn.addEventListener('pointerdown', e => { e.preventDefault(); state.firing = true; shoot(); });
   const stopFire = () => state.firing = false;
@@ -332,10 +349,6 @@
   document.getElementById('jumpBtn').addEventListener('click', () => { if (state.player.grounded) { state.player.vy = 6; state.player.grounded = false; } });
   document.getElementById('pauseBtn').addEventListener('click', () => { state.paused = !state.paused; document.getElementById('pauseOverlay').classList.toggle('hidden', !state.paused); });
   document.getElementById('resumeBtn').addEventListener('click', () => { state.paused = false; document.getElementById('pauseOverlay').classList.add('hidden'); });
-  document.getElementById('startBtn').addEventListener('click', () => {
-    seedEntities(); state.running = true; state.paused = false;
-    document.getElementById('startOverlay').classList.add('hidden');
-  });
 
   function update(dt) {
     if (!state.running || state.paused) return;
