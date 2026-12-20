@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover" />
-<title>قنص الموتى — GTA City v3.5</title>
+<title>قنص الموتى — GTA City v3.6</title>
 <style>
   :root { --hud-scale: 1; --panel: rgba(12, 16, 24, 0.74); --border: rgba(255,255,255,0.16); }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; user-select: none; }
   html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #0d1420; color: #f8fafc; font-family: system-ui, -apple-system, sans-serif; touch-action: none; }
-  #gameCanvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; z-index: 1; }
+  #gameCanvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; z-index: 1; background: #1d6ec2; }
   #damageFlash { position: fixed; inset: 0; pointer-events: none; z-index: 4; opacity: 0; background: radial-gradient(circle, transparent 48%, rgba(185,28,28,0.65) 100%); transition: opacity 0.12s; }
   #crosshair { position: fixed; left: 50%; top: 50%; width: 22px; height: 22px; transform: translate(-50%,-50%); pointer-events: none; z-index: 5; }
   #crosshair i { position: absolute; background: rgba(255,255,255,0.92); border-radius: 2px; }
@@ -94,7 +94,7 @@
 <script>
 (() => {
   const canvas = document.getElementById('gameCanvas');
-  const ctx = canvas.getContext('2d', { alpha: false });
+  const ctx = canvas.getContext('2d');
 
   const CAM_MODES = ['1st', '3rd', '2nd'];
   const WEAPONS = [
@@ -119,16 +119,24 @@
       { x: 6,  z: 2,  yaw: 0, color: '#2563eb' },
       { x: -8, z: -20, yaw: 0, color: '#16a34a' }
     ],
-    policeCars: [], civs: [], zombies: [], particles: [], bones: [], decals: []
+    policeCars: [], civs: [], zombies: [], particles: [], bones: [], decals: [],
+    lastErr: ''
   };
 
+  let viewW = window.innerWidth || 390;
+  let viewH = window.innerHeight || 844;
+  let dpr = 1;
+
   function resize() {
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    canvas.width = Math.max(1, Math.floor(window.innerWidth * dpr));
-    canvas.height = Math.max(1, Math.floor(window.innerHeight * dpr));
+    viewW = Math.max(1, window.innerWidth || document.documentElement.clientWidth || 390);
+    viewH = Math.max(1, window.innerHeight || document.documentElement.clientHeight || 844);
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.floor(viewW * dpr);
+    canvas.height = Math.floor(viewH * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
-  window.addEventListener('resize', resize); resize();
+  window.addEventListener('resize', resize);
+  resize();
 
   function feed(text, ok = false) {
     const el = document.createElement('div');
@@ -180,8 +188,8 @@
     const cosY = Math.cos(-yaw), sinY = Math.sin(-yaw);
     const rx = dx * cosY - dz * sinY, rz = dx * sinY + dz * cosY;
     if (rz <= 0.4) return null;
-    const fov = Math.min(window.innerWidth, window.innerHeight) * 0.9;
-    return { x: window.innerWidth * 0.5 + (rx / rz) * fov, y: window.innerHeight * 0.5 - (dy / rz) * fov + Math.tan(p.pitch) * fov, z: rz, scale: fov / rz };
+    const fov = Math.min(viewW, viewH) * 0.9;
+    return { x: viewW * 0.5 + (rx / rz) * fov, y: viewH * 0.5 - (dy / rz) * fov + Math.tan(p.pitch) * fov, z: rz, scale: fov / rz };
   }
 
   function spawnBlood(x, y, z, count = 8) {
@@ -201,7 +209,7 @@
     state.ammo[state.wepIdx]--; state.fireCd = w.rate; state.muzzle = 0.07; state.recoil = 1;
     state.player.pitch = Math.max(-0.5, Math.min(0.5, state.player.pitch + 0.015));
 
-    const cx = window.innerWidth * 0.5, cy = window.innerHeight * 0.5;
+    const cx = viewW * 0.5, cy = viewH * 0.5;
     for (const z of state.zombies) {
       if (z.dead) continue;
       const pf = project(z.x, 0, z.z), ph = project(z.x, z.crawling ? 0.5 : 1.7, z.z);
@@ -277,7 +285,7 @@
 
   let lookId = null, lastLook = { x: 0, y: 0 };
   canvas.addEventListener('pointerdown', e => {
-    if (!state.running || state.paused || (e.clientX < window.innerWidth*0.32 && e.clientY > window.innerHeight*0.55)) return;
+    if (!state.running || state.paused || (e.clientX < viewW*0.32 && e.clientY > viewH*0.55)) return;
     lookId = e.pointerId; lastLook = { x: e.clientX, y: e.clientY };
   });
   window.addEventListener('pointermove', e => {
@@ -383,12 +391,21 @@
   }
 
   function render() {
-    const w = window.innerWidth, h = window.innerHeight;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const w = viewW, h = viewH;
     const horizon = Math.max(h*0.18, Math.min(h*0.82, h*0.48 + Math.tan(state.player.pitch)*h*0.6));
     const sky = ctx.createLinearGradient(0,0,0,horizon);
     sky.addColorStop(0,'#1d6ec2'); sky.addColorStop(1,'#dbeafe');
     ctx.fillStyle = sky; ctx.fillRect(0,0,w,horizon+2);
     ctx.fillStyle = '#c8c3b8'; ctx.fillRect(0,horizon,w,h-horizon);
+
+    // خطوط طريق بسيطة لتأكيد العمق والاتجاه
+    ctx.strokeStyle = 'rgba(255,255,255,0.55)';
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.moveTo(w*0.5, horizon);
+    ctx.lineTo(w*0.5 - Math.sin(state.player.yaw)*120, h);
+    ctx.stroke();
 
     for (const d of state.decals) { const p = project(d.x, 0.02, d.z); if (!p) continue; ctx.fillStyle = 'rgba(120,14,20,0.75)'; ctx.beginPath(); ctx.ellipse(p.x, p.y, d.r*p.scale*0.03, d.r*p.scale*0.01, 0, 0, Math.PI*2); ctx.fill(); }
     for (const b of state.buildings) {
@@ -431,13 +448,26 @@
       ctx.fillStyle = '#1f2937'; ctx.fillRect(wx-20, wy-45, state.wepIdx===2?160:95, 28);
       if (state.muzzle > 0) { ctx.fillStyle='#fb923c'; ctx.beginPath(); ctx.arc(wx+(state.wepIdx===2?145:85), wy-32, 34, 0, Math.PI*2); ctx.fill(); }
     }
+
+    if (state.lastErr) {
+      ctx.fillStyle = 'rgba(0,0,0,0.75)';
+      ctx.fillRect(10, h-40, w-20, 28);
+      ctx.fillStyle = '#fca5a5';
+      ctx.font = '12px monospace';
+      ctx.fillText(state.lastErr, 16, h-22);
+    }
   }
 
   seedEntities();
   let last = performance.now();
   function loop(now) {
-    const dt = Math.min(0.05, (now - last)/1000); last = now;
-    update(dt); render(); requestAnimationFrame(loop);
+    try {
+      const dt = Math.min(0.05, (now - last)/1000); last = now;
+      update(dt); render();
+    } catch (err) {
+      state.lastErr = String(err && err.message ? err.message : err);
+    }
+    requestAnimationFrame(loop);
   }
   requestAnimationFrame(loop);
 })();
