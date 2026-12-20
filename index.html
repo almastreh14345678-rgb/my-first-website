@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover" />
-<title>قنص الموتى — GTA City 3D</title>
+<title>قنص الموتى — GTA City 3D v4.1</title>
 <style>
-  :root { --panel: rgba(12, 16, 24, 0.72); --border: rgba(255,255,255,0.16); }
+  :root { --panel: rgba(12, 16, 24, 0.74); --border: rgba(255,255,255,0.16); }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; user-select: none; }
   html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #0b1220; color: #f8fafc; font-family: system-ui, -apple-system, sans-serif; touch-action: none; }
   #damageFlash { position: fixed; inset: 0; pointer-events: none; z-index: 4; opacity: 0; background: radial-gradient(circle, transparent 48%, rgba(185,28,28,0.65) 100%); transition: opacity 0.12s; }
@@ -28,9 +28,9 @@
   .row { display: flex; align-items: center; gap: 6px; }
   .actions { display: flex; gap: 6px; pointer-events: auto; }
   .mini { background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.22); color: #fff; border-radius: 9px; padding: 6px 9px; font-size: 12px; cursor: pointer; touch-action: manipulation; }
-  #prompt { position: fixed; left: 50%; bottom: 165px; transform: translateX(-50%); z-index: 14; background: rgba(15,23,42,0.9); border: 1px solid rgba(250,204,21,0.65); color: #fef08a; padding: 8px 16px; border-radius: 12px; font-size: 13px; display: none; }
+  #prompt { position: fixed; left: 50%; bottom: 165px; transform: translateX(-50%); z-index: 14; background: rgba(15,23,42,0.92); border: 1px solid rgba(250,204,21,0.7); color: #fef08a; padding: 8px 16px; border-radius: 12px; font-size: 13px; display: none; white-space: nowrap; }
   #feed { position: fixed; top: 82px; right: 14px; z-index: 11; display: flex; flex-direction: column; gap: 5px; pointer-events: none; }
-  .item { background: rgba(15,23,42,0.85); border-right: 3px solid #ef4444; padding: 6px 11px; border-radius: 8px; font-size: 12px; }
+  .item { background: rgba(15,23,42,0.86); border-right: 3px solid #ef4444; padding: 6px 11px; border-radius: 8px; font-size: 12px; }
   .item.ok { border-right-color: #22c55e; }
   #joy { position: fixed; left: 18px; bottom: 20px; width: 128px; height: 128px; border-radius: 50%; background: rgba(15,23,42,0.45); border: 1.5px solid rgba(255,255,255,0.25); z-index: 15; pointer-events: auto; touch-action: none; }
   #knob { position: absolute; left: 50%; top: 50%; width: 52px; height: 52px; margin: -26px 0 0 -26px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #f87171, #991b1b); border: 2px solid #fff; }
@@ -53,7 +53,7 @@
   <div id="hud">
     <div class="top-bar">
       <div class="box stats">
-        <span>المال<strong id="cashVal">$0</strong></span>
+        <span>المال<strong id="cashVal">$200</strong></span>
         <span>القتلى<strong id="killsVal">0</strong></span>
         <span>الزاوية<strong id="camVal">3rd</strong></span>
         <span>الشرطة<div class="stars" id="starsVal">☆☆☆☆☆</div></span>
@@ -75,7 +75,7 @@
 
   <div id="joy"><div id="knob"></div></div>
   <div id="cluster">
-    <button class="btn" id="actBtn" type="button">سرقة /<br>سطو</button>
+    <button class="btn" id="actBtn" type="button">تفاعل /<br>شراء</button>
     <button class="btn" id="switchBtn" type="button">تبديل<br>سلاح</button>
     <button class="btn" id="fireBtn" type="button">إطلاق</button>
     <button class="btn" id="reloadBtn" type="button">تلقيم</button>
@@ -93,13 +93,13 @@
 <script>
 (() => {
   if (!window.THREE) {
-    document.body.innerHTML = '<div style="color:#fff;padding:24px;text-align:center">تعذر تحميل محرك 3D (تحقق من الاتصال بالإنترنت).</div>';
+    document.body.innerHTML = '<div style="color:#fff;padding:24px;text-align:center">تعذر تحميل محرك 3D.</div>';
     return;
   }
 
   const scene = new THREE.Scene();
-  scene.background = new THREE.Color('#7dd3fc');
-  scene.fog = new THREE.FogExp2('#93c5fd', 0.0085);
+  scene.background = new THREE.Color('#60a5fa');
+  scene.fog = new THREE.FogExp2('#93c5fd', 0.007);
 
   const camera = new THREE.PerspectiveCamera(68, window.innerWidth / window.innerHeight, 0.2, 260);
   const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
@@ -114,53 +114,75 @@
     renderer.setSize(window.innerWidth, window.innerHeight);
   });
 
-  // إضاءة واقعية
-  scene.add(new THREE.HemisphereLight('#e0f2fe', '#475569', 1.15));
-  const sun = new THREE.DirectionalLight('#fffbeb', 1.5);
+  scene.add(new THREE.HemisphereLight('#f0f9ff', '#334155', 1.25));
+  const sun = new THREE.DirectionalLight('#fffbeb', 1.6);
   sun.position.set(45, 70, 35);
   sun.castShadow = true;
-  sun.shadow.mapSize.set(1024, 1024);
   scene.add(sun);
 
   // أرضية وشوارع وأرصفة
-  const ground = new THREE.Mesh(new THREE.PlaneGeometry(240, 240), new THREE.MeshStandardMaterial({ color: '#334155', roughness: 0.9 }));
-  ground.rotation.x = -Math.PI / 2;
-  ground.receiveShadow = true;
-  scene.add(ground);
+  const ground = new THREE.Mesh(new THREE.PlaneGeometry(260, 260), new THREE.MeshStandardMaterial({ color: '#334155', roughness: 0.9 }));
+  ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; scene.add(ground);
 
   const roadMat = new THREE.MeshStandardMaterial({ color: '#1e293b', roughness: 0.85 });
-  const roadNS = new THREE.Mesh(new THREE.PlaneGeometry(16, 240), roadMat);
+  const roadNS = new THREE.Mesh(new THREE.PlaneGeometry(16, 260), roadMat);
   roadNS.rotation.x = -Math.PI / 2; roadNS.position.y = 0.02; scene.add(roadNS);
-  const roadEW = new THREE.Mesh(new THREE.PlaneGeometry(240, 16), roadMat);
+  const roadEW = new THREE.Mesh(new THREE.PlaneGeometry(260, 16), roadMat);
   roadEW.rotation.x = -Math.PI / 2; roadEW.position.y = 0.02; scene.add(roadEW);
 
-  // خطوط صفراء وسط الطريق
   const lineMat = new THREE.MeshBasicMaterial({ color: '#facc15' });
-  for (let z = -110; z <= 110; z += 12) {
+  for (let z = -120; z <= 120; z += 12) {
     const l = new THREE.Mesh(new THREE.PlaneGeometry(0.35, 6), lineMat);
     l.rotation.x = -Math.PI / 2; l.position.set(0, 0.04, z); scene.add(l);
   }
 
-  // بناء مباني 3D مع نوافذ ومحلات
-  const shops = [];
-  const bCoords = [
-    [-22, -22, 16, 28, 16, '#9a3412', true],
-    [22,  -22, 18, 34, 16, '#334155', true],
-    [-22,  24, 16, 24, 16, '#1e3a8a', false],
-    [22,   24, 18, 30, 16, '#3f3f46', false],
-    [-54, -10, 20, 38, 18, '#475569', false],
-    [54,  -12, 20, 42, 18, '#7c2d12', false],
-    [-52,  34, 18, 26, 16, '#0f766e', false],
-    [52,   34, 20, 28, 16, '#312e81', false]
-  ];
-  const winMat = new THREE.MeshStandardMaterial({ color: '#bae6fd', emissive: '#1e293b', roughness: 0.2 });
-  for (const [x, z, w, h, d, color, isShop] of bCoords) {
-    const mesh = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), new THREE.MeshStandardMaterial({ color, roughness: 0.75 }));
-    mesh.position.set(x, h / 2, z);
-    mesh.castShadow = true; mesh.receiveShadow = true;
-    scene.add(mesh);
+  // نسيج وجه بشري/زومبي واضح
+  function makeFaceTexture(skinColor, isZombie) {
+    const c = document.createElement('canvas');
+    c.width = 128; c.height = 128;
+    const g = c.getContext('2d');
+    g.fillStyle = skinColor; g.fillRect(0, 0, 128, 128);
+    // شعر / فروة
+    g.fillStyle = isZombie ? '#2f3e2e' : '#1f2937';
+    g.fillRect(0, 0, 128, 28);
+    // حواجب
+    g.fillStyle = '#111827';
+    g.fillRect(24, 46, 28, 8); g.fillRect(76, 46, 28, 8);
+    // عيون
+    g.fillStyle = isZombie ? '#fef08a' : '#ffffff';
+    g.fillRect(28, 58, 20, 14); g.fillRect(80, 58, 20, 14);
+    g.fillStyle = isZombie ? '#dc2626' : '#0f172a';
+    g.fillRect(35, 62, 8, 8); g.fillRect(87, 62, 8, 8);
+    // أنف
+    g.fillStyle = 'rgba(0,0,0,0.28)';
+    g.fillRect(58, 66, 12, 20);
+    // فم
+    g.fillStyle = isZombie ? '#7f1d1d' : '#991b1b';
+    g.fillRect(42, 96, 44, 10);
+    return new THREE.CanvasTexture(c);
+  }
 
-    // صفوف نوافذ
+  // مباني صلبة (بدون اختراق) + محل مسدسات Ammu-Nation + محلات سطو
+  const colliders = []; // { minX, maxX, minZ, maxZ }
+  const shops = [];
+  let gunShop = null;
+
+  const bCoords = [
+    [-22, -22, 16, 24, 16, '#9a3412', 'rob'],
+    [22,  -22, 18, 28, 16, '#7f1d1d', 'gun'], // محل مسدسات Ammu-Nation
+    [-22,  24, 16, 20, 16, '#1e3a8a', 'none'],
+    [22,   24, 18, 24, 16, '#3f3f46', 'rob'],
+    [-54, -10, 20, 32, 18, '#475569', 'none'],
+    [54,  -12, 20, 34, 18, '#7c2d12', 'none']
+  ];
+
+  const winMat = new THREE.MeshStandardMaterial({ color: '#bae6fd', roughness: 0.2 });
+  for (const [x, z, w, h, d, color, kind] of bCoords) {
+    const mesh = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), new THREE.MeshStandardMaterial({ color, roughness: 0.75 }));
+    mesh.position.set(x, h / 2, z); mesh.castShadow = true; mesh.receiveShadow = true;
+    scene.add(mesh);
+    colliders.push({ minX: x - w/2, maxX: x + w/2, minZ: z - d/2, maxZ: z + d/2 });
+
     for (let y = 4; y < h - 2; y += 4.5) {
       for (let ox = -w/2 + 3; ox <= w/2 - 3; ox += 4.5) {
         const win = new THREE.Mesh(new THREE.BoxGeometry(2.2, 1.8, 0.2), winMat);
@@ -168,23 +190,31 @@
         scene.add(win);
       }
     }
-    if (isShop) {
+    if (kind === 'rob') {
       const sign = new THREE.Mesh(new THREE.BoxGeometry(w * 0.7, 1.4, 0.5), new THREE.MeshBasicMaterial({ color: '#facc15' }));
-      sign.position.set(x, 4.2, z + d/2 + 0.35);
-      scene.add(sign);
-      shops.push({ x, z: z + d/2 + 2, robbed: false, sign });
+      sign.position.set(x, 4.2, z + d/2 + 0.35); scene.add(sign);
+      shops.push({ x, z: z + d/2 + 2.5, robbed: false, sign });
+    } else if (kind === 'gun') {
+      const sign = new THREE.Mesh(new THREE.BoxGeometry(w * 0.78, 1.6, 0.5), new THREE.MeshBasicMaterial({ color: '#ef4444' }));
+      sign.position.set(x, 4.4, z + d/2 + 0.35); scene.add(sign);
+      gunShop = { x, z: z + d/2 + 2.5 };
     }
   }
 
-  // دالة بناء سيارة 3D مفصلة
+  function hitsBuilding(x, z, radius = 1.2) {
+    for (const c of colliders) {
+      if (x + radius > c.minX && x - radius < c.maxX && z + radius > c.minZ && z - radius < c.maxZ) return true;
+    }
+    return false;
+  }
+
+  // سيارات 3D
   function makeCar(color, isPolice = false) {
     const g = new THREE.Group();
     const body = new THREE.Mesh(new THREE.BoxGeometry(2.4, 0.9, 5.2), new THREE.MeshStandardMaterial({ color: isPolice ? '#0f172a' : color, metalness: 0.55, roughness: 0.28 }));
     body.position.y = 0.85; body.castShadow = true; g.add(body);
-
     const cabin = new THREE.Mesh(new THREE.BoxGeometry(2.0, 0.75, 2.5), new THREE.MeshStandardMaterial({ color: '#0f172a', metalness: 0.2, roughness: 0.1 }));
-    cabin.position.set(0, 1.55, -0.2); cabin.castShadow = true; g.add(cabin);
-
+    cabin.position.set(0, 1.55, -0.2); g.add(cabin);
     const wheelGeo = new THREE.CylinderGeometry(0.48, 0.48, 0.38, 12);
     const wheelMat = new THREE.MeshStandardMaterial({ color: '#111827', roughness: 0.9 });
     for (const [wx, wz] of [[-1.25,1.6],[1.25,1.6],[-1.25,-1.6],[1.25,-1.6]]) {
@@ -209,12 +239,12 @@
   cars[2].mesh.position.set(-4.2, 0, -34);
   cars.forEach(c => { c.mesh.rotation.y = c.yaw; scene.add(c.mesh); });
 
-  // لاعب 3D + سلاح منظور أول
+  // لاعب 3D بوجه واضح + سلاح
   const playerMesh = new THREE.Group();
   const pBody = new THREE.Mesh(new THREE.BoxGeometry(0.9, 1.4, 0.5), new THREE.MeshStandardMaterial({ color: '#2563eb' }));
   pBody.position.y = 1.1; playerMesh.add(pBody);
-  const pHead = new THREE.Mesh(new THREE.BoxGeometry(0.55, 0.55, 0.55), new THREE.MeshStandardMaterial({ color: '#e5c1a1' }));
-  pHead.position.y = 2.1; playerMesh.add(pHead);
+  const pHead = new THREE.Mesh(new THREE.BoxGeometry(0.58, 0.58, 0.58), new THREE.MeshStandardMaterial({ map: makeFaceTexture('#e5c1a1', false) }));
+  pHead.position.y = 2.12; playerMesh.add(pHead);
   playerMesh.position.set(0, 0, 28);
   scene.add(playerMesh);
 
@@ -227,7 +257,6 @@
   camera.add(gunGroup);
   scene.add(camera);
 
-  // زومبي ومدنيون وشرطة
   const CAM_MODES = ['3rd', '1st', '2nd'];
   const WEAPONS = [
     { name: 'مسدس 9mm', mag: 17, reserve: 120, dmg: 35, rate: 0.22, auto: false },
@@ -237,17 +266,18 @@
 
   const state = {
     paused: false, camIdx: 0, wepIdx: 0, ammo: [17,30,5], reserve: [120,180,30],
-    fireCd: 0, reloadT: 0, firing: false, cash: 0, kills: 0, wanted: 0, hp: 100, stamina: 100,
+    fireCd: 0, reloadT: 0, firing: false, cash: 200, kills: 0, wanted: 0, hp: 100, stamina: 100,
     yaw: 0, pitch: 0.05, vy: 0, grounded: true, inCar: null, recoil: 0, muzzleT: 0,
     zombies: [], civs: [], police: []
   };
 
-  function makePerson(color, isZombie) {
+  function makePerson(shirtColor, isZombie) {
     const g = new THREE.Group();
-    const torso = new THREE.Mesh(new THREE.BoxGeometry(0.8, 1.1, 0.45), new THREE.MeshStandardMaterial({ color }));
+    const torso = new THREE.Mesh(new THREE.BoxGeometry(0.8, 1.1, 0.45), new THREE.MeshStandardMaterial({ color: shirtColor }));
     torso.position.y = 1.25; g.add(torso);
-    const head = new THREE.Mesh(new THREE.BoxGeometry(0.52, 0.52, 0.52), new THREE.MeshStandardMaterial({ color: isZombie ? '#7b8a72' : '#e5c1a1' }));
-    head.position.y = 2.1; g.add(head);
+    const faceTex = makeFaceTexture(isZombie ? '#7b8a72' : '#e5c1a1', isZombie);
+    const head = new THREE.Mesh(new THREE.BoxGeometry(0.56, 0.56, 0.56), new THREE.MeshStandardMaterial({ map: faceTex }));
+    head.position.y = 2.12; g.add(head);
     const legs = new THREE.Mesh(new THREE.BoxGeometry(0.7, 0.8, 0.4), new THREE.MeshStandardMaterial({ color: '#1e293b' }));
     legs.position.y = 0.4; g.add(legs);
     return { g, torso, head, legs, hp: isZombie ? 100 : 60, dead: false, crawling: false };
@@ -261,12 +291,12 @@
 
     for (let i = 0; i < 10; i++) {
       const z = makePerson('#3f4d3b', true);
-      z.g.position.set((Math.random() - 0.5) * 32, 0, -5 - Math.random() * 45);
+      z.g.position.set((Math.random() - 0.5) * 28, 0, -4 - Math.random() * 40);
       scene.add(z.g); state.zombies.push(z);
     }
     for (let i = 0; i < 6; i++) {
       const c = makePerson(['#f8fafc','#f97316','#38bdf8','#a3e635'][i%4], false);
-      c.g.position.set((Math.random() - 0.5) * 20, 0, -10 + Math.random() * 35);
+      c.g.position.set((Math.random() - 0.5) * 18, 0, -8 + Math.random() * 32);
       scene.add(c.g); state.civs.push(c);
     }
   }
@@ -285,8 +315,7 @@
     while (state.police.length < state.wanted) {
       const mesh = makeCar('#0f172a', true);
       mesh.position.set((Math.random() < 0.5 ? -1 : 1) * 8, 0, playerMesh.position.z - 35);
-      scene.add(mesh);
-      state.police.push({ mesh });
+      scene.add(mesh); state.police.push({ mesh });
     }
   }
 
@@ -326,14 +355,23 @@
 
   function interact() {
     if (state.inCar) {
-      playerMesh.position.set(state.inCar.mesh.position.x + 2.6, 0, state.inCar.mesh.position.z);
+      const nx = state.inCar.mesh.position.x + 2.8, nz = state.inCar.mesh.position.z;
+      if (!hitsBuilding(nx, nz, 1)) playerMesh.position.set(nx, 0, nz);
       state.inCar.speed = 0; state.inCar = null;
       feed('نزلت من السيارة'); return;
+    }
+    if (gunShop && Math.hypot(gunShop.x - playerMesh.position.x, gunShop.z - playerMesh.position.z) < 9.5) {
+      if (state.cash >= 120) {
+        state.cash -= 120; state.hp = 100;
+        WEAPONS.forEach((w, i) => { state.ammo[i] = w.mag; state.reserve[i] = w.reserve; });
+        feed('🔫 اشتريت ذخيرة كاملة وعلاج من Ammu-Nation (-$120)', true);
+      } else feed('تحتاج $120 للشراء من محل المسدسات');
+      return;
     }
     for (const car of cars) {
       if (car.mesh.position.distanceTo(playerMesh.position) < 6.5) {
         state.inCar = car; addWanted(Math.max(1, state.wanted));
-        feed('🚗 سرقت سيارة! حرك الجويستيك للقيادة', true); return;
+        feed('🚗 سرقت سيارة!', true); return;
       }
     }
     for (const s of shops) {
@@ -346,7 +384,6 @@
     }
   }
 
-  // تحكم اللمس والكيبورد
   const keys = {};
   window.addEventListener('keydown', e => {
     keys[e.code] = true;
@@ -379,8 +416,7 @@
     if (state.paused || e.pointerId !== lookId) return;
     const dx = e.clientX - lastLook.x, dy = e.clientY - lastLook.y;
     lastLook = { x: e.clientX, y: e.clientY };
-    state.yaw -= dx * 0.006;
-    state.pitch = Math.max(-0.55, Math.min(0.55, state.pitch - dy * 0.0045));
+    state.yaw -= dx * 0.006; state.pitch = Math.max(-0.55, Math.min(0.55, state.pitch - dy * 0.0045));
   });
   const endLook = e => { if (e.pointerId === lookId) lookId = null; };
   window.addEventListener('pointerup', endLook); window.addEventListener('pointercancel', endLook);
@@ -397,7 +433,7 @@
   document.getElementById('pauseBtn').addEventListener('click', () => { state.paused = true; document.getElementById('pauseOverlay').classList.remove('hidden'); });
   document.getElementById('resumeBtn').addEventListener('click', () => { state.paused = false; document.getElementById('pauseOverlay').classList.add('hidden'); });
   document.getElementById('restartBtn').addEventListener('click', () => {
-    state.hp = 100; state.cash = 0; state.kills = 0; state.wanted = 0; state.inCar = null;
+    state.hp = 100; state.cash = 200; state.kills = 0; state.wanted = 0; state.inCar = null;
     playerMesh.position.set(0, 0, 28); state.yaw = 0;
     shops.forEach(s => { s.robbed = false; s.sign.material.color.set('#facc15'); });
     spawnWave(); state.paused = false; document.getElementById('pauseOverlay').classList.add('hidden');
@@ -429,16 +465,20 @@
       const car = state.inCar;
       car.yaw -= mr * 2.2 * dt;
       car.speed += (mf * 28 - car.speed * 2.2) * dt;
+      const nx = car.mesh.position.x + Math.sin(car.yaw) * car.speed * dt;
+      const nz = car.mesh.position.z + Math.cos(car.yaw) * car.speed * dt;
+      if (!hitsBuilding(nx, nz, 2.4)) { car.mesh.position.x = nx; car.mesh.position.z = nz; }
+      else car.speed = -car.speed * 0.25;
       car.mesh.rotation.y = car.yaw;
-      car.mesh.position.x += Math.sin(car.yaw) * car.speed * dt;
-      car.mesh.position.z += Math.cos(car.yaw) * car.speed * dt;
       playerMesh.position.copy(car.mesh.position);
       state.yaw = car.yaw;
     } else {
       state.yaw -= mr * 1.8 * dt;
       const spd = 8.5;
-      playerMesh.position.x -= Math.sin(state.yaw) * mf * spd * dt;
-      playerMesh.position.z -= Math.cos(state.yaw) * mf * spd * dt;
+      const nx = playerMesh.position.x - Math.sin(state.yaw) * mf * spd * dt;
+      const nz = playerMesh.position.z - Math.cos(state.yaw) * mf * spd * dt;
+      if (!hitsBuilding(nx, playerMesh.position.z, 1.1)) playerMesh.position.x = nx;
+      if (!hitsBuilding(playerMesh.position.x, nz, 1.1)) playerMesh.position.z = nz;
       playerMesh.rotation.y = state.yaw;
       if (!state.grounded) {
         state.vy -= 18 * dt; playerMesh.position.y += state.vy * dt;
@@ -446,7 +486,6 @@
       }
     }
 
-    // تحديث الكاميرا
     const mode = CAM_MODES[state.camIdx];
     gunGroup.visible = (mode === '1st' && !state.inCar);
     gunGroup.position.z = -0.65 + state.recoil * 0.35;
@@ -462,15 +501,14 @@
       camera.lookAt(playerMesh.position.x, playerMesh.position.y + 1, playerMesh.position.z);
     }
 
-    // رسائل التفاعل
     const prompt = document.getElementById('prompt');
     let msg = '';
-    if (state.inCar) msg = 'اضغط [سرقة / سطو] للنزول من السيارة';
-    else if (cars.some(c => c.mesh.position.distanceTo(playerMesh.position) < 6.5)) msg = 'اضغط [سرقة / سطو] لسرقة السيارة';
-    else if (shops.some(s => !s.robbed && Math.hypot(s.x - playerMesh.position.x, s.z - playerMesh.position.z) < 9.5)) msg = 'اضغط [سرقة / سطو] للسطو على المحل';
+    if (state.inCar) msg = 'اضغط [تفاعل / شراء] للنزول من السيارة';
+    else if (gunShop && Math.hypot(gunShop.x - playerMesh.position.x, gunShop.z - playerMesh.position.z) < 9.5) msg = 'اضغط [تفاعل / شراء] لشراء ذخيرة وعلاج ($120)';
+    else if (cars.some(c => c.mesh.position.distanceTo(playerMesh.position) < 6.5)) msg = 'اضغط [تفاعل / شراء] لسرقة السيارة';
+    else if (shops.some(s => !s.robbed && Math.hypot(s.x - playerMesh.position.x, s.z - playerMesh.position.z) < 9.5)) msg = 'اضغط [تفاعل / شراء] للسطو على المحل';
     prompt.style.display = msg ? 'block' : 'none'; prompt.textContent = msg;
 
-    // حركة الزومبي والشرطة
     for (const z of state.zombies) {
       if (z.dead) continue;
       const dir = new THREE.Vector3().subVectors(playerMesh.position, z.g.position);
