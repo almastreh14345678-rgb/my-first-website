@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover" />
-<title>قنص الموتى — GTA Beach Survival v2</title>
+<title>قنص الموتى — GTA Beach Survival v2.1</title>
 <style>
   :root {
     --hud-scale: 1;
@@ -124,6 +124,14 @@
     background: rgba(255,255,255,0.04); border-radius: 12px; padding: 8px 12px; margin-bottom: 10px; font-size: 13px;
   }
   .slider-row input { flex: 1; accent-color: #ef4444; }
+  .toggle-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    background: rgba(255,255,255,0.04); border-radius: 12px; padding: 8px 12px; margin-bottom: 10px; font-size: 13px;
+  }
+  .toggle-btn {
+    border: 1px solid rgba(255,255,255,0.22); background: rgba(255,255,255,0.1);
+    color: #fff; border-radius: 10px; padding: 5px 12px; font-size: 12px; cursor: pointer;
+  }
   .primary-btn {
     width: 100%; border: none; border-radius: 15px; padding: 14px;
     background: linear-gradient(90deg, #dc2626, #ef4444); color: #fff; font-size: 17px; font-weight: 800; cursor: pointer;
@@ -179,13 +187,13 @@
 
   <div class="overlay" id="startOverlay">
     <div class="card">
-      <h1>قنص الموتى — GTA Beach v2</h1>
-      <p>ممشى نهار مشمس، 3 أسلحة مع منظار قناصة، إسقاط ذخيرة وإسعاف، عرج وبتر أرجل مع عظام وأثر دم أثناء الزحف، وقطع رأس.</p>
+      <h1>قنص الموتى — GTA Beach v2.1</h1>
+      <p>تم إصلاح اتجاه لف الكاميرا (يمين/يسار) وإضافة اللف للأعلى والأسفل مع إمكانية عكس الكاميرا.</p>
       <div class="grid-2">
         <div class="feat"><strong>3 أسلحة</strong>مسدس 9mm، M4A1، وقناصة AWM.</div>
         <div class="feat"><strong>تقطيع وزحف</strong>بتر الأرجل + عظام + أثر دم.</div>
         <div class="feat"><strong>قطع رأس</strong>ضرر مضاعف وفصل عند القتل.</div>
-        <div class="feat"><strong>تحكم شامل</strong>لمس للجوال + WASD والماوس.</div>
+        <div class="feat"><strong>كاميرا 360° + رأسي</strong>لف يمين/يسار وفوق/تحت مضبوط.</div>
       </div>
       <div class="slider-row">
         <span>حساسية الكاميرا</span>
@@ -196,6 +204,10 @@
         <span>حجم الأزرار</span>
         <input id="scaleRange" type="range" min="0.75" max="1.25" step="0.05" value="1" />
         <span id="scaleVal">100%</span>
+      </div>
+      <div class="toggle-row">
+        <span>عكس اتجاه الكاميرا</span>
+        <button class="toggle-btn" id="invertBtn" type="button">إيقاف</button>
       </div>
       <button class="primary-btn" id="startBtn" type="button">ابدأ القنص الآن</button>
       <div class="secondary-row">
@@ -208,6 +220,10 @@
   <div class="overlay hidden" id="pauseOverlay">
     <div class="card">
       <h1>تم الإيقاف المؤقت</h1>
+      <div class="toggle-row">
+        <span>عكس اتجاه الكاميرا</span>
+        <button class="toggle-btn" id="pauseInvertBtn" type="button">إيقاف</button>
+      </div>
       <button class="primary-btn" id="resumeBtn" type="button">استئناف</button>
       <div class="secondary-row">
         <button class="sec-btn" id="restartBtn" type="button">إعادة تشغيل</button>
@@ -285,10 +301,11 @@
   ];
 
   const state = {
-    running: false, paused: false, sensitivity: 1.2, wave: 1, kills: 0, score: 0, hp: 100, stamina: 100,
+    running: false, paused: false, sensitivity: 1.2, invertLook: false,
+    wave: 1, kills: 0, score: 0, hp: 100, stamina: 100,
     weaponIdx: 0, ammo: [17, 30, 5], reserve: [120, 180, 30], aiming: false, fireCooldown: 0, reloading: 0,
     muzzleFlash: 0, recoilKick: 0, bobPhase: 0, firingHeld: false,
-    player: { x: 0, z: 22, yaw: 0, vy: 0, height: 1.72, grounded: true },
+    player: { x: 0, z: 22, yaw: 0, pitch: 0, vy: 0, height: 1.72, grounded: true },
     zombies: [], pickups: [], particles: [], bones: [], decals: [], waveToSpawn: 0, spawnTimer: 0
   };
 
@@ -377,7 +394,13 @@
     const rx = dx * cosY - dz * sinY, rz = dx * sinY + dz * cosY;
     if (rz <= 0.4) return null;
     const fov = Math.min(window.innerWidth, window.innerHeight) * 0.92 * (state.aiming ? WEAPONS[state.weaponIdx].zoom : 1);
-    return { x: window.innerWidth * 0.5 + (rx / rz) * fov, y: window.innerHeight * 0.5 - (dy / rz) * fov, z: rz, scale: fov / rz };
+    const pitchOffset = Math.tan(p.pitch) * fov;
+    return {
+      x: window.innerWidth * 0.5 + (rx / rz) * fov,
+      y: window.innerHeight * 0.5 - (dy / rz) * fov + pitchOffset,
+      z: rz,
+      scale: fov / rz
+    };
   }
 
   function tryShoot() {
@@ -387,6 +410,7 @@
     state.ammo[state.weaponIdx]--; state.fireCooldown = w.fireRate;
     state.muzzleFlash = w.id === 'sniper' ? 0.09 : 0.06; state.recoilKick = w.id === 'sniper' ? 1.45 : 1;
     state.player.yaw += (Math.random() - 0.5) * (state.aiming ? w.spread * 0.4 : w.spread);
+    state.player.pitch = Math.max(-0.55, Math.min(0.55, state.player.pitch + (w.id === 'sniper' ? 0.032 : 0.012)));
     AudioFX.shot(w.id);
 
     const cx = window.innerWidth * 0.5, cy = window.innerHeight * 0.5;
@@ -442,6 +466,12 @@
     document.getElementById('ammoTxt').textContent = state.reloading > 0 ? 'RELOAD' : `${state.ammo[state.weaponIdx]} / ${state.reserve[state.weaponIdx]}`;
   }
 
+  function syncInvertButtons() {
+    const label = state.invertLook ? 'تشغيل' : 'إيقاف';
+    document.getElementById('invertBtn').textContent = label;
+    document.getElementById('pauseInvertBtn').textContent = label;
+  }
+
   const keys = {};
   window.addEventListener('keydown', e => {
     keys[e.code] = true;
@@ -473,10 +503,18 @@
   window.addEventListener('pointermove', e => {
     if (!state.running || state.paused) return;
     const s = state.aiming ? 0.55 : 1;
-    if (document.pointerLockElement === canvas) { state.player.yaw += e.movementX * 0.0028 * state.sensitivity * s; return; }
+    const dir = state.invertLook ? -1 : 1;
+    if (document.pointerLockElement === canvas) {
+      state.player.yaw -= e.movementX * 0.0028 * state.sensitivity * s * dir;
+      state.player.pitch = Math.max(-0.55, Math.min(0.55, state.player.pitch - e.movementY * 0.0024 * state.sensitivity * s * dir));
+      return;
+    }
     if (e.pointerId === lookId) {
-      state.player.yaw += (e.clientX - lastLook.x) * 0.0052 * state.sensitivity * s;
+      const dx = e.clientX - lastLook.x;
+      const dy = e.clientY - lastLook.y;
       lastLook = { x: e.clientX, y: e.clientY };
+      state.player.yaw -= dx * 0.0052 * state.sensitivity * s * dir;
+      state.player.pitch = Math.max(-0.55, Math.min(0.55, state.player.pitch - dy * 0.0042 * state.sensitivity * s * dir));
     }
   });
   const endLook = e => { if (e.pointerId === lookId) lookId = null; };
@@ -501,11 +539,18 @@
   document.getElementById('aimBtn').addEventListener('click', () => { state.aiming = !state.aiming; updateScopeUI(); });
   document.getElementById('jumpBtn').addEventListener('click', () => { if (state.player.grounded) { state.player.vy = 6.2; state.player.grounded = false; } });
 
+  function toggleInvert() {
+    state.invertLook = !state.invertLook;
+    syncInvertButtons();
+  }
+  document.getElementById('invertBtn').addEventListener('click', toggleInvert);
+  document.getElementById('pauseInvertBtn').addEventListener('click', toggleInvert);
+
   function resetGame() {
     state.wave = 1; state.kills = 0; state.score = 0; state.hp = 100; state.stamina = 100;
     state.weaponIdx = 0; state.ammo = [17, 30, 5]; state.reserve = [120, 180, 30];
     state.aiming = false; state.reloading = 0; state.fireCooldown = 0;
-    state.player = { x: 0, z: 22, yaw: 0, vy: 0, height: 1.72, grounded: true };
+    state.player = { x: 0, z: 22, yaw: 0, pitch: 0, vy: 0, height: 1.72, grounded: true };
     state.zombies = []; state.pickups = []; state.particles = []; state.bones = []; state.decals = [];
     updateScopeUI(); spawnWave(1); updateHUD();
   }
@@ -546,6 +591,7 @@
     state.fireCooldown = Math.max(0, state.fireCooldown - dt);
     state.muzzleFlash = Math.max(0, state.muzzleFlash - dt);
     state.recoilKick = Math.max(0, state.recoilKick - dt * 5.2);
+    state.player.pitch *= Math.pow(0.25, dt);
     if (state.reloading > 0) {
       state.reloading -= dt;
       if (state.reloading <= 0) {
@@ -630,12 +676,14 @@
   }
 
   function render() {
-    const w = window.innerWidth, h = window.innerHeight, horizon = h * 0.48;
+    const w = window.innerWidth, h = window.innerHeight;
+    const horizon = Math.max(h * 0.15, Math.min(h * 0.85, h * 0.48 + Math.tan(state.player.pitch) * (h * 0.65)));
     const sky = ctx.createLinearGradient(0, 0, 0, horizon);
     sky.addColorStop(0, '#1d6ec2'); sky.addColorStop(0.65, '#67b8f0'); sky.addColorStop(1, '#dceefb');
     ctx.fillStyle = sky; ctx.fillRect(0, 0, w, horizon + 4);
 
-    const sunX = w * 0.74 - Math.sin(state.player.yaw) * 180, sunY = h * 0.17;
+    const sunX = w * 0.74 - Math.sin(state.player.yaw) * 180;
+    const sunY = h * 0.17 + Math.tan(state.player.pitch) * (h * 0.45);
     const sunGlow = ctx.createRadialGradient(sunX, sunY, 6, sunX, sunY, 130);
     sunGlow.addColorStop(0, 'rgba(255,250,210,1)'); sunGlow.addColorStop(0.28, 'rgba(255,224,130,0.65)'); sunGlow.addColorStop(1, 'rgba(255,224,130,0)');
     ctx.fillStyle = sunGlow; ctx.beginPath(); ctx.arc(sunX, sunY, 130, 0, Math.PI * 2); ctx.fill();
@@ -710,7 +758,7 @@
 
     if (!(state.aiming && WEAPONS[state.weaponIdx].id === 'sniper')) {
       const wx = w * 0.67 + Math.cos(state.bobPhase * 0.5) * 8 + state.recoilKick * 12;
-      const wy = h * 0.78 + Math.abs(Math.sin(state.bobPhase)) * 8 + state.recoilKick * 24;
+      const wy = h * 0.78 + Math.abs(Math.sin(state.bobPhase)) * 8 + state.recoilKick * 24 - state.player.pitch * 90;
       const wid = WEAPONS[state.weaponIdx].id;
       ctx.save(); ctx.translate(wx, wy);
       ctx.fillStyle = '#7c4d35'; ctx.beginPath(); ctx.roundRect(-95, 22, 130, 140, 26); ctx.fill();
@@ -731,6 +779,7 @@
     const dt = Math.min(0.05, (now - lastTime) / 1000); lastTime = now;
     update(dt); render(); requestAnimationFrame(loop);
   }
+  syncInvertButtons();
   requestAnimationFrame(loop);
 })();
 </script>
