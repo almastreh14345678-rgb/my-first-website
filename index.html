@@ -3,18 +3,18 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover" />
-<title>قنص الموتى — GTA City v3.6</title>
+<title>قنص الموتى — GTA City v3.7</title>
 <style>
   :root { --hud-scale: 1; --panel: rgba(12, 16, 24, 0.74); --border: rgba(255,255,255,0.16); }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; user-select: none; }
   html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #0d1420; color: #f8fafc; font-family: system-ui, -apple-system, sans-serif; touch-action: none; }
   #gameCanvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; z-index: 1; background: #1d6ec2; }
   #damageFlash { position: fixed; inset: 0; pointer-events: none; z-index: 4; opacity: 0; background: radial-gradient(circle, transparent 48%, rgba(185,28,28,0.65) 100%); transition: opacity 0.12s; }
-  #crosshair { position: fixed; left: 50%; top: 50%; width: 22px; height: 22px; transform: translate(-50%,-50%); pointer-events: none; z-index: 5; }
-  #crosshair i { position: absolute; background: rgba(255,255,255,0.92); border-radius: 2px; }
-  #crosshair .t { left:10px; top:0; width:2px; height:6px; } #crosshair .b { left:10px; bottom:0; width:2px; height:6px; }
-  #crosshair .l { top:10px; left:0; height:2px; width:6px; } #crosshair .r { top:10px; right:0; height:2px; width:6px; }
-  #crosshair .d { left:9px; top:9px; width:4px; height:4px; border-radius:50%; background:#ef4444; }
+  #crosshair { position: fixed; left: 50%; top: 50%; width: 24px; height: 24px; transform: translate(-50%,-50%); pointer-events: none; z-index: 5; }
+  #crosshair i { position: absolute; background: rgba(255,255,255,0.95); border-radius: 2px; box-shadow: 0 0 4px rgba(0,0,0,0.6); }
+  #crosshair .t { left:11px; top:0; width:2px; height:7px; } #crosshair .b { left:11px; bottom:0; width:2px; height:7px; }
+  #crosshair .l { top:11px; left:0; height:2px; width:7px; } #crosshair .r { top:11px; right:0; height:2px; width:7px; }
+  #crosshair .d { left:10px; top:10px; width:4px; height:4px; border-radius:50%; background:#ef4444; }
   #hud { position: fixed; inset: 0; pointer-events: none; z-index: 10; padding: max(10px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left)); }
   .top-bar { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; flex-wrap: wrap; }
   .box { background: var(--panel); border: 1px solid var(--border); backdrop-filter: blur(8px); border-radius: 12px; padding: 8px 12px; }
@@ -107,17 +107,17 @@
     running: true, paused: false, camIdx: 0, wepIdx: 0,
     ammo: [17,30,5], reserve: [120,180,30], fireCd: 0, reloadT: 0, firing: false,
     cash: 0, kills: 0, wanted: 0, hp: 100, stamina: 100, muzzle: 0, recoil: 0,
-    player: { x: 0, z: 24, yaw: 0, pitch: 0, vy: 0, grounded: true, inCar: null },
+    player: { x: 0, z: 24, y: 0, yaw: Math.PI, pitch: 0.04, vy: 0, grounded: true, inCar: null },
     buildings: [
-      { x: -16, z: -8, w: 9, d: 9, h: 9, color: '#8b5a2b', shop: true, clerkRobbed: false },
-      { x: 16,  z: -14, w: 10, d: 10, h: 12, color: '#475569', shop: true, clerkRobbed: false },
-      { x: -18, z: 12, w: 9, d: 9, h: 10, color: '#7c2d12', shop: false },
-      { x: 18,  z: 10, w: 10, d: 10, h: 14, color: '#334155', shop: false }
+      { x: -15, z: -6, w: 9, d: 9, h: 9, color: '#8b5a2b', shop: true, clerkRobbed: false },
+      { x: 15,  z: -12, w: 10, d: 10, h: 12, color: '#475569', shop: true, clerkRobbed: false },
+      { x: -16, z: 14, w: 9, d: 9, h: 10, color: '#7c2d12', shop: false },
+      { x: 16,  z: 12, w: 10, d: 10, h: 14, color: '#334155', shop: false }
     ],
     cars: [
-      { x: -5, z: 14, yaw: 0, color: '#eab308' },
-      { x: 6,  z: 2,  yaw: 0, color: '#2563eb' },
-      { x: -8, z: -20, yaw: 0, color: '#16a34a' }
+      { x: -5, z: 12, yaw: Math.PI, color: '#eab308' },
+      { x: 6,  z: 2,  yaw: Math.PI, color: '#2563eb' },
+      { x: -7, z: -18, yaw: Math.PI, color: '#16a34a' }
     ],
     policeCars: [], civs: [], zombies: [], particles: [], bones: [], decals: [],
     lastErr: ''
@@ -149,17 +149,17 @@
   function addWanted(lvl) {
     state.wanted = Math.min(5, Math.max(state.wanted, lvl));
     while (state.policeCars.length < state.wanted) {
-      state.policeCars.push({ x: (Math.random() < 0.5 ? -1 : 1) * 14, z: state.player.z - 28 - Math.random() * 14, yaw: 0 });
+      state.policeCars.push({ x: (Math.random() < 0.5 ? -1 : 1) * 12, z: state.player.z - 28 - Math.random() * 12, yaw: Math.PI });
     }
   }
 
   function seedEntities() {
     state.civs = Array.from({ length: 6 }, (_, i) => ({
-      x: (Math.random() - 0.5) * 20, z: -18 + Math.random() * 38,
+      x: (Math.random() - 0.5) * 18, z: -14 + Math.random() * 32,
       hp: 60, alive: true, walk: Math.random() * 6, color: ['#e2e8f0','#f97316','#38bdf8','#a3e635'][i % 4]
     }));
     state.zombies = Array.from({ length: 8 }, () => ({
-      x: (Math.random() - 0.5) * 22, z: -26 + Math.random() * 18,
+      x: (Math.random() - 0.5) * 20, z: -22 + Math.random() * 30,
       hp: 100, legHp: 50, legSevered: false, headSevered: false, crawling: false, dead: false,
       speed: 1, walk: Math.random() * 6, trail: 0
     }));
@@ -169,27 +169,34 @@
   function resetGame() {
     state.cash = 0; state.kills = 0; state.wanted = 0; state.hp = 100; state.stamina = 100;
     state.ammo = [17,30,5]; state.reserve = [120,180,30]; state.wepIdx = 0; state.camIdx = 0;
-    state.player = { x: 0, z: 24, yaw: 0, pitch: 0, vy: 0, grounded: true, inCar: null };
+    state.player = { x: 0, z: 24, y: 0, yaw: Math.PI, pitch: 0.04, vy: 0, grounded: true, inCar: null };
     state.particles = []; state.bones = []; state.decals = [];
     state.buildings.forEach(b => b.clerkRobbed = false);
     seedEntities();
     state.running = true; state.paused = false;
     const po = document.getElementById('pauseOverlay');
     po.classList.add('hidden'); po.style.display = 'none';
-    feed('بدأت اللعبة تلقائياً!', true);
+    feed('بدأت اللعبة — المدينة جاهزة!', true);
   }
 
   function project(wx, wy, wz) {
     const p = state.player;
-    let camX = p.x, camY = 1.72, camZ = p.z, yaw = p.yaw;
-    if (CAM_MODES[state.camIdx] === '3rd') { camX -= Math.sin(yaw) * 4.8; camZ -= Math.cos(yaw) * 4.8; camY = 2.6; }
-    else if (CAM_MODES[state.camIdx] === '2nd') { camX += Math.cos(yaw) * 5.2; camY = 3.2; yaw -= 0.45; }
+    let camX = p.x, camY = p.y + 1.72, camZ = p.z, yaw = p.yaw;
+    if (CAM_MODES[state.camIdx] === '3rd') { camX -= Math.sin(yaw) * 5.2; camZ -= Math.cos(yaw) * 5.2; camY = p.y + 2.8; }
+    else if (CAM_MODES[state.camIdx] === '2nd') { camX += Math.cos(yaw) * 6.0; camY = p.y + 3.6; yaw -= 0.4; }
     const dx = wx - camX, dy = wy - camY, dz = wz - camZ;
     const cosY = Math.cos(-yaw), sinY = Math.sin(-yaw);
-    const rx = dx * cosY - dz * sinY, rz = dx * sinY + dz * cosY;
-    if (rz <= 0.4) return null;
-    const fov = Math.min(viewW, viewH) * 0.9;
-    return { x: viewW * 0.5 + (rx / rz) * fov, y: viewH * 0.5 - (dy / rz) * fov + Math.tan(p.pitch) * fov, z: rz, scale: fov / rz };
+    const rx = dx * cosY - dz * sinY;
+    const rz = dx * sinY + dz * cosY;
+    if (rz <= 0.35) return null;
+    const fov = Math.min(viewW, viewH) * 0.92;
+    const pitchOffset = Math.tan(p.pitch) * fov;
+    return {
+      x: viewW * 0.5 + (rx / rz) * fov,
+      y: viewH * 0.5 - (dy / rz) * fov + pitchOffset,
+      z: rz,
+      scale: fov / rz
+    };
   }
 
   function spawnBlood(x, y, z, count = 8) {
@@ -206,16 +213,16 @@
     if (!state.running || state.paused || state.reloadT > 0 || state.fireCd > 0) return;
     const w = WEAPONS[state.wepIdx];
     if (state.ammo[state.wepIdx] <= 0) { state.reloadT = 1.2; return; }
-    state.ammo[state.wepIdx]--; state.fireCd = w.rate; state.muzzle = 0.07; state.recoil = 1;
-    state.player.pitch = Math.max(-0.5, Math.min(0.5, state.player.pitch + 0.015));
+    state.ammo[state.wepIdx]--; state.fireCd = w.rate; state.muzzle = 0.08; state.recoil = 1;
+    state.player.pitch = Math.max(-0.45, Math.min(0.45, state.player.pitch + 0.012));
 
     const cx = viewW * 0.5, cy = viewH * 0.5;
     for (const z of state.zombies) {
       if (z.dead) continue;
       const pf = project(z.x, 0, z.z), ph = project(z.x, z.crawling ? 0.5 : 1.7, z.z);
       if (!pf || !ph) continue;
-      const h = Math.max(20, pf.y - ph.y);
-      if (Math.abs(cx - pf.x) < h * 0.25 && cy >= ph.y - 10 && cy <= pf.y + 6) {
+      const h = Math.max(24, pf.y - ph.y);
+      if (Math.abs(cx - pf.x) < h * 0.28 && cy >= ph.y - 12 && cy <= pf.y + 8) {
         const ratio = (cy - ph.y) / h;
         z.hp -= w.dmg * (ratio < 0.25 ? 2.1 : 1);
         if (ratio > 0.68) {
@@ -235,8 +242,8 @@
       if (!c.alive) continue;
       const pf = project(c.x, 0, c.z), ph = project(c.x, 1.7, c.z);
       if (!pf || !ph) continue;
-      const h = Math.max(20, pf.y - ph.y);
-      if (Math.abs(cx - pf.x) < h * 0.24 && cy >= ph.y - 8 && cy <= pf.y + 6) {
+      const h = Math.max(24, pf.y - ph.y);
+      if (Math.abs(cx - pf.x) < h * 0.26 && cy >= ph.y - 10 && cy <= pf.y + 8) {
         c.hp -= w.dmg; spawnBlood(c.x, 1.1, c.z, 7);
         if (c.hp <= 0) { c.alive = false; state.cash += 80; addWanted(2); feed('🚨 قتلت مدنياً — الشرطة تلاحقك!'); }
         return;
@@ -248,10 +255,10 @@
     const p = state.player;
     if (p.inCar) { p.inCar = null; feed('نزلت من السيارة'); return; }
     for (const car of state.cars) {
-      if (Math.hypot(car.x - p.x, car.z - p.z) < 4.5) { p.inCar = car; addWanted(Math.max(1, state.wanted)); feed('🚗 سرقت سيارة! الشرطة تراقبك'); return; }
+      if (Math.hypot(car.x - p.x, car.z - p.z) < 5.2) { p.inCar = car; addWanted(Math.max(1, state.wanted)); feed('🚗 سرقت سيارة! الشرطة تراقبك'); return; }
     }
     for (const b of state.buildings) {
-      if (b.shop && !b.clerkRobbed && Math.hypot(b.x - p.x, b.z + b.d * 0.6 - p.z) < 6.5) {
+      if (b.shop && !b.clerkRobbed && Math.hypot(b.x - p.x, b.z + b.d * 0.6 - p.z) < 7.5) {
         b.clerkRobbed = true;
         const loot = 350 + Math.floor(Math.random() * 450);
         state.cash += loot; addWanted(Math.max(2, state.wanted + 1));
@@ -272,10 +279,10 @@
 
   const joy = document.getElementById('joy'), knob = document.getElementById('knob');
   let joyId = null, joyVec = { x: 0, y: 0 };
-  joy.addEventListener('pointerdown', e => { joyId = e.pointerId; joy.setPointerCapture(joyId); moveJoy(e); });
+  joy.addEventListener('pointerdown', e => { joyId = e.pointerId; try { joy.setPointerCapture(joyId); } catch(_){} moveJoy(e); });
   joy.addEventListener('pointermove', e => { if (e.pointerId === joyId) moveJoy(e); });
   const endJoy = e => { if (e.pointerId === joyId) { joyId = null; joyVec = { x: 0, y: 0 }; knob.style.transform = 'translate(0,0)'; } };
-  joy.addEventListener('pointerup', endJoy); joy.addEventListener('pointercancel', endJoy);
+  joy.addEventListener('pointerup', endJoy); joy.addEventListener('pointercancel', endJoy); joy.addEventListener('lostpointercapture', endJoy);
   function moveJoy(e) {
     const r = joy.getBoundingClientRect(), maxR = r.width * 0.42;
     let dx = e.clientX - (r.left + r.width/2), dy = e.clientY - (r.top + r.height/2);
@@ -293,20 +300,24 @@
     const dx = e.clientX - lastLook.x, dy = e.clientY - lastLook.y;
     lastLook = { x: e.clientX, y: e.clientY };
     state.player.yaw -= dx * 0.0055;
-    state.player.pitch = Math.max(-0.5, Math.min(0.5, state.player.pitch - dy * 0.0042));
+    state.player.pitch = Math.max(-0.45, Math.min(0.45, state.player.pitch - dy * 0.0042));
   });
   const endLook = e => { if (e.pointerId === lookId) lookId = null; };
   window.addEventListener('pointerup', endLook); window.addEventListener('pointercancel', endLook);
 
   const fireBtn = document.getElementById('fireBtn');
   fireBtn.addEventListener('pointerdown', e => { e.preventDefault(); state.firing = true; shoot(); });
-  const stopFire = () => state.firing = false;
-  fireBtn.addEventListener('pointerup', stopFire); fireBtn.addEventListener('pointercancel', stopFire);
+  const stopFire = () => { state.firing = false; };
+  fireBtn.addEventListener('pointerup', stopFire); fireBtn.addEventListener('pointercancel', stopFire); fireBtn.addEventListener('lostpointercapture', stopFire);
   document.getElementById('actBtn').addEventListener('click', interact);
   document.getElementById('switchBtn').addEventListener('click', () => state.wepIdx = (state.wepIdx + 1) % WEAPONS.length);
   document.getElementById('reloadBtn').addEventListener('click', () => state.reloadT = 1.2);
   document.getElementById('camBtn').addEventListener('click', () => state.camIdx = (state.camIdx + 1) % CAM_MODES.length);
-  document.getElementById('jumpBtn').addEventListener('click', () => { if (state.player.grounded) { state.player.vy = 6; state.player.grounded = false; } });
+  document.getElementById('jumpBtn').addEventListener('click', () => {
+    if (state.player.grounded && state.stamina >= 15) {
+      state.player.vy = 6.5; state.player.grounded = false; state.stamina = Math.max(0, state.stamina - 15);
+    }
+  });
   document.getElementById('pauseBtn').addEventListener('click', () => {
     state.paused = !state.paused;
     const po = document.getElementById('pauseOverlay');
@@ -325,6 +336,8 @@
     state.fireCd = Math.max(0, state.fireCd - dt);
     state.muzzle = Math.max(0, state.muzzle - dt);
     state.recoil = Math.max(0, state.recoil - dt * 5);
+    state.stamina = Math.min(100, state.stamina + 14 * dt);
+
     if (state.reloadT > 0) {
       state.reloadT -= dt;
       if (state.reloadT <= 0) {
@@ -337,23 +350,30 @@
     const mf = -joyVec.y + (keys['KeyW']?1:0) - (keys['KeyS']?1:0);
     const mr = joyVec.x + (keys['KeyD']?1:0) - (keys['KeyA']?1:0);
     const p = state.player;
+
+    if (!p.grounded) {
+      p.vy -= 16 * dt;
+      p.y += p.vy * dt;
+      if (p.y <= 0) { p.y = 0; p.vy = 0; p.grounded = true; }
+    }
+
     if (p.inCar) {
       p.inCar.yaw += mr * 2.1 * dt;
       const spd = mf * 14;
-      p.inCar.x += Math.sin(p.inCar.yaw) * spd * dt;
-      p.inCar.z += Math.cos(p.inCar.yaw) * spd * dt;
+      p.inCar.x = Math.max(-35, Math.min(35, p.inCar.x + Math.sin(p.inCar.yaw) * spd * dt));
+      p.inCar.z = Math.max(-45, Math.min(45, p.inCar.z + Math.cos(p.inCar.yaw) * spd * dt));
       p.x = p.inCar.x; p.z = p.inCar.z; p.yaw = p.inCar.yaw;
     } else {
-      const spd = 5.4;
-      p.x += (Math.sin(p.yaw)*mf + Math.cos(p.yaw)*mr) * spd * dt;
-      p.z += (Math.cos(p.yaw)*mf - Math.sin(p.yaw)*mr) * spd * dt;
+      const spd = 6.2;
+      p.x = Math.max(-35, Math.min(35, p.x + (Math.sin(p.yaw)*mf + Math.cos(p.yaw)*mr) * spd * dt));
+      p.z = Math.max(-45, Math.min(45, p.z + (Math.cos(p.yaw)*mf - Math.sin(p.yaw)*mr) * spd * dt));
     }
 
     const prompt = document.getElementById('prompt');
     let msg = '';
     if (p.inCar) msg = 'اضغط [سرقة / سطو] للنزول من السيارة';
-    else if (state.cars.some(c => Math.hypot(c.x - p.x, c.z - p.z) < 4.5)) msg = 'اضغط [سرقة / سطو] لسرقة السيارة';
-    else if (state.buildings.some(b => b.shop && !b.clerkRobbed && Math.hypot(b.x - p.x, b.z + b.d*0.6 - p.z) < 6.5)) msg = 'اضغط [سرقة / سطو] لتهديد راعي المحل وأخذ الفلوس';
+    else if (state.cars.some(c => Math.hypot(c.x - p.x, c.z - p.z) < 5.2)) msg = 'اضغط [سرقة / سطو] لسرقة السيارة';
+    else if (state.buildings.some(b => b.shop && !b.clerkRobbed && Math.hypot(b.x - p.x, b.z + b.d*0.6 - p.z) < 7.5)) msg = 'اضغط [سرقة / سطو] لتهديد راعي المحل وأخذ الفلوس';
     prompt.style.display = msg ? 'block' : 'none'; prompt.textContent = msg;
 
     for (const pc of state.policeCars) {
@@ -366,7 +386,7 @@
     for (const z of state.zombies) {
       if (z.dead) continue;
       const dx = p.x - z.x, dz = p.z - z.z, dist = Math.hypot(dx, dz) || 1;
-      const spd = (z.crawling ? 1.15 : 3.0) * z.speed;
+      const spd = (z.crawling ? 1.15 : 2.6) * z.speed;
       if (dist > 1.4) { z.x += (dx/dist)*spd*dt; z.z += (dz/dist)*spd*dt; z.walk += dt*7*spd; }
       else state.hp -= 7 * dt;
       if (z.crawling) { z.trail -= dt; if (z.trail <= 0) { z.trail = 0.2; state.decals.push({ x: z.x, z: z.z, r: 0.7 }); } }
@@ -378,7 +398,7 @@
     for (const pt of state.particles) { pt.life -= dt; pt.vy -= 14*dt; pt.x += pt.vx*dt; pt.y = Math.max(0.05, pt.y + pt.vy*dt); pt.z += pt.vz*dt; }
     state.particles = state.particles.filter(pt => pt.life > 0);
 
-    if (state.hp <= 0) resetGame();
+    if (state.hp <= 0) { feed('💀 سقطت — إعادة تشغيل الجولة'); resetGame(); }
 
     document.getElementById('cashVal').textContent = '$' + state.cash;
     document.getElementById('killsVal').textContent = state.kills;
@@ -386,6 +406,8 @@
     document.getElementById('starsVal').textContent = '★'.repeat(state.wanted) + '☆'.repeat(5 - state.wanted);
     document.getElementById('hpFill').style.width = Math.max(0, state.hp) + '%';
     document.getElementById('hpTxt').textContent = Math.max(0, Math.round(state.hp));
+    document.getElementById('stamFill').style.width = Math.max(0, state.stamina) + '%';
+    document.getElementById('stamTxt').textContent = Math.max(0, Math.round(state.stamina)) + '%';
     document.getElementById('wepName').textContent = WEAPONS[state.wepIdx].name;
     document.getElementById('ammoTxt').textContent = state.reloadT > 0 ? 'RELOAD' : `${state.ammo[state.wepIdx]} / ${state.reserve[state.wepIdx]}`;
   }
@@ -393,55 +415,79 @@
   function render() {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     const w = viewW, h = viewH;
-    const horizon = Math.max(h*0.18, Math.min(h*0.82, h*0.48 + Math.tan(state.player.pitch)*h*0.6));
+    const horizon = Math.max(h*0.18, Math.min(h*0.82, h*0.5 + Math.tan(state.player.pitch)*h*0.6));
+
     const sky = ctx.createLinearGradient(0,0,0,horizon);
     sky.addColorStop(0,'#1d6ec2'); sky.addColorStop(1,'#dbeafe');
     ctx.fillStyle = sky; ctx.fillRect(0,0,w,horizon+2);
-    ctx.fillStyle = '#c8c3b8'; ctx.fillRect(0,horizon,w,h-horizon);
 
-    // خطوط طريق بسيطة لتأكيد العمق والاتجاه
-    ctx.strokeStyle = 'rgba(255,255,255,0.55)';
+    const ground = ctx.createLinearGradient(0,horizon,0,h);
+    ground.addColorStop(0,'#7c776e'); ground.addColorStop(1,'#3f3d38');
+    ctx.fillStyle = ground; ctx.fillRect(0,horizon,w,h-horizon);
+
+    // شارع رئيسي وأرصفة
+    ctx.fillStyle = '#292e36';
+    ctx.beginPath();
+    ctx.moveTo(w*0.2, h); ctx.lineTo(w*0.44, horizon); ctx.lineTo(w*0.56, horizon); ctx.lineTo(w*0.8, h);
+    ctx.closePath(); ctx.fill();
+
+    ctx.strokeStyle = '#facc15';
+    ctx.setLineDash([18, 16]);
     ctx.lineWidth = 3;
     ctx.beginPath();
-    ctx.moveTo(w*0.5, horizon);
-    ctx.lineTo(w*0.5 - Math.sin(state.player.yaw)*120, h);
+    ctx.moveTo(w*0.5, h); ctx.lineTo(w*0.5, horizon);
     ctx.stroke();
+    ctx.setLineDash([]);
 
-    for (const d of state.decals) { const p = project(d.x, 0.02, d.z); if (!p) continue; ctx.fillStyle = 'rgba(120,14,20,0.75)'; ctx.beginPath(); ctx.ellipse(p.x, p.y, d.r*p.scale*0.03, d.r*p.scale*0.01, 0, 0, Math.PI*2); ctx.fill(); }
+    // تجميع العناصر وترتيبها حسب العمق
+    const drawList = [];
+    for (const d of state.decals) { const p = project(d.x, 0.02, d.z); if (p) drawList.push({ z: p.z, fn: () => { ctx.fillStyle = 'rgba(120,14,20,0.75)'; ctx.beginPath(); ctx.ellipse(p.x, p.y, d.r*p.scale*0.03, d.r*p.scale*0.01, 0, 0, Math.PI*2); ctx.fill(); } }); }
     for (const b of state.buildings) {
       const p = project(b.x, 0, b.z); if (!p) continue;
-      const bw = b.w * p.scale * 0.055, bh = b.h * p.scale * 0.055;
-      ctx.fillStyle = b.color; ctx.fillRect(p.x - bw/2, p.y - bh, bw, bh);
-      if (b.shop) { ctx.fillStyle = b.clerkRobbed ? '#64748b' : '#facc15'; ctx.fillRect(p.x - bw*0.35, p.y - bh*0.28, bw*0.7, 14); }
+      drawList.push({ z: p.z, fn: () => {
+        const bw = Math.min(w*0.7, b.w * p.scale * 0.14), bh = Math.min(h*0.7, b.h * p.scale * 0.14);
+        ctx.fillStyle = b.color; ctx.fillRect(p.x - bw/2, p.y - bh, bw, bh);
+        ctx.strokeStyle = 'rgba(255,255,255,0.2)'; ctx.strokeRect(p.x - bw/2, p.y - bh, bw, bh);
+        if (b.shop) { ctx.fillStyle = b.clerkRobbed ? '#64748b' : '#facc15'; ctx.fillRect(p.x - bw*0.35, p.y - bh*0.28, bw*0.7, Math.max(8, bh*0.16)); }
+      }});
     }
-    const drawCar = (car, isPolice) => {
-      const p = project(car.x, 0, car.z); if (!p) continue;
-      const cw = 64*p.scale*0.03, ch = 26*p.scale*0.03;
-      ctx.fillStyle = isPolice ? '#111827' : car.color; ctx.fillRect(p.x - cw/2, p.y - ch, cw, ch);
-      if (isPolice) { ctx.fillStyle = Math.floor(performance.now()/200)%2 ? '#ef4444' : '#3b82f6'; ctx.fillRect(p.x - 10, p.y - ch - 6, 20, 6); }
+    const pushCar = (car, isPolice) => {
+      const p = project(car.x, 0, car.z); if (!p) return;
+      drawList.push({ z: p.z, fn: () => {
+        const cw = Math.min(260, 64*p.scale*0.07), ch = Math.min(120, 26*p.scale*0.07);
+        ctx.fillStyle = isPolice ? '#111827' : car.color; ctx.fillRect(p.x - cw/2, p.y - ch, cw, ch);
+        if (isPolice) { ctx.fillStyle = Math.floor(performance.now()/200)%2 ? '#ef4444' : '#3b82f6'; ctx.fillRect(p.x - 12, p.y - ch - 7, 24, 7); }
+      }});
     };
-    state.cars.forEach(c => drawCar(c, false));
-    state.policeCars.forEach(c => drawCar(c, true));
+    state.cars.forEach(c => pushCar(c, false));
+    state.policeCars.forEach(c => pushCar(c, true));
 
     for (const c of state.civs) {
       if (!c.alive) continue;
       const p = project(c.x, 0, c.z); if (!p) continue;
-      const s = Math.min(2, p.scale*0.032);
-      ctx.fillStyle = c.color; ctx.fillRect(p.x - 10*s, p.y - 52*s, 20*s, 32*s);
-      ctx.fillStyle = '#e5c1a1'; ctx.beginPath(); ctx.arc(p.x, p.y - 60*s, 8*s, 0, Math.PI*2); ctx.fill();
+      drawList.push({ z: p.z, fn: () => {
+        const s = Math.min(2.4, p.scale*0.06);
+        ctx.fillStyle = c.color; ctx.fillRect(p.x - 10*s, p.y - 52*s, 20*s, 32*s);
+        ctx.fillStyle = '#e5c1a1'; ctx.beginPath(); ctx.arc(p.x, p.y - 60*s, 8*s, 0, Math.PI*2); ctx.fill();
+      }});
     }
     for (const z of state.zombies) {
       const p = project(z.x, 0, z.z); if (!p) continue;
-      const s = Math.min(2.1, p.scale*0.035);
-      ctx.save(); ctx.translate(p.x, p.y);
-      if (z.dead) ctx.rotate(Math.PI*0.45);
-      ctx.fillStyle = z.legSevered ? '#7f1d1d' : '#1e293b'; ctx.fillRect(-10*s, -26*s, 20*s, 26*s);
-      ctx.fillStyle = '#3f4d3b'; ctx.fillRect(-14*s, z.crawling ? -24*s : -62*s, 28*s, z.crawling ? 20*s : 36*s);
-      if (!z.headSevered) { ctx.fillStyle = '#7b8a72'; ctx.beginPath(); ctx.arc(0, z.crawling ? -32*s : -72*s, 10*s, 0, Math.PI*2); ctx.fill(); }
-      ctx.restore();
+      drawList.push({ z: p.z, fn: () => {
+        const s = Math.min(2.6, p.scale*0.068);
+        ctx.save(); ctx.translate(p.x, p.y);
+        if (z.dead) ctx.rotate(Math.PI*0.45);
+        ctx.fillStyle = z.legSevered ? '#7f1d1d' : '#1e293b'; ctx.fillRect(-10*s, -26*s, 20*s, 26*s);
+        ctx.fillStyle = '#3f4d3b'; ctx.fillRect(-14*s, z.crawling ? -24*s : -62*s, 28*s, z.crawling ? 20*s : 36*s);
+        if (!z.headSevered) { ctx.fillStyle = '#7b8a72'; ctx.beginPath(); ctx.arc(0, z.crawling ? -32*s : -72*s, 10*s, 0, Math.PI*2); ctx.fill(); }
+        ctx.restore();
+      }});
     }
-    for (const b of state.bones) { const p = project(b.x, b.y, b.z); if (!p) continue; ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(b.rot); ctx.fillStyle='#f3ead8'; ctx.fillRect(-6,-2,12,4); ctx.restore(); }
-    for (const pt of state.particles) { const p = project(pt.x, pt.y, pt.z); if (!p) continue; ctx.fillStyle='#dc2626'; ctx.beginPath(); ctx.arc(p.x,p.y,4,0,Math.PI*2); ctx.fill(); }
+    for (const b of state.bones) { const p = project(b.x, b.y, b.z); if (p) drawList.push({ z: p.z, fn: () => { ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(b.rot); ctx.fillStyle='#f3ead8'; ctx.fillRect(-6,-2,12,4); ctx.restore(); } }); }
+    for (const pt of state.particles) { const p = project(pt.x, pt.y, pt.z); if (p) drawList.push({ z: p.z, fn: () => { ctx.fillStyle='#dc2626'; ctx.beginPath(); ctx.arc(p.x,p.y,4,0,Math.PI*2); ctx.fill(); } }); }
+
+    drawList.sort((a,b) => b.z - a.z);
+    for (const item of drawList) item.fn();
 
     if (CAM_MODES[state.camIdx] === '1st' && !state.player.inCar) {
       const wx = w*0.68 + state.recoil*12, wy = h*0.8 + state.recoil*20 - state.player.pitch*80;
@@ -450,11 +496,8 @@
     }
 
     if (state.lastErr) {
-      ctx.fillStyle = 'rgba(0,0,0,0.75)';
-      ctx.fillRect(10, h-40, w-20, 28);
-      ctx.fillStyle = '#fca5a5';
-      ctx.font = '12px monospace';
-      ctx.fillText(state.lastErr, 16, h-22);
+      ctx.fillStyle = 'rgba(0,0,0,0.75)'; ctx.fillRect(10, h-40, w-20, 28);
+      ctx.fillStyle = '#fca5a5'; ctx.font = '12px monospace'; ctx.fillText(state.lastErr, 16, h-22);
     }
   }
 
