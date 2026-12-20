@@ -3,11 +3,12 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover" />
-<title>قنص الموتى — GTA City v3.2</title>
+<title>قنص الموتى — GTA City v3.3</title>
 <style>
   :root { --hud-scale: 1; --panel: rgba(12, 16, 24, 0.74); --border: rgba(255,255,255,0.16); }
-  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; user-select: none; }
-  html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #0d1420; color: #f8fafc; font-family: system-ui, -apple-system, sans-serif; touch-action: none; }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; padding: 0; width: 100%; height: 100%; background: #0d1420; color: #f8fafc; font-family: system-ui, -apple-system, sans-serif; }
+  body.playing { overflow: hidden; touch-action: none; user-select: none; }
   #gameCanvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; z-index: 1; }
   #damageFlash { position: fixed; inset: 0; pointer-events: none; z-index: 4; opacity: 0; background: radial-gradient(circle, transparent 48%, rgba(185,28,28,0.65) 100%); transition: opacity 0.12s; }
   #crosshair { position: fixed; left: 50%; top: 50%; width: 22px; height: 22px; transform: translate(-50%,-50%); pointer-events: none; z-index: 5; }
@@ -33,15 +34,14 @@
   #feed { position: fixed; top: 76px; right: 14px; z-index: 11; display: flex; flex-direction: column; gap: 5px; pointer-events: none; }
   .item { background: rgba(15,23,42,0.82); border-right: 3px solid #ef4444; padding: 5px 10px; border-radius: 8px; font-size: 12px; }
   .item.ok { border-right-color: #22c55e; }
-  #joy { position: fixed; left: 18px; bottom: 20px; width: 128px; height: 128px; border-radius: 50%; background: rgba(15,23,42,0.45); border: 1.5px solid rgba(255,255,255,0.25); z-index: 15; pointer-events: auto; }
+  #joy { position: fixed; left: 18px; bottom: 20px; width: 128px; height: 128px; border-radius: 50%; background: rgba(15,23,42,0.45); border: 1.5px solid rgba(255,255,255,0.25); z-index: 15; pointer-events: auto; touch-action: none; }
   #knob { position: absolute; left: 50%; top: 50%; width: 52px; height: 52px; margin: -26px 0 0 -26px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #f87171, #991b1b); border: 2px solid #fff; }
   #cluster { position: fixed; right: 16px; bottom: 18px; z-index: 16; pointer-events: auto; display: grid; grid-template-columns: repeat(3, 62px); grid-template-rows: repeat(2, 62px); gap: 8px; transform: scale(var(--hud-scale)); transform-origin: bottom right; }
   .btn { border-radius: 18px; border: 1.5px solid rgba(255,255,255,0.28); background: rgba(15,23,42,0.72); color: #fff; font-weight: 700; font-size: 11px; display: flex; align-items: center; justify-content: center; text-align: center; cursor: pointer; touch-action: manipulation; }
   #fireBtn { grid-column: 3; grid-row: 1 / span 2; border-radius: 26px; background: radial-gradient(circle at 35% 30%, #ef4444, #991b1b); font-size: 15px; }
-  .overlay { position: fixed; inset: 0; z-index: 999; pointer-events: auto; touch-action: manipulation; background: rgba(7,11,18,0.88); backdrop-filter: blur(10px); display: flex; align-items: center; justify-content: center; padding: 18px; }
+  .overlay { position: fixed; inset: 0; z-index: 9999; pointer-events: auto; touch-action: manipulation; background: rgba(7,11,18,0.9); display: flex; align-items: center; justify-content: center; padding: 18px; }
   .card { width: min(500px, 100%); background: #111827; border: 1px solid rgba(255,255,255,0.16); border-radius: 22px; padding: 22px; text-align: center; }
-  .primary { width: 100%; border: none; border-radius: 14px; padding: 14px; background: linear-gradient(90deg,#dc2626,#ef4444); color: #fff; font-size: 17px; font-weight: 800; cursor: pointer; margin-top: 10px; touch-action: manipulation; position: relative; z-index: 1000; }
-  #errBox { margin-top: 10px; color: #fca5a5; font-size: 12px; word-break: break-word; }
+  .primary { width: 100%; border: none; border-radius: 14px; padding: 16px; background: linear-gradient(90deg,#dc2626,#ef4444); color: #fff; font-size: 18px; font-weight: 800; cursor: pointer; margin-top: 12px; touch-action: manipulation; }
   .hidden { display: none !important; }
 </style>
 </head>
@@ -86,26 +86,20 @@
 
   <div class="overlay" id="startOverlay">
     <div class="card">
-      <h1 style="margin:0 0 8px">قنص الموتى — GTA City v3.2</h1>
+      <h1 style="margin:0 0 8px">قنص الموتى — GTA City v3.3</h1>
       <p style="color:#cbd5e1;font-size:14px;line-height:1.6">مدينة وممشى، محلات وبياعين، سيارات قابلة للسرقة، مشاة، شرطة تطاردك، زومبي مع بتر أرجل وعظام وزحف وقطع رأس، و3 زوايا كاميرا.</p>
-      <button class="primary" id="startBtn" type="button">ابدأ اللعب الآن</button>
-      <div id="errBox"></div>
+      <button class="primary" id="startBtn" type="button" onclick="window.__startGame && window.__startGame()">ابدأ اللعب الآن</button>
     </div>
   </div>
 
   <div class="overlay hidden" id="pauseOverlay">
     <div class="card">
       <h2>إيقاف مؤقت</h2>
-      <button class="primary" id="resumeBtn" type="button">استئناف</button>
+      <button class="primary" id="resumeBtn" type="button" onclick="window.__resumeGame && window.__resumeGame()">استئناف</button>
     </div>
   </div>
 
 <script>
-window.addEventListener('error', (e) => {
-  const box = document.getElementById('errBox');
-  if (box) box.textContent = 'خطأ: ' + (e.message || 'غير معروف');
-});
-
 (() => {
   const canvas = document.getElementById('gameCanvas');
   const ctx = canvas.getContext('2d', { alpha: false });
@@ -123,15 +117,15 @@ window.addEventListener('error', (e) => {
     cash: 0, kills: 0, wanted: 0, hp: 100, stamina: 100, muzzle: 0, recoil: 0,
     player: { x: 0, z: 24, yaw: 0, pitch: 0, vy: 0, grounded: true, inCar: null },
     buildings: [
-      { x: -16, z: -8, w: 9, d: 9, h: 9, color: '#8b5a2b', shop: true, clerkRobbed: false, clerkAlive: true },
-      { x: 16,  z: -14, w: 10, d: 10, h: 12, color: '#475569', shop: true, clerkRobbed: false, clerkAlive: true },
+      { x: -16, z: -8, w: 9, d: 9, h: 9, color: '#8b5a2b', shop: true, clerkRobbed: false },
+      { x: 16,  z: -14, w: 10, d: 10, h: 12, color: '#475569', shop: true, clerkRobbed: false },
       { x: -18, z: 12, w: 9, d: 9, h: 10, color: '#7c2d12', shop: false },
       { x: 18,  z: 10, w: 10, d: 10, h: 14, color: '#334155', shop: false }
     ],
     cars: [
-      { x: -5, z: 14, vx: 0, vz: 0, yaw: 0, color: '#eab308', stolen: false, hp: 150 },
-      { x: 6,  z: 2,  vx: 0, vz: 0, yaw: 0, color: '#2563eb', stolen: false, hp: 150 },
-      { x: -8, z: -20, vx: 0, vz: 0, yaw: 0, color: '#16a34a', stolen: false, hp: 150 }
+      { x: -5, z: 14, yaw: 0, color: '#eab308' },
+      { x: 6,  z: 2,  yaw: 0, color: '#2563eb' },
+      { x: -8, z: -20, yaw: 0, color: '#16a34a' }
     ],
     policeCars: [], civs: [], zombies: [], particles: [], bones: [], decals: []
   };
@@ -155,7 +149,7 @@ window.addEventListener('error', (e) => {
   function addWanted(lvl) {
     state.wanted = Math.min(5, Math.max(state.wanted, lvl));
     while (state.policeCars.length < state.wanted) {
-      state.policeCars.push({ x: (Math.random() < 0.5 ? -1 : 1) * 14, z: state.player.z - 28 - Math.random() * 14, yaw: 0, hp: 140 });
+      state.policeCars.push({ x: (Math.random() < 0.5 ? -1 : 1) * 14, z: state.player.z - 28 - Math.random() * 14, yaw: 0 });
     }
   }
 
@@ -239,9 +233,9 @@ window.addEventListener('error', (e) => {
 
   function interact() {
     const p = state.player;
-    if (p.inCar) { p.inCar.vx = 0; p.inCar.vz = 0; p.inCar = null; feed('نزلت من السيارة'); return; }
+    if (p.inCar) { p.inCar = null; feed('نزلت من السيارة'); return; }
     for (const car of state.cars) {
-      if (Math.hypot(car.x - p.x, car.z - p.z) < 4.5) { p.inCar = car; car.stolen = true; addWanted(Math.max(1, state.wanted)); feed('🚗 سرقت سيارة! الشرطة تراقبك'); return; }
+      if (Math.hypot(car.x - p.x, car.z - p.z) < 4.5) { p.inCar = car; addWanted(Math.max(1, state.wanted)); feed('🚗 سرقت سيارة! الشرطة تراقبك'); return; }
     }
     for (const b of state.buildings) {
       if (b.shop && !b.clerkRobbed && Math.hypot(b.x - p.x, b.z + b.d * 0.6 - p.z) < 6.5) {
@@ -253,25 +247,23 @@ window.addEventListener('error', (e) => {
     }
   }
 
-  let startLock = 0;
-  function startGame() {
-    const now = Date.now();
-    if (now - startLock < 250) return;
-    startLock = now;
+  window.__startGame = function() {
     seedEntities();
     state.running = true; state.paused = false; state.hp = 100; state.stamina = 100;
-    const startOverlay = document.getElementById('startOverlay');
-    const pauseOverlay = document.getElementById('pauseOverlay');
-    startOverlay.classList.add('hidden'); startOverlay.style.display = 'none';
-    pauseOverlay.classList.add('hidden'); pauseOverlay.style.display = 'none';
+    document.body.classList.add('playing');
+    const so = document.getElementById('startOverlay');
+    const po = document.getElementById('pauseOverlay');
+    so.classList.add('hidden'); so.style.display = 'none';
+    po.classList.add('hidden'); po.style.display = 'none';
     resize();
     feed('بدأت اللعبة — استمتع!', true);
-  }
+  };
 
-  const startBtn = document.getElementById('startBtn');
-  startBtn.onclick = startGame;
-  startBtn.addEventListener('pointerdown', (e) => { e.stopPropagation(); startGame(); });
-  startBtn.addEventListener('click', (e) => { e.stopPropagation(); startGame(); });
+  window.__resumeGame = function() {
+    state.paused = false;
+    const po = document.getElementById('pauseOverlay');
+    po.classList.add('hidden'); po.style.display = 'none';
+  };
 
   const keys = {};
   window.addEventListener('keydown', e => {
@@ -325,11 +317,6 @@ window.addEventListener('error', (e) => {
     const po = document.getElementById('pauseOverlay');
     po.classList.toggle('hidden', !state.paused);
     po.style.display = state.paused ? 'flex' : 'none';
-  });
-  document.getElementById('resumeBtn').addEventListener('click', () => {
-    state.paused = false;
-    const po = document.getElementById('pauseOverlay');
-    po.classList.add('hidden'); po.style.display = 'none';
   });
 
   function update(dt) {
