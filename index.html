@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover" />
-<title>قنص الموتى — GTA City v3.3</title>
+<title>قنص الموتى — GTA City v3.4</title>
 <style>
   :root { --hud-scale: 1; --panel: rgba(12, 16, 24, 0.74); --border: rgba(255,255,255,0.16); }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -42,6 +42,7 @@
   .overlay { position: fixed; inset: 0; z-index: 9999; pointer-events: auto; touch-action: manipulation; background: rgba(7,11,18,0.9); display: flex; align-items: center; justify-content: center; padding: 18px; }
   .card { width: min(500px, 100%); background: #111827; border: 1px solid rgba(255,255,255,0.16); border-radius: 22px; padding: 22px; text-align: center; }
   .primary { width: 100%; border: none; border-radius: 14px; padding: 16px; background: linear-gradient(90deg,#dc2626,#ef4444); color: #fff; font-size: 18px; font-weight: 800; cursor: pointer; margin-top: 12px; touch-action: manipulation; }
+  #dbgErr { margin-top: 10px; font-size: 12px; color: #fca5a5; min-height: 18px; direction: ltr; word-break: break-word; }
   .hidden { display: none !important; }
 </style>
 </head>
@@ -86,18 +87,42 @@
 
   <div class="overlay" id="startOverlay">
     <div class="card">
-      <h1 style="margin:0 0 8px">قنص الموتى — GTA City v3.3</h1>
+      <h1 style="margin:0 0 8px">قنص الموتى — GTA City v3.4</h1>
       <p style="color:#cbd5e1;font-size:14px;line-height:1.6">مدينة وممشى، محلات وبياعين، سيارات قابلة للسرقة، مشاة، شرطة تطاردك، زومبي مع بتر أرجل وعظام وزحف وقطع رأس، و3 زوايا كاميرا.</p>
-      <button class="primary" id="startBtn" type="button" onclick="window.__startGame && window.__startGame()">ابدأ اللعب الآن</button>
+      <button class="primary" id="startBtn" type="button">ابدأ اللعب الآن</button>
+      <div id="dbgErr"></div>
     </div>
   </div>
 
   <div class="overlay hidden" id="pauseOverlay">
     <div class="card">
       <h2>إيقاف مؤقت</h2>
-      <button class="primary" id="resumeBtn" type="button" onclick="window.__resumeGame && window.__resumeGame()">استئناف</button>
+      <button class="primary" id="resumeBtn" type="button">استئناف</button>
     </div>
   </div>
+
+<script>
+window.__queuedStart = false;
+window.addEventListener('error', (ev) => {
+  const el = document.getElementById('dbgErr');
+  if (el) el.textContent = 'ERR: ' + (ev.message || ev.type);
+});
+window.__startGame = function() {
+  window.__queuedStart = true;
+  const so = document.getElementById('startOverlay');
+  if (so) { so.classList.add('hidden'); so.style.display = 'none'; }
+  document.body.classList.add('playing');
+};
+window.__resumeGame = function() {
+  const po = document.getElementById('pauseOverlay');
+  if (po) { po.classList.add('hidden'); po.style.display = 'none'; }
+};
+const sb = document.getElementById('startBtn');
+if (sb) {
+  sb.onclick = window.__startGame;
+  sb.addEventListener('touchend', (e) => { e.preventDefault(); window.__startGame(); }, { passive: false });
+}
+</script>
 
 <script>
 (() => {
@@ -165,6 +190,26 @@
     }));
     state.policeCars = [];
   }
+
+  function activateGame() {
+    seedEntities();
+    state.running = true; state.paused = false; state.hp = 100; state.stamina = 100;
+    document.body.classList.add('playing');
+    const so = document.getElementById('startOverlay');
+    const po = document.getElementById('pauseOverlay');
+    so.classList.add('hidden'); so.style.display = 'none';
+    po.classList.add('hidden'); po.style.display = 'none';
+    resize();
+    feed('بدأت اللعبة — استمتع!', true);
+  }
+
+  window.__startGame = () => { window.__queuedStart = false; activateGame(); };
+  window.__resumeGame = () => {
+    state.paused = false;
+    const po = document.getElementById('pauseOverlay');
+    po.classList.add('hidden'); po.style.display = 'none';
+  };
+  if (window.__queuedStart) activateGame();
 
   function project(wx, wy, wz) {
     const p = state.player;
@@ -247,24 +292,6 @@
     }
   }
 
-  window.__startGame = function() {
-    seedEntities();
-    state.running = true; state.paused = false; state.hp = 100; state.stamina = 100;
-    document.body.classList.add('playing');
-    const so = document.getElementById('startOverlay');
-    const po = document.getElementById('pauseOverlay');
-    so.classList.add('hidden'); so.style.display = 'none';
-    po.classList.add('hidden'); po.style.display = 'none';
-    resize();
-    feed('بدأت اللعبة — استمتع!', true);
-  };
-
-  window.__resumeGame = function() {
-    state.paused = false;
-    const po = document.getElementById('pauseOverlay');
-    po.classList.add('hidden'); po.style.display = 'none';
-  };
-
   const keys = {};
   window.addEventListener('keydown', e => {
     keys[e.code] = true;
@@ -318,6 +345,7 @@
     po.classList.toggle('hidden', !state.paused);
     po.style.display = state.paused ? 'flex' : 'none';
   });
+  document.getElementById('resumeBtn').addEventListener('click', window.__resumeGame);
 
   function update(dt) {
     if (!state.running || state.paused) return;
